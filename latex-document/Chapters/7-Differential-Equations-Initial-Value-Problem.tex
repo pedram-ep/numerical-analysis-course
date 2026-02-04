@@ -1,0 +1,1301 @@
+\chapter{\rl{حل عددی معادلات دیفرانسیل: معادلات دیفرانسیل مقدار اولیه}}
+
+\rl{
+بسیاری از پدیده‌های طبیعی و فیزیکی را می‌توان توسط معادلات دیفرانسیل مدل‌بندی و توصیف کرد. حل اغلب این معادلات دیفرانسیل به شکل دقیق و یا تحلیلی معمولاً بسیار پیچیده و حتی در برخی مواقع تقریباً غیرممکن است. بنابراین ناگزیر از به کار بردن روش‌های عددی یا تقریبی هستیم تا بتوانیم تقریبی برای جواب معادله دیفرانسیل مورد نظر بیابیم.\\
+در این بخش قصد داریم به حل عددی معادله دیفرانسیل معمولی مرتبه‌ی اول با شرط اولیه بپردازیم:
+}
+
+\section{\rl{معادلات دیفرانسیل مرتبه‌ی اول}}
+
+\begin{greenbox}{\rl{معادله دیفرانسیل معمولی مرتبه‌ی اول با شرط اولیه}}
+	\begin{align}\label{eq:ch7-eq1}
+		y'(x) = f(x, y), \quad x \in [a, b], \quad \underbrace{y(a) = \alpha}_{\text{\rl{شرط اولیه}}}
+	\end{align}
+\end{greenbox}
+
+\rl{
+به چند نمونه از معادلات دیفرانسیل معمولی مرتبه‌ی اول با شرط اولیه توجه کنید.
+}
+\begin{align*}
+	\begin{array}{l l l}
+		y'(x) = y \cos(x), & x \in [0, 1], & y(0) = 1\\
+		y'(x) = \frac{2}{x} y + x^{2} e^{x}, & x \in [1, 2], & y(1)=0\\
+		y'(x) = \frac{4x^{3}y}{1 + x^{4}}, & x \in [0, 1], & y(0) = 1\\
+		y'(x) = 1 - y, & x \in [0, 2], & y(0) = 1\\
+		y'(x) = -y + x \sqrt{y}, & x \in [2, 3], & y(2) = 2
+	\end{array}
+\end{align*}
+
+\rl{
+قبل از حل عددی معادلات دیفرانسیل، به بررسی وجود و یکتایی جواب این معادلات می‌پردازیم.\\
+}
+
+\begin{greenbox}{\rl{شرط لیپ شیتز}}
+	\rl{
+		تابع $f(x, y)$ روی مجموعه‌ی $D \subset \mathbb{R}^{2}$ نسبت به متغیر $y$ در شرط لیپ شیتز صدق می‌کند هر گاه ثابت $L > 0$ وجود داشته باشد به‌طوری که برای هر $(x, y_{1}), (x, y_{2}) \in D$ داشته باشیم:
+	}
+
+	\begin{align}\label{eq:lipschitz}
+		| f(x, y_{1}) - f(x, y_{2}) | \leq L |y_{1} - y_{2}|
+	\end{align}
+
+	\rl{
+	$L$ ثابت لیپ شیتز نامیده می‌شود.
+	}
+\end{greenbox}
+
+\paragraph{\rl{مثال.}}
+\rl{
+تابع $f(x, y) = x|y|$ را در نظر گرفته و نشان دهید روی $D = \{(x, y) | 1 \leq x \leq 2 \text{\rl{و}} -3 \leq y \leq 4\}$ نسبت به $y$ در شرط لیپ سیتز صدق می‌کند.
+}
+
+\paragraph{\rl{حل}}
+
+\begin{align*}
+	|f(x, y_{1}) - f(x, y_{2})| = | x|y_{1}| - x|y_{2}| | = |x| | \, |y_{1}| - |y_{2}| \, | \leq \underbrace{2}_{L} |y_{1} - y_{2}|
+\end{align*}
+
+\begin{greenbox}{\rl{مجموعه‌ی محدب}}
+	\rl{
+	مجموعه‌ی $D \subset \mathbb{R}^{2}$ محدب گفته می‌شود هر گاه به‌ازای هر $(x_{1}, y_{1}), (x_{2}, y_{2}) \in D$ و هر $0 \leq \lambda \leq 1$، عبارت زیر نیز در $D$ باشد؛
+	}
+	
+	\begin{align}\label{eq:convex}
+		( (1- \lambda) x_{1} + \lambda x_{2}, (1 - \lambda) y_{1} + \lambda y_{2} )
+	\end{align}
+	
+	\begin{minipage}{1\textwidth}
+		\centering
+		\begin{tikzpicture}[scale=1]
+			% Convex set
+			\begin{scope}
+				% Convex region
+				\draw[thick, magenta]
+				plot[smooth cycle] coordinates {
+					(-2,0) (-1.5,1) (1.5,1) (2,0) (1.5,-1) (-1.5,-1)
+				};
+				
+				% Points
+				\fill (-1.5,0) circle (2pt);
+				\fill (1.5,0.2) circle (2pt);
+				
+				% Line segment
+				\draw[thick] (-1.5,0) -- (1.5,0.2);
+				
+				% Labels
+				\node[below left] at (-1.5,0) {$ (x_1,y_1) $};
+				\node[below right] at (1.5,0.2) {$ (x_2,y_2) $};
+				
+				\node at (0,-1.7) {\text{\rl{مجموعه محدب}}};
+			\end{scope}
+		
+			% Non-convex set
+			\begin{scope}[xshift=6cm]
+				% Non-convex region
+				\draw[thick, magenta]
+				plot[smooth cycle] coordinates {
+					(-2,0) (-1.5,1) (-0.5,0.2) (0.5,1)
+					(2,0) (0.5,-1) (-0.5,-0.3) (-1.5,-1)
+				};
+				
+				% Points
+				\fill (-1.4,0.3) circle (2pt);
+				\fill (1.4,0.3) circle (2pt);
+				
+				% Line segment (partly outside)
+				\draw[thick] (-1.4,0.3) -- (1.4,0.3);
+				
+				% Labels
+				\node[above left] at (-1.4,0.3) {$ (x_1,y_1) $};
+				\node[above right] at (1.4,0.3) {$ (x_2,y_2) $};
+				
+				\node at (0,-1.7) {\text{\rl{مجموعه نا-محدب}}};
+			\end{scope}
+			
+		\end{tikzpicture}
+	\end{minipage}
+\end{greenbox}
+
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	فرض کنیم تابع $f(x, y)$ روی یک مجموعه‌ی محدب $D \subset \mathbb{R}^{2}$ تعریف شده باشد. اگر ثابت $L>0$ وجود داشته باشد به‌طوری که؛
+	}
+	
+	\begin{align}
+		|\frac{\partial f}{\partial y} (x, y)| \leq L, \quad \forall (x, y) \in D
+	\end{align}
+
+	\rl{
+	آن‌گاه $f$ روی $D$ نسبت به متغیر $y$ در شرط لیپ شیتز با ثابت لیپ شیتز $L$ صدق می‌کند.
+	}
+\end{greenbox}
+
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	فرض کنید تابع $f(x, y)$ روی
+	}
+	\begin{align}\label{eq:lipschitz-theorem2}
+		D = \{(x, y) | a \leq x \leq b, \quad - \infty < y < \infty\}
+	\end{align}
+
+	\rl{
+	پیوسته بوده و نسبت به $y$ در شرط لیپ شیتز صدق کند. در این صورت معادله‌ی مقدار اولیه‌ی
+	}
+	\begin{align}
+		y'(x) = f(x, y), \quad a \leq x \leq b, \quad y(a) = \alpha
+	\end{align}
+	
+	\rl{
+	جواب یکتا دارد.
+	}
+\end{greenbox}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+نشان دهید معادله‌ی مقدار اولیه‌ی زیر جواب یکتا دارد.
+}
+\begin{align*}
+	y'(x) = 1 + x \sin(xy), \quad 0 \leq x \leq 2, \quad y(0) = 0
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\rl{
+تابع $f(x, y) = 1 + x \sin (xy)$ روی $D = \{(x, y) | 0 \leq x \leq 2 , -\infty < y < \infty\}$ پیوسته است. هم‌چنین $D$ یک مجموعه‌ی محدب است و
+}
+\begin{align*}
+	| \frac{\partial f}{\partial y}(x, y)| = |x^{2} \sin(xy)| \leq x^{2} \leq 4
+\end{align*}
+
+\rl{
+بنابراین $f$ روی $D$ نسبت به $y$ در شرط لیپ شیتز با ثابت $L = 4$ صدق می‌کند. بنابراین طبق قضیه‌ی \eqref{eq:lipschitz-theorem2}، معادله دیفرانسیل جواب منحصربه‌فرد دارد.
+}
+
+\begin{greenbox}{\rl{خوش‌وضعی مسئله‌ی مقدار اولیه}}
+	\rl{
+	مسئله‌ی مقدار اولیه‌ی
+	}
+	\begin{align}
+		y'(x) = f(x, y), \quad a \leq x \leq b, \quad y(a) = \alpha
+	\end{align}
+
+	\rl{
+	خوش‌وضع گفته می‌شود هر گاه\\
+	- جواب منحصربه‌فرد $y(x)$ داشته باشد.
+	}
+
+	\rl{
+	- ثابت‌های $\epsilon_{0} > 0$ و $k>0$ وجود داشته باشد به‌طوری که برای هر $\epsilon$ که $0 < \epsilon < \epsilon_{0}$ و هر تابع پیوسته‌ی $\delta(x)$ که $\forall x \in [a, b]$ و $|\delta(x)| < \epsilon$ و هر $\delta_{0}$ که $|\delta_{0}| < \epsilon$، مسئله‌ی مقدار اولیه‌ی 
+	}
+	\begin{align*}
+		z'(x) f(x, z) + \delta(x), \quad a \leq x \leq b, \quad z(a) = \alpha + \delta_{0}
+	\end{align*}
+
+	\rl{
+		دارای جواب منحصربه‌فرد $z(x)$ باشد به‌طوری که
+	}
+	\begin{align*}
+		|z(x) - y(x)| < k \epsilon, \quad \forall x \in [a, b]
+	\end{align*}
+\end{greenbox}
+
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	فرض کنید تابع $f(x, y)$ روی 
+	}	
+	\begin{align*}
+		D = \{(x, y) | a \leq x \leq b, \quad -\infty < y < + \infty\}
+	\end{align*}
+
+	\rl{
+	پیوسته بوده و نسبت به $y$ در شرط لیپ شیتز صدق کند. در این صورت مسئله‌ی مقدار اولیه‌ی 
+	}	
+	\begin{align*}
+		y'(x) = f(x, y), \quad a \leq x \leq b, \quad y(a) = \alpha
+	\end{align*}
+
+	\rl{
+	خوش‌وضع است.
+	}
+\end{greenbox}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+نشان دهید مسئله‌ی مقدار اولیه‌ی زیر بر روی $D = \{(x, y) |\; 0 \leq x \leq 2, \quad -\infty < y < \infty\}\;$ خوش‌وضع است.
+}
+
+\begin{align*}
+	y'(x) = y - x^{2} + 1, \quad 0 \leq x \leq 2, \quad y(0) = 0.5
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\rl{
+از آن‌جایی که $$| \frac{\partial f}{\partial y} (x, y) | = 1$$ بنابراین $f(x, y) = y - x^{2} + 1$ روی $D$ نسبت به$y$ در شرط لیپ شیتز $1$ صدق می‌کند و چون $f$ روی $D$ پیوسته نیز می‌باشد، پس مسئله‌ی مقدار اولیه خوش‌وضع است.\\
+جواب دقیق مسئله: $$y(x) = (x + 1)^{2} - 0.5e^^{x}$$
+}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+	نشان دهید مسئله‌ی مقدار اولیه‌ی زیر بر روی $D = \{(x, z) | 0 \leq x \leq 2, \quad -\infty < z < \infty\}$ خوش‌وضع است.
+}
+\begin{align*}
+	z'(x) = z - x^{2} + 1 + \delta, \quad 0 \leq x \leq 2, \quad z(0) = 0.5 + \delta
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\rl{
+جواب دقیق مسئله:
+$$z(x) = (x + 1)^{2} + (\delta + \delta_{0} - 0.5)e^{x} - \delta$$
+اگر $\epsilon$ را یک عدد مثبت در نظر گرفته و $|\delta| < \epsilon$ و $|\delta_{0}| < \epsilon$، آن‌گاه
+$$|y(x) - z(x)| = |(\delta + \delta_{0})e^{x} - \delta | \leq | \delta + \delta_{0}| e^{2} + |\delta| \leq \overbrace{2e^{2} + 1}^{k} \epsilon \quad \forall x \in [0, 2]
+}
+
+\hrule
+
+\begin{align}\label{eq:ch7-eq2}
+	y'(x) = f(x, y), \quad x \in [a, b], \quad \underbrace{{y(a) = \alpha}}_{\text{\rl{شرط اولیه}}}
+\end{align}
+
+\rl{
+در معادله دیفرانسیل \eqref{eq:ch7-eq2} $y$ تابع مجهولی است که در پی یافتن آن هستیم. روش‌هایی که در این‌جا برای حل عددی این معادله دیفرانیل به‌کار می‌گیریم، تقریب تابع $y$ را در کل بازه‌ی $[a, b]$ و به صورت پیوسته ارائه نمی‌دهند، بلکه تقریبا $y$ را در نقاطی گسسته از $[a, b]$ به نام نقاط شبکه محاسبه می‌کنند، سپس با استفاده از این تقریب‌های گسسته و با روش‌هایی نظیر درون‌یابی می‌توان $y$ را در کل بازه‌ی $[a, b]$ تقریب زد.\\
+بنا بر توضیحات فوق، ابتدا نقاط $a = x_{0} < x_{1} < \cdots < x_{n} < b$ را در بازه‌ی $[a, b]$ در نظر می‌گیریم و برای سادگی فرض می‌کنیم این نقاط متساوی‌الفاصله باشند:
+}
+
+\begin{align}\label{eq:ch7-eq3}
+	h = \frac{b - a}{N}, \quad x_{i+1} - x_{i} = h, \quad i = 0, \cdots, N-1, \quad \text{\rl{ : طول گام}} h
+\end{align}
+
+\rl{
+سپس با استفاده از مقدار اولیه‌ی $y(a) = y(x_{0}) = \alpha$ و معادله دیفرانسیل مورد نظر، مقدار $y$ را در نقاط $x_{i}$ که $i =1, \cdots, N$، تقریب می‌زنیم. مقدار $y$ در نقطه‌ی $x_{i}$ یعنی $y(x_{i})$ را با $y_{i}$ و تقریب $y_{i}$ که در صدد محاسبه‌ی آن هستیم را با $w_{i}$ نمایش می‌دهیم.
+}
+
+\begin{greenbox}{\rl{قضیه‌ی تیلور}}
+	\rl{
+	فرض کنیم $f \in c^{n} [a, b]$ و $f^{(n+1)}$ روی $(a, b)$ موجود بوده و $a_{0} \in [a, b]$. در این صورت برای هر $x \in [a, b]$، $c_{x}$ بین $x$ و $a_{0}$ وجود دارد به‌طوری که
+	}
+
+	\begin{align}
+		f(x) = f(a_{0}) + (x - a_{0}) f'(a_{0}) + \frac{(x - a_{0})^{2}}{2!} f''(a_{0}) & + \cdots + \frac{(x-a_{0})^{n}}{n!} f^{(n)} (a_{0})\\ &+ \frac{(x - a_{0})^{n+1}}{(n+1)!} f^{(n+1)}(c_{x})%%\\
+		%%\Rightarrow f(x) = f(a_{0}) + \sum_{i=1}^{n+1} \frac{(x - a_{0})^{i}}{i!} f^{(i)}(a_{0})
+	\end{align}
+\end{greenbox}
+
+\begin{greenbox}{\rl{روش اویلر}}
+	\rl{
+	در روش اویلر ابتدا بازه‌ی $[a, b]$ را با کمک نقاط $x_{i}$ ها که در صفحه‌ی قبل معرفی شد، گسسته‌سازی کرده و سپس قضیه‌ی تیلور را با $n=1$ و برای توابع $y$ (جواب معادله‌ی دیفرانسیل) و حول نقطه‌ی $x_{i}$ به کار می‌بریم:
+	}
+	
+	\begin{align}
+		y(x) = y(x_{i}) + (x-x_{i}) y'(x_{i}) + \frac{(x+x_{i})^{2}}{2} y''(c_{x})
+	\end{align}
+	
+	\rl{
+	و با قرار دادن $x = x_{i+1}$ در رابطه‌ی فوق و استفاده از تساوی $x_{i+1} - x_{i} = h$ به دست می‌آوریم:
+	}
+
+	\begin{align}\label{eq:ch7-eq4}
+		y(x_{i+1}) = y(x_{i}) + hy'(x_{i}) + \frac{h^{2}}{2} y''(c_{i})
+	\end{align}
+	
+	\rl{
+	که $c_{i}$ بین $x_{i}$ و $x_{i+1}$ است.\\
+	حال از آن‌جایی که $y$ جواب معادله‌ی دیفرانسیل \eqref{eq:ch7-eq2} است، پس
+	}
+	
+	\begin{align}
+		y'(x) = f(x, y) \Rightarrow y'(x_{i}) = f(x_{i}, y(x_{i}))
+	\end{align}
+
+	\rl{
+	و لذا با جای‌گذاری در \eqref{eq:ch7-eq4} خواهیم داشت:
+	}
+
+	\begin{align}
+		y(x_{i+1}) = y(x_{i}) + hf(x_{i}, y(x_{i})) + \frac{h^{2}}{2} y''(c_{i})
+	\end{align}
+	
+	\rl{
+	روش اویلر از جمله‌ی آخر تساوی فوق به‌عنوان جمله‌ی خطا صرف‌نظر کرده و تقریب‌های $w_{i}$ را به‌صورت زیر محاسبه می‌کند:
+	}
+	
+	\begin{align}
+		\left\{
+		\begin{array}{l l}
+			w_{0} = \alpha & \rightarrow \text{\rl{شرط اولیه}}\\
+			w_{i+1} = w_{i} + hf(x_{i}, w_{i}), & i=0, \cdots, n-1
+		\end{array}
+		\right\
+	\end{align}
+\end{greenbox}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+با استفاده از روش اویلر، معادله دیفرانسیل زیر را با $h=0.2$ حل کرده و جواب‌های تقریبی به دست آمده را با جواب دقیق مقایسه کنید.
+}
+
+\begin{align*}
+	y'(x) = y - x^{2} + 1, \quad x \in [0, 2], \quad y(0) = 0.5\\
+	\text{\rl{: جواب دقیق}} \quad y(x) = (x+1)^{2} - 0.5e^{x}
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\rl{
+با در نظر گرفتن $h=0.2$، نقاط $x_{i}$ ها به‌صورت زیر به‌دست می‌آیند:
+}
+
+\begin{center}
+	\begin{minipage}{0.3 \textwidth}
+		\begin{tikzpicture}[scale=0.5]
+			% Main line
+			\draw[thick] (0,0) -- (10,0);
+			% Points
+			\foreach \x/\label in {
+				0/{$x_0$},
+				2/{$x_1$},
+				4/{$x_2$},
+				7/{$\cdots$},
+				10/{$x_n$}
+			}{
+				\draw (\x,0) -- (\x,-0.15);
+				\node[below] at (\x,-0.15) {\label};
+			}
+			
+			% Coordinates above
+			\node[above] at (0,0) {$0$};
+			\node[above] at (2,0) {$0.2$};
+			\node[above] at (4,0) {$0.4$};
+			\node[above] at (10,0) {$2$};
+			
+		\end{tikzpicture}
+	\end{minipage}
+	
+	\begin{minipage}{0.6 \textwidth}
+		\begin{align*}
+			h = \frac{b-a}{N} \Rightarrow 0.2 = \frac{2-0}{N} \Rightarrow N = 10
+		\end{align*}
+	\end{minipage}
+\end{center}
+
+
+\rl{
+هم‌چنین داریم:
+}
+\begin{align*}
+	f(x, y) = y - x^{2} + 1, \qquad y(0) = 0.5 = \alpha
+\end{align*}
+\rl{
+بنابراین:
+}
+
+\begin{align*}
+	& \left\{
+	\begin{array}{l l}
+		w_{0} = \alpha = 0.5 &\\
+		w_{i+1} = w_{i} + h(w_{i} - x_{i}^{2} + 1), & i=0, \cdots, 9
+	\end{array}
+	\right. \\
+	& i=0: \qquad w_{1} = w_{0} + h(w_{0} - x_{0}^{2} + 1) = 0.5 + 0.2 (0.5 - 0 + 1) = 0.8\\
+	& i=1: \qquad w_{2} = w_{1} h(w_{1} -x_{1}^{2} + 1) = 0.8 + 0.2 (0.8 - 1.21^{2} + 1) = 1.152
+\end{align*}
+
+\rl{
+با ادامه‌ی روند فوق $w_{3}, w_{4}, \cdots, w_{10}$ را به‌دست می‌آوریم و با مقادیر دقیق مقایسه می‌کنیم.
+}
+
+\begin{align*}
+	\text{\rl{: جواب دقیق}} & y(x) = (x+1)^{2} -0.5e^{x}\\
+	& y_{i} = y(x_{i}) = (x_{i} + 1)^{2} -0.5e^{xi}
+\end{align*}
+
+\rl{
+جواب زیر اختلاف بین مقادیر تقریبی $w_{i}$ ها و مقادیر دقیق $y_{i}$ ها را گزارش می‌دهد:
+}
+
+\lr{
+\begin{table}[h]
+	\centering
+	\begin{tabular}{|c|c|}
+		\hline
+		$x_{i}$ & $|y_{i} - w_{i}|$\\
+		\hline
+		$0$ & $0$\\
+		$0.2$ & $0.029298$\\
+		$0.4$ & $0.062087$\\
+		$0.6$ & $0.098540$\\
+		$\vdots$ & $\vdots$\\
+		$1.8$ & $0.387022$\\
+		$2.0$ & $0.439687$\\
+		\hline
+	\end{tabular}
+\end{table}
+}
+
+\begin{greenbox}{\rl{قضیه.}}\label{eq:ch7-theorem5}
+	\rl{
+	فرض کنید تابع $f$ پیوسته بوده و روی
+	$$D = \{(x, y) | a \leq x \leq b, \quad -\infty < y < \infty\}$$
+	نسبت به $y$ در شرط لیپ شیتز با ثابت لیپ شیتز $L$ صدق کند. هم‌چنین برای جواب منحصربه‌فرد $y$، از معادله‌ی $y'(x) = f(x, y), \quad a \leq x \leq b, \quad y(a) = \alpha$ ثابت $M$ وجود داشته باشد به‌طوری که $|y''(x)| \leq M, \quad \forall x \in [a, b]$.\\
+	اگر $w_{0}, w_{1}, \cdots, w_{n}$ تقریب‌های تولیدشده با روش اویلر باشند، آن‌گاه:
+	}
+	
+	\begin{align}
+		|y(x_{i}) - w_{i}| \leq \frac{h M}{2L} \left[e^{L(x_{i} - a)} -1\right]
+	\end{align}
+\end{greenbox}
+
+\rl{
+برای استفاده از قضیه‌ی فوق، لازم است کران بالای $y''$ را داشته باشیم که با توجه به مجهول بودن $y$، معمولاً امکان‌پذیر نیست. اما اگر $\frac{\partial f}{\partial x}$ و $\frac{\partial f}{\partial y}$ وجود داشته باشد، با استغاده از قاعده‌ی زنجیره‌ای داریم:
+}
+
+\begin{align}
+	y''(x) = \frac{dy'}{dx} (x) = \frac{df}{dx} (x, y(x)) = \frac{\partial f}{\partial x} (x, y(x)) + \frac{\partial f}{\partial y} (x, y(x)) f(x, y(x))
+\end{align}
+
+\rl{
+و بدین ترتیب برخی مواقع با تساوی فوق ممکن است بتوانیم کران بالای $y''$ را به‌دست آوریم.
+}
+
+\rl{
+برای استفاده از قضیه‌ی فوق، لازم است کران بالای $y''$ را داشته باشیم که با توجه به مجهول بودن $y$، معمولاً امکان‌پذیر نیست. اما اگر $\frac{\partial f}{\partial x}$ و $\frac{\partial f}{\partial y}$ وجود داشته باشد با استفاده از قاعده‌ی زنجیره‌ای داریم:
+}
+\begin{align*}
+	y''(x) = \frac{d y'}{dx} (x) = \frac{d f}{d x} (x, y(x)) = \frac{\partial f}{\partial x} (x, y(x)) + \frac{\partial f}{\partial y} (x, y(x)) \cdot f(x, y(x))
+\end{align*}
+
+\rl{
+و بدین ترتیب برخی مواقع با تساوی فوق ممکن است بتوانیم کران بالای $y''$ را به دست آوریم.
+}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+با استفاده از قضیه‌ی فوق، برای تقریب‌های اویلر در حل معادله دیفرانسیل زیر کران بالا ارائه دهید.
+}
+\begin{align*}
+	y'(x) = y - x^{2} + 1, \quad 0 \leq x \leq 2, \quad y(0) = 0.5
+\end{align*}
+
+\paragraph{\rl{حل.}}
+\begin{align*}
+	& f(x, y) = y - x^{2} + 1\\
+	& \frac{\partial f}{\partial y} (x, y) = 1
+\end{align*}
+
+\rl{
+$f$ پیوسته است و روی $D$ در شرط لیپ شیتز با ثابت لیپ شیتز $L = 1$ صدق می‌کند.
+}
+\begin{align*}
+	\text{\rl{: جواب دقیق}} \quad & y(x) = (x+1)^{2} - 0.5 e^{x}\\
+	& y''(x) = 2 - 0.5 e^{x} \Rightarrow | y''(x) | \leq \underbrace{0.5 e^{x} -2}_{M} \quad \fotall x \in [0, 2]\\
+	h = 0.2 & | y_{i} - w_{i} | \leq 0.1 (0.5 e^{2}) (e^{xi} -1), \quad i=0, \cdots, 9
+\end{align*}
+
+\lr{
+\begin{table}[h]
+	\centering
+	\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+		\hline
+		$x_{i}$ & $0.2$ & $0.4$ & $0.6$ & $0.8$ & $1$ & $1.2$ & $1.4$ & $1.6$ & $1.8$ & $2$\\
+		\hline
+		\text{\rl{خطای واقعی}} &
+		$0.029$ & $0.062$ & $0.098$ & $0.138$ & $0.182$ & $0.230$ & $0.280$ & $0.333$ & $0.387$ & $0.439$\\
+		\hline
+		\text{\rl{کران خطا}} & 
+		$0.037$ & $0.083$ & $0.139$ & $0.207$ & $0.291$ & $0.393$ & $0.517$ & $0.669$ & $0.855$ & $1.082$\\
+		\hline
+	\end{tabular}
+\end{table}
+}
+
+\rl{
+با کوچک شدن گام $h$، انتظار داریم خطا کاهش یابد، ولی از آن‌جایی که با کوچک شدن $h$، محاسبات بیش‌تری انجام می‌گرد، خطای روند آن نیز زیاد می‌شود. در واقع آن‌چه در سیستم‌های نمایش ماشینی محاسبه می‌شود، به فرم زیر است:
+}
+\begin{align}
+	\left\{
+	\begin{array}{l l}
+		u_{0} = \alpha + \delta_{0} & \\
+		u_{i+1} = u_{i} + hf(x_{i}, u_{i}) + \delta_{i+1}, & i=0, \cdots, n-1
+	\end{array}
+	\right.\label{eq:euler_in_machines}
+\end{align}
+
+\rl{
+که $\delta_{i}$ خطای روندآف مربوط به محاسبه‌ی $u_{i}$ است. با در نظر گرفتن خطاهای روندآف، قضیه‌ \eqref{eq:ch7-theorem5} بدین صورت تغییر می‌یابد:
+}
+
+\begin{greenbox}{\rl{قضیه.}}
+	\rl{
+	فرض کنید $y(x)$ جواب منحصربه‌فرد معادله‌ی
+	}
+	\begin{align*}
+		y'(x) = f(x, y), \quad a \leq x \leq b, \quad y(a) = \alpha
+	\end{align*}
+
+	\rl{
+	و $u_{0}, u_{1}, \cdots, u_{n}$ تقریب‌های حاصل‌شده از  \eqref{eq:euler_in_machines} باشد. اگر $|\delta_{i}| < \delta$ برای هر $i = 0, \cdots, N$، با در نظر گرفتن مفروضات قضیه‌ی قبل، آن‌گاه داریم:
+	}
+	\begin{align}
+		|y_{i} = u_{i}| \leq \frac{1}{L} \left(\frac{hM}{2} + \frac{\delta}{h}\right) \left[e^{L(x_{i} - a)} - 1\right] + |\delta_{0}| e^{L(x_{i} - a)}, \quad i=0, \cdots, N
+	\end{align}
+\end{greenbox}
+
+\begin{align*}
+	\lim_{h \rightarrow 0} \left(\frac{hM}{2} + \frac{\delta}{h}\right) = \infty \rightarrow \text{\rl{انتظار می‌رود خطا برای مقادیر به اندازه‌ی کافی کوچک $h$ بزرگ شود.}}
+\end{align*}
+
+\begin{align*}
+	E(h) = \frac{hM}{2} + \frac{\delta}{h}, \quad & E'(h) = \frac{M}{2} - \frac{\delta}{h^{2}}\\
+	& E'(h) = 0 \Rightarrow \frac{M}{2} = \frac{\delta}{h^{2}} \Rightarrow h = \sqrt{\frac{2\delta}{M}}\\
+	h < \sqrt{\frac{2\delta}{M}} \Rightarrow E'(h) < 0 & \Rightarrow \text{\rl{$E(h)$ نزولی است.}}\\
+	h > \sqrt{\frac{2\delta}{M}} \Rightarrow E'(h) > 0 & \Rightarrow \text{\rl{$E(h)$ صعودی است.}}
+\end{align*}
+
+\rl{
+و بنابراین مینیمم مقدار $E(h)$ در $h = \sqrt{\frac{2\delta}{M}}$ به دست می‌آید.
+}
+
+\section{\rl{روش‌های تیلور مرتبه‌ی بالا}}
+\rl{
+در روش‌های تیلور مرتبه‌ی بالا، برای کاهش خطای تقریب، قضیه‌ی تیلور را برای تابع $y$ حول نقطه‌ی $x_{i}$ و با $n>1$ در نظر گرفته و سپس روش عددی را استخراج می‌کنیم:
+}
+\begin{align*}
+	y(x) = y(x_{i}) + (x - x_{i}) y'(x_{i}) + \frac{(x-x_{i})^{2}}{2} y''(x_{i}) + \cdots & + \frac{(x-x_{i})}{n!} y^{(n)}(x_{i})\\
+	& + \frac{(x-x_{i})^{n+1}}{(n+1)} y^{(n+1)} (c_{x})
+\end{align*}
+
+\r{
+مجدداً با قرار دادن $x = x_{i+1}$ و استفاده از $x_{i+1} - x_{i} = h$، خواهیم داشت:
+}
+\begin{align}\label{eq:this_eq1}
+	y(x_{i+1}) = y(x_{i}) + hy'(x_{i}) + \frac{h^{2}}{2} y''(x_{i}) + \cdots + \frac{h^{n}}{n!} y^{(n)} (x_{i}) + \frac{h^{n+1}}{(n+1)!} y^{(n+1)}(c_{i})
+\end{align}
+
+\rl{
+که $c_{i} \in (x_{i}, x_{i+1})$.\\
+از آن‌جایی که $y$ جواب معادله دیفرانسیل
+%%TODO 
+است، پس
+}
+\begin{align*}
+	y'(x) = f(x, y) \Rightarrow & y'(x_{i}) = f(x_{i}, y(x_{i}))\\
+	y''(x) = f'(x, y) \Rightarrow & y''(x_{i}) = f'(x_{i}, y(x_{i}))\\
+	\vdots & \vdots\\
+	y^{(k)}(x) = f^{(k-1)} (x, y) \Rightarrow y^{(k)}(x_{i}) = f^{(k-1)} (x_{i}, y(x_{i}))
+\end{align*}
+
+\rl{
+و با جای‌گذاری تساوی‌های فوق در رابطه‌ی \eqref{eq:this_eq1}، به‌دست می‌آوریم:
+}
+\begin{align*}
+	y(x_{i+1}) = y(x_{i}) + & hf(x_{i}, y(x_{i})) + \frac{h^{2}}{2} f'(x_{i}, y(x_{i})) + \cdots\\
+	& \frac{h^{n}}{n!} f^{(n-1)}(x_{i}, y(x_{i})) + \frac{h^{n+1}}{(n+1)!} y^{(n+1)}(c_{i})
+\end{align*}
+
+\rl{
+با صرف نظر کردن از جمله‌ی آخر تساوی فوق به‌عنوان جمله‌ی خطا، روش تیلور مرتبه‌ی $n$، تقریب‌های $w_{i}$ را به‌صورت زیر محاسبه می‌کند:
+}
+\begin{align}\label{eq:taylor-method-order-n}
+	\left\{
+	\begin{array}{l}
+		w_{0} = \alpha\\
+		w_{i+1} = w_{i} + hf(x_{i}, w_{i}) + \frac{h^{2}}{2} f'(x_{i}, w_{i}) + \cdots \frac{h^{n}}{n!} f^{(n-1)}(x_{i}, w_{i}))\qquad i=0, \cdots, N-1
+	\end{array}
+	\right.
+\end{align}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+معادله دیفرانسیل زیر را با روش‌های تیلور مرتبه‌ی $2$ و تیلور مرتبه‌ی $4$ با $h = 0.2$ حل کرده و تقریب‌های به‌دست آمده را با جواب دقیق معادله مقایسه کنید.
+}
+\begin{align*}
+	& y'(x) = y - x^{2} + 1, \quad x \in [0, 2], y(0) = \underbrace{0.5}_{\alpha}\\
+	& \text{\rl{:جواب دقیق}} \; y(x) = (x+1)^{2} - 0.5e^{x}
+\end{align*}
+
+\paragraph{\r{حل.}}
+
+\rl{
+ابتدا روش تیلور مرتبه‌ی $2$ را به کار می‌بریم. با قرار دادن $n=2$ در فرمول بازگشتی روش تیلور مرتبه‌ی $n$ در انتهای صفحه‌ی قبل، داریم:
+}
+\begin{align*}
+	& h = \frac{b-a}{N} \Rightarrow 0.2 = \frac{2 - 0}{N} \Rightarrow N = 10\\
+	& \left\{
+	\begin{array}{l}
+		w_{0} = \alpha\\
+		w_{i+1} = w_{i} + hf(x_{i}, w_{i}) + \frac{h^{2}}{2} f'(x_{i}, w_{i}) \quad i=0, \cdots, 9
+	\end{array}
+	\right.\\
+	& f(x, y) = y - x^{2} + 1\\
+	& \Rightarrow f'(x, y) = \frac{d}{d \, x} (y - x^{2} + 1) = y' - 2x = y - x^{2} + 1 - 2x
+\end{align*}
+
+\rl{
+دقت کنید که در تساوی آخر رابطه‌ی فوق به‌جای $y'$، از معادله دیفرانسیل استفاده کرده و قرار داده‌ایم: $y' = y - x^{2} + 1$.\\
+حال داریم:
+}
+\begin{align*}
+	& \left\{
+	\begin{array}{l l}
+		w_{0} = 0.5\\
+		w_{i+1} = w_{i} + h(w_{i} - x_{i}^{2} + 1) + \frac{h^{2}}{2} (w_{i} - x_{i}^{2} + 1 - 2x_{i}) \quad i=0, \cdots, 9
+	\end{array}
+	\right.\\
+	i=1 \; : \; & \begin{array}{l l}
+		w_{1} & = w_{0} + h(w_{0} - x_{0}^{2} + 1) + \frac{h^{2}}{2} (w_{0} - x_{0}^{2} + 1 - 2x_{0})\\
+		& = 0.5 + 0.2(0.5 - 0 + 1) + \frac{(0.2)^{2}}{2} (0.5 - 0 + 1 - (2 \times 0)) = 0.83 
+	\end{array}\\
+	i=2 \; : \; & \begin{array}{l l}
+		w_{2} & = w_{1} + h(w_{1} - x_{1}^{2} + 1) + \frac{h^{2}}{2} (w_{1} - x_{1}^{2} + 1 - 2x_{1})\\
+		& = 0.83 + 0.2(0.83 - (0.2)^{2} + 1) + \frac{(0.2)^{2}}{2} (0.83 - (0.2)^{2} + 1 - (2 \times 0.2)) = 1.2158
+	\end{array}
+\end{align*}
+
+\rl{
+و با ادامه‌ی روند فوق به ترتیب $w_{3}, \cdots, w_{10}$ را به دست می‌آوریم.\\
+حال روش تیلور مرتبه‌ی $4$ را به کار می‌بریم. با قرار دادن $n=4$، در روش تیلور مرتبه‌ی $n$ خواهیم داشت:
+}
+
+\begin{align*}
+	& \left\{
+	\begin{array}{l l}
+		w_{0} = \alpha & \\
+		w_{i+1} = w_{i} & + h(w_{i} - x_{i}^{2} + 1) + \frac{h^{2}}{2} (w_{i} - x_{i}^{2} + 1 - 2x_{i})\\
+		& + \frac{h^{3}}{2!} f''(x_{i}, w_{i}) + \frac{h^{4}}{4!} f''(x_{i}, w_{i}) \quad i=0, \cdots, 9
+	\end{array}
+	\right.\\
+	& f(x, y) = y - x^{2} + 1\\
+	& f'(x, y) = y' - 2x + 1 = y - x^{2} + 1 - 2x\\
+	& f''(x, y) = y' - 2x - 2 = y - x^{2} + 1 - 2x - 2 = y - x^{2} - 2x - 1\\
+	& f'''(x, y) = y' - 2x - 2= y - x^{2} + 1 - 2x - 2 = y - x^{2} - 2x - 1\\
+	& \left\{
+	\begin{array}{l l}
+		w_{0} = 0.5 & \\
+		w_{i+1} = w_{i} & + h(w_{i} - x_{i}^{2} + 1)
+		+ \frac{h^{2}}{2} (w_{i} - x_{i}^{2} + 1 - 2x_{i})\\
+		& + \frac{h^{3}}{2!} (w_{i} - x_{i}^{2} - 2x_{i} - 1) \\
+		& + \frac{h^{4}}{4!} (w_{i} - x_{i}^{2} - 2x_{i} - 1) \quad i=0, \cdots, 9
+	\end{array}
+	\right.
+\end{align*}
+
+\rl{
+مشابه روش تیلور مرتبه‌ی $2$، در این جا نیز با قرار دادن $h = 0.2$ و با استفاده از $w_{0} = 0.5$، به‌ترتیب مقادیر $w_{1}, w_{2}, \cdots, w_{10}$ را محاسبه می‌کنیم.\\
+خطای ناشی از تقریب‌های روش تیلور مرتبه‌ی $2$ و روش تیلور مرتبه‌ی $4$ در جدول زیر آمده است:
+}
+
+\lr{
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|c|c|c|c|}
+			\hline
+			$x_{i}$ & $|y_{i} - w_{i}| $\text{\rl{با روش اویلر}}
+			& $|y_{i} - w_{i}|$  \text{\rl{با روش تیلور مرتبه‌ی $2$}}
+			&  $|y_{i} - w_{i}|$  \text{\rl{با روش تیلور مرتبه‌ی $4$}}\\
+			\hline
+			$0$ & $0$ & $0$ & $0$\\
+			$0.2$ & $0.029298$ & $0.00070$ & $0.000001$\\
+			$0.4$ & $0.062087$ & $0.001712$ & $0.000003$\\
+			$0.6$ & $0.098540$ & $0.003135$ & $0.000006$\\
+			$\vdots$ & $\vdots$ & $\vdots$ & $\vdots$\\
+			$1.8$ & $0.387022$ & $0.031122$ & $0.000062$\\
+			$2.0$ & $0.439687$ & $0.042212$ & $0.000083$\\
+			\hline
+		\end{tabular}
+	\end{table}
+}
+
+\rl{
+از آن‌جایی که این معادله دیفرانسیل را در مثال قبلی با روش اویلر نیز حل کردیم، برای مقایسه‌ی نتایج حاصل از هر سه روش، مجدداً نتایج روش اویلر را در جدول فوق نیز آورده‌ایم.\\
+دقت کنید که روش اویلر، همان روش تیلور مرتبه‌ی $1$ است.
+}
+
+\section{\rl{خطای برشی موضعی}}
+
+\rl{
+خطای برشی موضعی در هر مرحله، میزان صدق کردن جواب دقیق در معادله‌ی بازگشتی که با استفاده از تقریب‌ها به دست آمده، مشخص می‌کند.\\
+معادله‌ی مقدار اولیه‌ی زیر را در نظر بگیرید:
+}
+
+\begin{align*}
+	y'(x) = f(x, y), \qquad a \leq x \leq b, \qquad y(a) = \alpha
+\end{align*}
+
+\begin{greenbox}{\rl{فرم کلی معادله‌ی تفاضلی (بازگشتی)}}
+	\begin{align}
+		\left\{
+		\begin{array}{l l}
+			w_{0} = \alpha &\\
+			w_{i+1} = w_{i} + h \phi(x_{i}, w_{i}) & i = 0, \cdots, N-1
+		\end{array}
+		\right.
+	\end{align}
+
+	\rl{
+		خطای برشی موضعی به‌صورت زیر تعریف می‌شود:
+	}
+\begin{align}
+		I_{i+1} (h) = \frac{y_{i+1} - y_{i}}{h} - \phi(x_{i}, y_{i}), \qquad i=0, \cdots, N-1
+	\end{align}
+\end{greenbox}
+
+\paragraph{\rl{مثال.}}
+\rl{
+خطای برشی موضعی روش اویلر:
+}
+\begin{align*}
+	& \left\{
+	\begin{array}{l l}
+		w_{0} = \alpha &\\
+		w_{i+1} = w_{i} + h \overbrace{f(x_{i}, w_{i})}^{\phi(x_{i}, w_{i})}, & i=0, \cdots, N-1
+	\end{array}
+	\right.\\
+	& I_{i+1} (h) = \frac{y_{i+1} - y_{i}}{h} - f(x_{i}, y_{i}) = \frac{h}{2} y''(c_{i})
+\end{align*}
+
+\rl{
+که $c_{i}$ بین $x_{i}, x_{i+1}$ است. اگر $y''$ در بازه‌ی $[a, b]$ توسط $M$ کران‌دار باشد،
+}
+\begin{align*}
+	\boxed{y_{i+1} = y_{i} + hf(x_{i}, y_{i}) + \frac{h^{2}}{2} y''(c_{i})} 
+\end{align*}
+
+\rl{
+یعنی $|y''(x)| \leq M , \qquad \forall x \in [a, b]$ آن‌گاه $|I_{i+1} (h)| \leq \frac{h}{2} M \rightarrow O(h)$.
+}
+
+\begin{redbox}{\rl{تمرین.}}
+	\rl{
+	نشان دهید خطای برشی موضعی روش تیلور مرتبه‌ی $n$، از $O(h^{n})$ است.
+	}
+\end{redbox}
+
+\rl{
+روش‌های تیلور مرتبه‌ی بالا اگرچه دراای دقت خوبی هستند، ولی دارای این عیب هستند که نیازی به محاسبه‌ی مشتقات تابع $f(x, y)$ دارند و این یک فرآیند زمان‌بر و گاهاً پیچیده است. در ادامه به معرفی روش‌های رانگه-کوتا می‌پردازیم که مانند روش‌های تیلور مرتبه‌ی بالا دقت خوبی دارند و علاوه‌بر این دارای این مزیت هستند که نیازی به محاسبه‌ی مشتقات تابع $f$ ندارند.
+}
+
+\section{\rl{روش‌های رانگه-کوتای مرتبه‌ی دو}}
+
+\rl{
+خطای برشی موضعی روش‌های رانگه-کوتای مرتبه‌ی دو، از $O(h^{2})$ می‌باشد که در این‌جا به معرفی چند نمونه از این روش‌ها می‌پردازیم:
+}
+\begin{align}
+	& \left\{
+	\begin{array}{l l}
+		w_{0} = \alpha & \\
+		w_{i+1} = w_{i} + hf(x_{i} + \frac{h}{2}, w_{i} + \frac{h}{2} f(x_{i}, w_{i})), & i=0, \cdots, N-1
+	\end{array}
+	\right.\\
+	& \left\{ \label{eq:runge-kuta1}
+	\begin{array}{l l}
+		w_{0} = \alpha & \\
+		w_{i+1} = w_{i} + hf\left[ f(x_{i}, w_{i}) + f(x_{i+1}, w_{i} + h f(x_{i}, w_{i})) \right],  & i=0, \cdots, N-1
+	\end{array}
+	\right.
+\end{align}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+معادله دیفرانسیل زیر را با یک روش رانگه-کوتای مرتبه‌ی دو با $h=0.2$ حل کنید.
+}
+\begin{align*}
+	y'(x) = y - x^{2} + 1, \qquad x \in [0, 2], \qquad y(0) = 0.5
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\rl{
+با استفاده از روش رانگه-کوتای مرتبه‌ی دو زیر، مسئله را حل می‌کنیم:
+}
+\begin{align*}
+	\eqref{eq:runge-kuta1} \Rightarrow
+	\left\{ 
+	\begin{array}{l l}
+		w_{0} = \alpha & \\
+		w_{i+1} = w_{i} + hf\left[ f(x_{i}, w_{i}) + f(x_{i+1}, w_{i} + h f(x_{i}, w_{i})) \right],  & i=0, \cdots, N-1
+	\end{array}
+	\right.
+\end{align*}
+
+\rl{
+از آن‌جایی که $h = \frac{b-a}{N} = 0.2$ و $a = 0$ و $b=2$، بنابراین $N = 10$. هم‌چنین $f(x, y) = y - x^{2} + 1$. با در نظر گرفتن ضابطه‌ی $f$ به‌صورت فوق و جای‌گذاری آن در \eqref{eq:runge-kuta} داریم:
+}
+\begin{align}\label{eq:runge-kuta2}
+	w_{i+1} &= w_{i} + \frac{h}{2} \left[ \underbrace{w_{i} - x_{i}^{2}}_{f(x_{i}, w_{i})} + \underbrace{w_{i} + hf(x_{i}, w_{i}) - x_{i+1}^{2} + 1}_{f(x_{i+1}, w_{i} + hf(x_{i}, w_{i}))} \right]\\
+	&= w_{i} + \frac{h}{2} \left[ w_{i} - x_{i}^{2} + 1 + w_{i} + h(w_{i} - x_{i}^{2} + 1) - x_{i+1}^{2} + 1 \right]
+\end{align}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+	% Main line
+	\draw[thick] (0,0) -- (10,0);
+	% Points
+	\foreach \x/\label in {
+		0/{$x_0$},
+		2/{$x_1$},
+		4/{$x_2$},
+		7/{$\cdots$},
+		10/{$x_{10}$}
+	}{
+		\draw (\x,0) -- (\x,-0.15);
+		\node[below] at (\x,-0.15) {\label};
+	}
+	
+	% Coordinates above
+	\node[above] at (0,0) {$0$};
+	\node[above] at (2,0) {$0.2$};
+	\node[above] at (4,0) {$0.4$};
+	\node[above] at (10,0) {$2$};
+\end{tikzpicture}
+\end{center}
+
+\rl{
+به ازای $i=0, 1, \cdots, 9$ و جای‌گذاری $x_{i}$ ها و $w_{i}$ ها در هر مرحله در \eqref{eq:runge-kuta2}، $w_{i+1}$ ها به دست می‌آیند. به‌عنوان نمونه به‌ازای $i=0$  داریم:
+}
+
+\begin{align*}
+	w_{1} &= w_{0} + \frac{h}{2} \left[ w_{0} - x_{0}^{2} + 1 + w_{0} + h (w_{0} - x_{0}^{2} + 1) - x_{1}^{2} + 1 \right]\\
+	&= 0.5 + \frac{0.2}{2} \left[ 0.5 - 0 + 1 + 0.5 + 0.2 (0.5 - 0 + 1) - (0.2)^{2} + 1 \right] = 0.826
+\end{align*}
+
+\rl{
+به همین ترتیب $w_{2}, w_{3}, \cdots, w_{10}$ را به دست می‌آوریم. جواب دقیق معادله دیفرانسیل در نظر گرفته‌شده برابر با $y(x) = (x+1)^{2} - 0.5e^{x}$ می‌باشد. با توجه به این جواب دقیق، خطا در هر مرحله را محاسبه کرده و در جدول زیر گزارش داده‌ایم.
+}
+
+\lr{
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|c|c|c|c|c|c|c|c|}
+			\hline
+			$x_{i}$ & $0$ & $0.2$ & $0.4$ & $0.6$ & $\cdots$ & $1.8$ & $2.0$ \\
+			\hline
+			$|y_{i} - w_{i}|$ &$0$ & $0.0032$ & $0.0071$ & $0.0116$ & $\cdots$ & $0.0595$ & $0.0724$ \\
+			\hline
+		\end{tabular}
+	\end{table}
+}
+
+\rl{
+که $y_{i} = y(x_{i}) \cdot (x_{i} + 1)^{2} - 0.5 e^{xi}$.
+}
+
+\section{\rl{روش رانگه-کوتای مرتبه‌ی چهار}}
+
+\rl{
+یکی از مرسوم‌ترین روش‌های رانگه-کوتا، روش رانگه-کوتای مرتبه‌ی چهار به فرم زیر می‌باشد:
+}
+
+\begin{align*}
+	\left\{
+	\begin{array}{l l}
+		w_{0} = \alpha & \\
+		K_{1} = h f (x_{i}, w_{i}) & \\
+		K_{2} = h f(x_{i} + \frac{h}{2} , w_{i} + \frac{K_{1}}{2})\\
+		K_{3} = h f(x_{i} + \frac{h}{2}, w_{i} + \frac{K_{2}}{2})\\
+		K_{4} = h f(x_{i+1}, w_{i} + K_{3})\\
+		w_{i+1} = w_{i} + \frac{1}{6} (K_{1} + 2 K_{2} + 2K_{3} + K_{4}) & i =0, \cdots, N-1
+	\end{array}
+	\right.
+\end{align*}
+
+\rl{
+اگر $y$، جواب معادله‌، پنج بار مشتق پیوسته داشته باشد، این روش رانگه-کوتا، خطای برشی موضعی $O(h^{4})$ دارد. دقت کنیم که $K_{1}, K_{2}, K_{3}, K_{4}$ در هر مرحله باید محاسبه شوند و در واقع به $i$ بستگی دارند.
+}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+معادله دیفرانسیل زیر را با روش رانگه-کوتای مرتبه‌ی چهار با $h = 0.2$ حل کنید.
+}
+
+\begin{align*}
+	y'(x) = y - x^{2} + 1, \qquad x \in [0 ,2], \qquad y(0) = 0.5
+\end{align*}
+
+\paragraph{\rl{حل.}}
+\rl{
+داریم $f(x, y) = y - x^{2} + 1, \qquad h =0.2 = \frac{b - a}{N} = \frac{2-0}{N} \Rightarrow N = 10$.
+}
+\begin{align*}
+	\left\{
+	\begin{array}{l}
+		w_{0} = 0.5  \\
+		K_{1} = 0.2 f (0, 0.5) = 0.2 (0.5 - 0 + 1) = 0.3 \\
+		K_{2} = 0.2 f(0.1, 0.65) = 0.328\\
+		K_{3} = 0.2 f(0.1, 0.664) = 0.3308\\
+		K_{4} = 0.2 f(0.2, 0.8308) = 0.35816\\
+		w_{i+1} =0.5 + \frac{1}{6} (0.3 + 2 (0.328) + 2 (0.3308) + 35816 = 0.8292933
+	\end{array}
+	\right.
+\end{align*}
+
+\rl{
+با ادامه همین روند $w_{2}, \cdots, w_{10}$ را محاسبه کرده و با استفاده از جواب دقیق معادله که قبلاً ارئه شده بود، خطا را محاسبه می‌کنیم.
+}
+
+\lr{
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|c|c|c|c|c|c|c|c|}
+			\hline
+			$x_{i}$ & $0$ & $0.2$ & $0.4$ & $0.6$ & $\cdots$ & $1.8$ & $2.0$ \\
+			\hline
+			$|y_{i} - w_{i}|$ &$0$ & $0.0000053$ & $0.0000114$ & $0.0116$ & $\cdots$ & $0.0000906$ & $0.0001089$ \\
+			\hline
+		\end{tabular}
+	\end{table}
+}
+
+\subsection{\rl{هزینه‌ی محاسباتی}}
+
+\rl{
+بیش‌ترین هزینه‌ی محاسباتی در روش‌های رانگه-کوتا مربوط به محاسبه‌ی تابع $f$ است و معمولاً از این معیار برای مقایسه‌ی هزینه‌ی محاسباتی استفاده می‌شود. در روش‌های رانگه-کوتای مرتبه‌ی دو نیاز به دو بار محاسبه‌ی تابع $f$ در هر مرحله و در روش رانگه-کوتای مرتبه‌ی چهار، نیاز به چهاربار محاسبه‌ی تابع $f$ در هر مرحله داریم. حال روش اویلر را در نظر بگیرید که در هر مرحله نیاز به یک بار محاسبه‌ی تابع $f$ دارد. می‌دانیم که در روش‌های عددی مبتنی بر گسسته‌سازی با کوچک شدن $h$، معمولاً خطا کاهش می‌یابد. معادله دیفرانسیل مثال‌های قبل را در نظر بگیرید. می‌خواهیم مقدار تقریبی جواب را در نقاط $0.1$، $0.2$، $0.3$، $0.4$، و $0.5$ با استفاده از روش اویلر با $h=0.025$ و روش رانگه-کوتای مرتبه‌ی چهار با $h=0.1$ بیابیم. جدول زیر نتایج عددی حاصل از به‌کار گیری این روش‌ها را نشان می‌دهد.
+}
+
+\lr{
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|c|c|c|c|c|c|}
+			\hline
+			$x_{i}$ & $0$ & $0.2$ & $0.3$ & $0.4$ & $0.5$\\
+			\hline
+			\text{\rl{جواب دقیق}} 
+			&$0.657414$ & $0.829298$ & $1.015070$ & $1.214087$ & $1.425639$\\
+			\text{\rl{روش اویلر}} 
+			&$0.655498$ & $0.825338$ & $1.008933$ & $1.205634$ & $1.414726$\\
+			\hline
+			\text{\rl{روش رانگه-کوتا}} 
+			&$0.657414$ & $0.829298$ & $1.015070$ & $1.214086$ & $1.425638$\\
+			\hline
+		\end{tabular}
+	\end{table}
+}
+
+\rl{
+روش اویلر با $h=0.025$ برای تقریب در نقاط $0.1$ و $0.2$ و $0.5$ برای رسیدن به نقطه‌ی بعدی نیاز به $4$ بار محاسبه‌ی تابع $f$  دارد (مشابه روش رانگه-کوتای مرتبه‌ی چهار)، ولی دقت روش رانگه-کوتا بیش‌تر است.
+}
+
+\subsection{\rl{حل عددی دستگاه‌های معادلات دیفرانسیل مرتبه‌ی اول}}
+
+\rl{
+دستگاه معادلات دیفرانسیل معمولی مرتبه‌ی اول زیر را در نظر بگیرید:
+}
+
+\begin{align} \label{eq:system-ode-order1}
+	\left\{
+	\begin{array}{l l l}
+		y_{1}'(x) = f_{1}(x, y_{1}, \cdots, y_{m}), & & y_{1} (a) = \alpha_{1}\\
+		y_{2}'(x) = f_{2} (x, y_{1}, \cdots, y_{m}) & & y_{2} (a) = \alpha_{2}\\
+		\vdots  & x \in [a, b], & \vdots\\
+		y_{m}'(x) = f_{m} (x, y_{1}, \cdots, y_{m}), && y_{m} (a) = \alpha_{m}
+	\end{array}
+	\right.
+\end{align}
+
+\rl{
+در این دستگاه توابع $y_{1}, y_{2}, \cdots, y_{m}$ مجهول هستند که در صدد یافتن تقریب‌هایی برای آن‌ها هستیم. مانند بخش‌های قبل، ابتدا بازه‌ی $[a, b]$ را با کمک نقاط $\alpha = x_{0} < x_{1} < \cdots < x_{N} = b$ گسسته‌سازی می‌کنیم که $x_{i+1} - x_{i} = h, \quad i=0, \cdots, N-1, \quad h = \frac{b-a}{N}$.\\
+قرار می‌دهیم:
+}
+
+\begin{align}
+	Y(x) =
+	\begin{bmatrix}
+		y_{1} (x)\\ y_{2}(x)\\ \vdots\\ y_{m}(x)
+	\end{bmatrix}, \quad
+	F(x, Y(x)) = F(x, 
+	\begin{bmatrix}
+		y_{1} (x)\\ y_{2}(x)\\ \vdots\\ y_{m}(x)
+	\end{bmatrix}
+	) = \begin{bmatrix}
+		f_{1} (x, y_{1}, \cdots, y_{m})\\
+		f_{2} (x, y_{1}, \cdots, y_{m})\\
+		\vdots\\
+		f_{m} (x, y_{1}, \cdots, y_{m})
+	\end{bmatrix}
+\end{align}
+
+\rl{
+با در نظر گرفتن بردارهای فوق و نیز دستگاه \eqref{eq:system-ode-order1} داریم:
+}
+\begin{align} \label{eq:system-ode-order1-matrix-form}
+	Y'(x) = F(x, Y(x)), \qquad x \in [a, b], \qquad Y(a) = \begin{bmatrix}
+		y_{1} (a)\\ y_{2}(a)\\ \vdots\\ y_{m}(a)
+	\end{bmatrix} = \begin{bmatrix}
+	\alpha_{1} \\ \alpha_{2} \\ \vdots\\ \alpha_{m}
+\end{bmatrix}
+\end{align}
+
+\rl{
+حال روش‌هایی که تا کنون برای حل یک معادله‌ی دیفرانسیل داشتیم را می‌توانیم روی \eqref{eq:system-ode-order1-matrix-form} به‌کار بگیریم، با این تفاوت که در این حالت جدید، بردارها جایگزین اسکالرها می‌شوند.\\
+به‌عنوان مقال روش اویلر برای حل دستگاه معادلات دیفرانسیل به‌صورت زیر تعمیم داده می‌شود:
+}
+\begin{align} \label{eq:euler-method-matrix-form}
+	\left\{
+	\begin{array}{l l}
+		W_{0} = \begin{bmatrix}
+				\alpha_{1}\\ \alpha_{2}\\ \vdots\\ \alpha_{m}
+			\end{bmatrix}\\
+		W_{i+1} = W_{i} + h F(x_{i}, W_{i}), & i = 0, \cdots, N-1
+	\end{array}
+	\right.
+\end{align}
+
+\rl{
+هر $W_{i}$ یک بردار $m$ تایی می‌باشد که مولفه‌های آن به ترتیب تقریب $y_{1}(x_{i}), y_{2} (x_{i}), \cdots, y_{m}(x_{i})$ می‌باشند. برای درک بهتر، مثال زیر را در نظر بگیرید:
+}
+
+\paragraph{\rl{مثال.}}
+\rl{
+با استفاده از روش اویلر، دستگاه معادلات دیفرانسیل زیر را با $h=0.1$ حل کرده و تقریب‌هایی برای $y_{1} (0.2)$ و $y_{2}(0.2)$ بیابید.
+}
+\begin{align*}
+	\left\{
+	\begin{array}{l l l}
+		y_{1}'(x) = \overbrace{ y_{1} - y_{2} + 2}^{f_{1}}, & x \in [0, 1], & y_{1} (0) = \overbrace{-1}^{\alpha_{1}}\\
+		y_{2}'(x) = \overbrace{-y_{1} + y_{2} + 4x}^{f_{2}}, & & y_{2} (0) = \overbrace{0}^{\alpha_{2}}
+	\end{array}
+	\right.
+\end{align*}
+
+\paragraph{\rl{حل.}}
+\rl{
+طبق آن‌چه گفته شد، قرار می‌دهیم:
+}
+\begin{align*}
+	& Y(x) = \begin{bmatrix}
+		y_{1} (x)\\ y_{2}(x)
+	\end{bmatrix}, F(x, Y(x)) = F(x, \begin{bmatrix}
+		y_{1}\\ y_{2}
+	\end{bmatrix}) = \begin{bmatrix}
+		y_{1} - y_{2} + 2\\ -y_{1} + y_{2} + 4x
+	\end{bmatrix} \\
+	& W_{0} = \begin{bmatrix}
+		\alpha_{1}\\ \alpha_{2}
+	\end{bmatrix} = \begin{bmatrix}
+		-1 \\ 0
+	\end{bmatrix}\\
+	& \begin{aligned} W_{1} = W_{0} + hf(x_{0}, W_{0})
+		& = \begin{bmatrix}
+			-1\\ 0
+		\end{bmatrix} + 0.1 F(\overbrace{0}^{\text{\rl{به‌جای $x$}}} \begin{bmatrix} -1 \\ 0 \end{bmatrix})\\
+		& = \begin{bmatrix}
+			-1\\ 0
+		\end{bmatrix} + 0.1 \begin{bmatrix} -1 -0 +2\\ -(-1) + 0 + (4 \times 0) \end{bmatrix}\\
+		& = \begin{bmatrix}
+			-1\\ 0
+		\end{bmatrix} + 0.1 \begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} -0.9\\ 0.1 \end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y_{1}(0.1)$}}\\ \rightarrow \text{\rl{تقریب $y_{2} (0.1)$}} \end{matrix}
+	\end{aligned}\\
+	& \begin{aligned} W_{2} = W_{1} + hf(x_{1}, W_{1})
+		& = \begin{bmatrix}
+			-0.9\\ 0.1
+		\end{bmatrix} + 0.1 F(0.1, \begin{bmatrix} -0.9 \\ 0.1 \end{bmatrix})\\
+		& = \begin{bmatrix}
+			-0.9\\ 0.1
+		\end{bmatrix} + 0.1 \begin{bmatrix} -0.9 -0.1 +2\\ -(-0.9) + 0.1 + (4 \times 0.1) \end{bmatrix}\\
+		& = \begin{bmatrix}
+			-0.9\\ 0.1
+		\end{bmatrix} + 0.1 \begin{bmatrix} 1 \\ 1.4 \end{bmatrix} = \begin{bmatrix} -0.8\\ 0.24 \end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y_{1}(0.2)$}}\\ \rightarrow \text{\rl{تقریب $y_{2} (0.2)$}} \end{matrix}
+	\end{aligned}
+\end{align*}
+
+\rl{
+حال تعمیم روش دیگری نظیر تیلور مرتبه‌ی دو را برای مثال قبل بررسی می‌کنیم.\\
+روش تیلور مرتبه‌ی دو:
+}
+\begin{align*}
+	\left\{
+	\begin{array}{l l}
+		W_{0} = \begin{bmatrix}
+			\alpha_{1}\\ \alpha_{2}
+		\end{bmatrix}\\
+		W_{i+1} = W_{i} + h F(x_{i}, W_{i}) + \frac{h^{2}}{2} F'(x_{i}, W_{i}), & i=0, \cdots, 9
+	\end{array}
+	\right.
+\end{align*}
+
+\rl{
+در روش تیلور مرتبه‌ی دو، نیاز به $F'$ داریم:
+}
+\begin{align*}
+	F(x, \begin{bmatrix} y_{1}\\ y_{2} \end{bmatrix}) = \begin{bmatrix} y_{1} - y_{2} + 2\\ -y_{1} + y_{2} + 4x \end{bmatrix}\\
+	F'(x, \begin{bmatrix} y_{1}\\ y_{2} \end{bmatrix}) - \begin{bmatrix} y_{1}' - y_{2}'\\ -y_{1}' + y_{2}' + 4 \end{bmatrix} - \begin{bmatrix} y_{1} - y_{2} + 2 - (-y_{1}) - y_{2} + 4x)\\ -(y_{1} - y_{2} + 2) + (-y_{1} + y_{2} + 4x) + 4 \end{bmatrix}
+\end{align*}
+
+\rl{
+در تساوی آخر، از معادلات دیفرانسیل اولیه در جای‌گذاری $y_{1}'$ و $y_{2}'$ استفاده کرده‌ایم.
+}
+\begin{align*}
+	& W_{0} = \begin{bmatrix} -1\\ 0 \end{bmatrix}\\
+	& \begin{aligned}
+		W_{1} &= W_{0} + h F(x_{0}, W_{0}) + \frac{h^{2}}{2} F'(x_{0}, W_{0})\\
+		&= \begin{bmatrix} -1\\ 0 \end{bmatrix} + (0.1) F(0, \begin{bmatrix} -1\\ 0 \end{bmatrix}) + \frac{(0.1)^{2}}{2} F'(0, \begin{bmatrix} -1\\ 0 \end{bmatrix})\\
+		&= \begin{bmatrix} -1\\ 0 \end{bmatrix} + (0.1) \begin{bmatrix} -1 - 0 + 2\\ -(-1) + 0 + (4 \times 0) \end{bmatrix} + \frac{(0.1)^{2}}{2} \begin{bmatrix} -1 - 0 + 2 - (-(-1) + 0 + (4 \times 0))\\ -(-1 -0 +2) + (-(-1) + 0 + (4 \times 0)) + 4 \end{bmatrix}\\
+		& = \begin{bmatrix} -0.9\\ 0.12 \end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y_{1}(0.1)$}}\\ \rightarrow \text{\rl{تقریب $y_{2} (0.1)$}} \end{matrix}
+	\end{aligned}
+\end{align*}
+
+\rl{
+به همین ترتیب در مرحله‌ی بعد، تقریب‌های $y_{1}(0.2)$ و $y_{2}(0.2)$ به دست می‌آیند.
+}
+
+\section{\rl{حل عددی معادلات دیفرانسیل معمولی مرتبه‌ی بالاتر با شرط اولیه}}
+
+\rl{
+مسئله‌ی مقدار اولیه‌ی مرتبه‌ی دو با فرم کلی زیر را در نظر بگیرید:
+}
+\begin{align} \label{eq:general-form-second-order-init-value}
+	\boxed{y''(x) = f(x, y, y'), \qquad x \in [a, b], \qquad y(a) = \alpha, \qquad y'(a) = \beta}
+\end{align}
+
+\rl{
+برای حل این معادله دیفرانسیل قرار می‌دهیم:
+}
+\begin{align} \label{eq:second-order-init-value-variable-substitue}
+	y'(x) = u(x) \qquad \Rightarrow y''(x) = u'(x)
+\end{align}
+
+\rl{
+با در نظر گرفتن تساوی‌های \eqref{eq:second-order-init-value-variable-substitue} و جای‌گذاری آن‌ها در معادله دیفرانسیل به دستگاه معادلات دیفرانیل مرتبه‌ی اول زیر خواهیم رسید:
+}
+\begin{align}
+	\boxed{
+	\left\{
+	\begin{array}{l l l}
+		y'(x) = u(x), & & y(a) = \alpha\\
+		& x \in [a, b], &\\
+		u'(x) = f(x, y, u), & & y'(a) = u(a) = \beta
+	\end{array}
+	\right.
+	}
+\end{align}
+
+\rl{
+حال با استفاده از روش‌ّایی که تا کنون برای حل معادلات مرتبه‌ی اول داشتیم، می‌توانیم دستگاه فوق را حل کنیم. (حل دستگاه معادلات دیفرانسیل را در بخش قبل مطالعه کردیم.)
+}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+مسئله‌ی مقدار اولیه‌ی مرتبه‌ی دو زیر را به یک دستگاه معادلات دیفرانسیل مرتبه اول تبدیل کنید.
+}
+\begin{align*}
+	y''(x) + \frac{y'(x)}{x} - \frac{4}{x^{2}} = -\frac{3}{x}, \quad x \in [1, 3], \quad y(1) = 4, \quad y'(1) = 3
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\begin{align*}
+	& y''(x) = \underbrace{- \frac{y'}{x} + \frac{4}{x^{2}}y - \frac{3}{x}}_{f(x, y, y')}\\
+	& y'(x) = u(x) \Rightarrow y''(x) = u'(x)\\
+	& \left\{
+	\begin{array}{l l l}
+		y'(x) = u, & & y(1) = 4\\
+		& x \in [1, 3] &\\
+		u'(x) = -\frac{u}{x} + \frac{4}{x^{2}} y - \frac{3}{x} & & u(1) = 3
+	\end{array}
+	\right. \\
+	& Y(x) = \begin{bmatrix} y(x)\\ u(x) \end{bmatrix}, \quad F(x, Y(x)) = F(x, \begin{bmatrix} y\\ u \end{bmatrix}) = \begin{bmatrix} u \\ -\frac{u}{x} + \frac{4}{x^{2}} y - \frac{3}{x} \end{bmatrix}
+\end{align*}
+
+\rl{
+حالت کلی یک معادله دیفرانسیل مرتبه‌ی $m$ به‌صورت زیر است:
+}
+\begin{align}\label{eq:general-form-m-order-init-value}
+	\boxed{
+	\begin{aligned}
+		y^{(m)} (x) = f(x, y, y', \cdots, y^{(m-1)}), \qquad x \in [a, b], \qquad \begin{array}{l}
+			y(a) = \alpha_{1}\\ y'(a) = \alpha_{2}\\ \vdots\\ y^{(m-1)} (a) = \alpha_{m}
+		\end{array}
+	\end{aligned}
+	}
+\end{align}
+
+\rl{
+برای حل معادله فوق، قرار می‌دهیم:
+}
+\begin{align*}
+	\begin{array}{l l l}
+		y(x) = u_{1}(x)\\
+		y'(x) = u_{2} & \Rightarrow & u_{3}'(x) = u_{2}(x)\\
+		y''(x) = u_{3}(x) & \Rightarrow & u_{2}'(x) = u_{3}(x)\\
+		\vdots & \vdots& \vdots\\
+		y^{(m-1)} (x) = u_{m}(x) & \Rightarrow & u_{m-1}'(x) = u_{m} (x)
+	\end{array}
+\end{align*}
+
+\rl{
+و با استفاده از روابط فوق به دستگاه معادلات دیفرانسیل مرتبه اول زیر می‌رسیم:
+}
+\begin{align*}
+	\left\{
+	\begin{array}{l l l}
+		u_{1}'(x) = u_{2}(x) & & u_{1}(a) = \alpha_{1}\\
+		u_{2}'(x) = u_{3}(x) & & u_{2}(a) = \alpha_{2}\\
+		\vdots & x \in[a, b], & \vdots\\
+		u_{m-1}'(x) = u_{m} & & u_{m-1}(a)= \alpha_{m-1}\\
+		u_{m}'(x) = f(x, u_{1}, u_{2}, \cdots, u_{m}) & & u_{m}(a) = \alpha_{m}
+	\end{array}
+	\right.
+\end{align*}
+
+\paragraph{\rl{مثال.}}
+\rl{
+با استفاده از روش رانگه-کوتای مرتبه‌ی دو، با $h=0.2$ معادله دیفرانیل زیر را حل کرده و تقریبی از $y(0.2)$ بیابید.
+}
+\begin{align*}
+	y''' + y'' - 4y' - 4y = 0, \qquad x \in[0, 2], \qquad y(0) = 3, \quad y'(0) = 1, \quad y''(0) = 0
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\begin{align*}
+	& y(x) = u_{1} (x)\\
+	& y'(x) = u_{2}(x) \Rightarrow u'(x) = u_{2}(x)\\
+	& y''(x) = u_{3}(x) \Rightarrow u_{2}'(x) = u_{3}(x)\\
+	& \left\{
+	\begin{array}{l}
+		u'(x) = u_{2}(x), \qquad u_{1}(0) = 3, \quad u_{2}(0) = 1, \quad u_{3}(0) = 9\\
+		u_{2}'(x) = u_{3}(x)\\
+		u_{3}'(x) + u_{3"}(x) - 4u_{2} - 4u_{1} = 0 \quad \Rightarrow \quad u_{3}'(x) = -u_{3}(x) + 4u_{2} + 4u_{1}
+	\end{array}
+	\right.
+\end{align*}
+
+\rl{
+روش رانگه-کوتای مرتبه‌ی دو:
+}
+\begin{align*}
+	& \left\{
+	\begin{array}{l l}
+		W_{0} = \begin{bmatrix} 3\\ 1\\ 9 \end{bmatrix}\\
+		K_{1} = h F(x_{i} W_{i})\\
+		K_{2} = h F(x_{i+1}, w_{i} + K_{1})\\
+		W_{i+1} = W_{i} + \frac{1}{2} (K_{1} + K_{2}), & i=0, \cdots, 9
+	\end{array}
+	\right.\\
+	& h = \frac{b-a}{N}, \qquad  0.2 = \frac{2-0}{N} \Rightarrow N = 10\\
+	& F(x, \begin{bmatrix} u_{1}\\ u_{2}\\ u_{3} \end{bmatrix}) = \begin{bmatrix} u_{2}\\ u_{3}\\ -u_{3} + 4u_{2} + 4u_{1} \end{bmatrix}\\
+	& i=0\\
+	& W_{0} = \begin{bmatrix} 3 \\ 1 \\ 9 \end{bmatrix}\\
+	& \begin{aligned}
+		 K_{1} = h F(x_{0}, W_{0}) = 0.2 F(0, \begin{bmatrix} 3 \\ 1\\ 9 \end{bmatrix}) = 0.2 \begin{bmatrix} 1 \\ 9 \\ -9 + (4 \times 1) + (4 \times 3) \end{bmatrix} &= 0.2 \begin{bmatrix} 1 \\ 9 \\ 7 \end{bmatrix}\\
+		 &= \begin{bmatrix} 0.2\\ 1.8\\ 1.4 \end{bmatrix}
+	\end{aligned}\\
+	& \begin{aligned}
+			K_{2} = h F(x_{1}, W_{1} + K_{1}) &= h F(0.2, \begin{bmatrix} 3 \\ 1\\ 9 \end{bmatrix} + \begin{bmatrix} 0.2 \\ 1.8\\ 1.4 \end{bmatrix})\\
+			&= h F(0.2, \begin{bmatrix} 3.2\\ 2.8\\ 10.4 \end{bmatrix}) = 0.2 \begin{bmatrix} 2.8\\ 10.4\\ -10.4 + (4 \times 2.8) + (4 \times 3.2) \end{bmatrix} \\
+			&= \begin{bmatrix} 0.56\\ 2.08\\ 2.72  \end{bmatrix}
+	\end{aligned}\\
+	& \begin{aligned}
+		W_{1} = W_{0} + \frac{1}{2} (K_{1} + K_{2}) &= \begin{bmatrix} 3 \\ 1\\ 9 \end{bmatrix} + \frac{1}{2} (\begin{bmatrix} 0.2\\ 1.8\\ 1.4 \end{bmatrix} + \begin{bmatrix} 0.56\\ 2.08\\ 2.72\end{bmatrix})\\
+		&= \begin{bmatrix} 3 \\ 1\\ 9 \end{bmatrix} + \frac{1}{2} \begin{bmatrix} 0.76\\ 3.88 \\ 4.12 \end{bmatrix} = \begin{bmatrix} 3.38\\ 2.94 \\ 11.06 \end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y(0.2)$}}\\ \\ \end{matrix}
+	\end{aligned}
+\end{align*}

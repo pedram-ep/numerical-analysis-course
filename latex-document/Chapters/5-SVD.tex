@@ -1,0 +1,608 @@
+\chapter{\rl{تجزیه مقدار منفرد}}
+\rl{
+ایده‌ی اولیه‌ی تجزیه‌ی $SVD$ و اهمیت آن در یافتن تعریف برای ماتریس:\\
+یک مثال ساده را به‌صورت زیر در نظر بگیرید:\\
+می‌دانیم که
+$\{\begin{bmatrix}1 \\ 0 \\ 0\end{bmatrix}, \begin{bmatrix} 0 \\ 1 \\ 0\end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 1\end{bmatrix}\}$
+یک پایه‌ی متعامد یکه در $\mathbb{R}^{3}$ است. به‌عنوان مثال بردار $\begin{bmatrix}3 \\ 7 \\ 1\end{bmatrix}$ را در نظر بگیرید. داریم:
+}
+\begin{align*}
+	\begin{bmatrix}
+		3 \\ 7 \\ 1
+	\end{bmatrix} = 3 \begin{bmatrix}
+		1 \\ 0 \\ 0
+	\end{bmatrix} + 7 \begin{bmatrix}
+	0 \\ 1 \\ 0
+	\end{bmatrix} + \begin{bmatrix}
+	0 \\ 0 \\ 1
+	\end{bmatrix}
+\end{align*}
+\rl{
+حال اگر قرار باشد با یکی از سه عنصر پایه بردار $\begin{bmatrix} 3 \\ 7 \\ 1\end{bmatrix}$ را تقریب بزنیم، آن عضو کدام خواهد بود؟\\
+از آن‌جایی که ضریب $7$ از سایر ضرایب بزرگ‌تر است، منطقی به‌نظر می‌رسد که تقریب بردار $\begin{bmatrix} 3 \\ 7 \\ 1\end{bmatrix}$ با یکی از اعضای پایه را به‌صورت $\begin{bmatrix} 3 \\ 7 \\ 1\end{bmatrix} \simeq 7 \begin{bmatrix} 0 \\ 1 \\ 0\end{bmatrix}$ در نظر بگیریم.
+
+حال اگر بخواهیم تقریب را با $2$ عضو از اعضای پایه انجام دهیم، خواهیم داشت $\begin{bmatrix} 3 \\ 7 \\ 1\end{bmatrix} \simeq 7 \begin{bmatrix} 0 \\ 1 \\ 0\end{bmatrix} + 3 \begin{bmatrix} 1 \\ 0 \\ 0\end{bmatrix}$.
+و در مرحله‌ی آخر تساوی رخ می‌دهد:
+}
+\begin{align*}
+	\begin{bmatrix} 3 \\ 7 \\ 1\end{bmatrix} = 7 \begin{bmatrix} 0 \\ 1 \\ 0\end{bmatrix} + 3 \begin{bmatrix} 1 \\ 0 \\ 0\end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ 1\end{bmatrix}
+\end{align*}
+\rl{
+حال اگر به‌جای $3$ بعد، $n$ بعد داشته باشیم، و برای بردار $\begin{bmatrix} a_{1}\\ a_{2}\\ \vdots\\ a_{n}\end{bmatrix}$ پایه‌ی متعامد یکه‌ی $\{S_{1}, \cdots, S_{n}\}$ و اعداد نامنفی $\alpha_{1} \geq \alpha_{2} \geq \cdots \geq \alpha_{n} \geq 0$ چنان یافت شوند که:
+}
+\begin{align*}
+	\begin{bmatrix}
+		a_{1}\\ a_{2}\\ \vdots \\ a_{n}
+	\end{bmatrix} = \alpha_{1} S_{1} + \alpha_{2} S_{2} + \cdots + \alpha_{n} S_{n}
+\end{align*}
+\rl{
+آن‌گاه می‌توان یک تقریب از مرتبه‌ی $k$ به‌صورت زیر برای $\begin{bmatrix} a_{1}\\ a_{2}\\ \vdots\\ a_{n}\end{bmatrix}$ در نظر گرفت:
+}
+\begin{align*}
+	\begin{bmatrix} a_{1}\\ a_{2}\\ \vdots\\ a_{n}\end{bmatrix} \simeq \alpha_{1} S_{1} + \alpha_{2} S_{2} + \cdots + \alpha_{k} S_{k}
+\end{align*}
+\rl{
+دقت کنید که ضرایب نامنفی دارای اهمیت می‌باشد و از این رو استخراج پایه‌ی متعامد یکه‌ای که بتوان بردار مورد نظر را به‌صورت ترکیب خطی نامنفی از عناصر آن پایه نوشت مهم است.\\
+به‌عنوان مثال بردار $\begin{bmatrix} -2 \\ 1 \\ 1 \end{bmatrix}$ را نمی‌توان به‌صورت ترکیب خطی نامنفی از عناصر پایه‌ی 
+$\left\{ \begin{bmatrix}1\\0\\0\end{bmatrix} , \; \begin{bmatrix}0\\1\\0\end{bmatrix}, \; \begin{bmatrix}0\\0\\1\end{bmatrix}\right\}$
+نوشت ولی این کار را می‌توان با پایه‌ی متعامد یکه
+$\left\{ \begin{bmatrix}-1\\0\\0\end{bmatrix} , \; \begin{bmatrix}0\\1\\0\end{bmatrix}, \; \begin{bmatrix}0\\0\\1\end{bmatrix}\right\}$
+انجام داد.\\
+}
+\rl{
+\\
+حال یک ماتریس $m \times n$ مانند $A$ را در نظر بگیرید. اگر بتوانیم پایه‌ی متعامد یکه‌ای مانند $\{S_{1}, \cdots, S_{\ell}\}$ که $\ell = m \times n$ و اعداد نامنفی $\sigma_{1} \geq \sigma_{2} \geq \cdots \geq \sigma_{\ell} \geq 0$ را چنان بیابیم که
+}
+\begin{align*}
+	A = \sigma_{1} S_{1} + \sigma_{2} S_{2} + \cdots + \sigma_{\ell} S_{\ell}
+\end{align*}
+\rl{
+آن‌گاه یک تقریب مرتبه‌ی $k$ از $A$ به‌صورت زیر خواهد بود:
+}
+\begin{align}
+	A \simeq \sigma_{1} S_{1} + \sigma_{2} S_{2} + \cdots + \sigma_{k} S_{k}
+\end{align}
+\rl{
+اما اگر رتبه‌ی ماتریس‌های $S_{i}$، $1$ باشد بهتر است، زیرا هر ماتریس $m \times n$ با رتبه‌ی یک را می‌توان به‌صورت ضرب یک بردار در $\mathbb{R}^{m}$ در ترانهاده‌ی برداری در $\mathbb{R}^{n}$ نوشت، یعنی هر ماتریس $m \times n$ رتبه‌ی $1$ با داشتن $m + n$ درایه مشخص خواهد شد، حال آن‌که در حالت کلی این تعداد برابر با $mn$ است.
+}
+\section{\rl{تجزیه‌ی مقدار منفرد \text{\lr{(Singular Value Decomposition)}}}}
+\rl{
+فرض کنید $A$ یک ماتریس $m \times n$ باشد که $m \geq n$. تجزیه‌ی مقدار منفرد ماتریس $A$، تجزیه‌ی ماتریس $A$ به فرم $A = U S V^{T}$ می‌باشد که $U$ یک ماتریس متعامد $m \times m$، $V$ یک ماتریس متعامد $n \times n$، و $S$ یک ماتریس $m \times n$ است که درایه‌های خارج قطر اصلی آن همگی صفر هستند و درایه‌های قطری آن نامنفی بوده که از بزرگ به کوچک مرتب شده و روی قطر اصلی چیده شده اند.\\
+}
+%\begin{figure}[H]
+%	\centering
+%	\begin{tikzpicture}[every node/.style={font=\small}, x=1cm, y=1cm]
+%		
+%		% Visual parameters
+%		\def\m{5}          % rows of A and U and Σ
+%		\def\n{3}          % cols of A and Σ and V^T
+%		\def\r{3}          % number of singular values (size of top square)
+%		\def\cell{0.55}    % base scale
+%		
+%		% Derived sizes
+%		\pgfmathsetmacro{\Awidth}{\n*\cell}
+%		\pgfmathsetmacro{\Aheight}{\m*\cell}
+%		\pgfmathsetmacro{\Usize}{\m*\cell}
+%		\pgfmathsetmacro{\Vsize}{\n*\cell}
+%		\pgfmathsetmacro{\Swidth}{\n*\cell}
+%		\pgfmathsetmacro{\Sheight}{\m*\cell}
+%		\pgfmathsetmacro{\TopSq}{\r*\cell}   % size of the top square of Σ
+%		
+%		% Gap
+%		\def\gap{0.7}
+%		
+%		% --- A (m×n) ---
+%		\coordinate (A) at (0,0);
+%		\draw[thick] (A) rectangle ++(\Awidth,\Aheight)
+%		node[pos=.5] {$A$\\{\scriptsize$(m\times n)$}};
+%		
+%		% --- U (m×m square) ---
+%		\coordinate (U) at ($(A)+(\Awidth+\gap,0)$);
+%		\draw[thick] (U) rectangle ++(\Usize,\Usize)
+%		node[pos=.5] {$U$\\{\scriptsize$(m\times m)$}};
+%		
+%		% --- Σ (m×n) ---
+%		\coordinate (S) at ($(U)+(\Usize+\gap,0)$);
+%		\draw[thick] (S) rectangle ++(\Swidth,\Sheight);
+%		
+%		% Horizontal line separating upper square and bottom section
+%		\draw[thick] ($(S)+(0,\Sheight-\TopSq)$) -- ++(\Swidth,0);
+%		
+%		% Diagonal line in the upper square section
+%		\draw[thick] ($(S)+(0,\Sheight)$) -- ($(S)+(\TopSq,\Sheight-\TopSq)$);
+%		
+%		% Zero in the bottom section
+%		\node at ($(S)+(0.5*\Swidth,0.5*(\Sheight-\TopSq))$) {\Large $0$};
+%		
+%		% Zeros in the upper square section
+%		\node at ($(S)+(0.75*\TopSq,\Sheight-0.25*\TopSq)$) {$0$}; % Above-right of diagonal
+%		\node at ($(S)+(0.25*\TopSq,\Sheight-0.75*\TopSq)$) {$0$}; % Below-left of diagonal
+%		
+%		% --- V^T (n×n square) - ALIGNED AT TOP ---
+%		\coordinate (V) at ($(S)+(\Swidth+\gap,\Sheight-\Vsize)$);
+%		\draw[thick] (V) rectangle ++(\Vsize,\Vsize)
+%		node[pos=.5] {$V^{T}$\\{\scriptsize$(n\times n)$}};
+%		
+%	\end{tikzpicture}
+%\end{figure}
+
+\rl{
+تصویر این بخش رسم نشده است.\\
+%% TODO
+برای ماتریس $A_{m \times n}$ :\\
+- رتبه‌ی این ماتریس را با $\operatorname{Rank}(A)$ نمایش داده و تعداد سطرها (ستون‌ها)ی مستقل خطی $A$ تعریف می‌کنیم.
+- هم‌چنین فضای پوچ $A$ را با $\operatorname{N}(A)$ نمایش داده و تعریف می‌کنیم:
+}
+\begin{align*}
+	\operatorname{N}(A) = \{X \in \mathbb{R}^{n} \; | \; AX = 0\}
+\end{align*}
+\rl{
+ثابت می‌شود که
+}
+\begin{align*}
+	\operatorname{Nullity}(A) = \dim(\operatorname{N}(A)) = \underset{\text{\rl{تعداد ستوان‌ها}}}{n} - \operatorname{Rank}(A)
+\end{align*}
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	فرض کنید $A$ یک ماتریس $m \times n$ باشد، آن‌گاه
+	}
+	\begin{align}
+		\text{\rl{ماتریس‌های $AA^{T}$ و $A^{T}A$ متقارن هستند.}} & \quad (i & \label{eq:svd_null_1}\\
+		\operatorname{Nullity}(A) = \operatorname{Nullity}(A^{T}A) & \quad (ii & \label{eq:svd_null_2}\\
+		\operatorname{Rank}(A) = \operatorname{Rank}(A^{T}A) & \quad (iii & \label{eq:svd_null_3}\\
+		\text{\rl{مقادیر ویژه‌ی ماتریس‌های $AA^{T}$ و $A^{T}A$ همگی حقیقی و نامنفی هستند.}} & \quad (iv & \label{eq:svd_null_4}\\
+		\text{\rl{مقادیر ویژه‌ی ناصفر ماتریس‌های $AA^{T}$ و $A^{T}A$ یکسان هستند.}} & \quad (v & \label{eq:svd_null_5} 
+	\end{align}
+\end{greenbox}
+\paragraph{\rl{اثبات. قسمت $(i$}}
+\begin{align*}
+	(AA^{T})^{T} = (A^{T})^{T}A^{T} = AA^{T} & \rightarrow \quad \text{\rl{$AA^{T}$ متقارن است.}}\\
+	(A^{T}A)^{T} = A^{T}(A^{T})^{T} = A^{T}A & \rightarrow \quad \text{\rl{$A^{T}A$ متقارن است.}}
+\end{align*}
+\paragraph{\rl{اثبات. قسمت $(ii$}}
+\rl{
+بردار $X \neq 0$ را در نظر می‌گیریم. به‌طوری که $AX = 0$ داریم:
+}
+\begin{align}
+	& (A^{T}A)X = A^{T}(AX) = A^{T} \times 0 = 0\\
+	\Rightarrow & \operatorname{N}(A) \subseteq \operatorname{N}(A^{T}A) \label{eq:svd_part_ii_1}
+\end{align}
+\rl{
+حال اگر $X$ برداری باشد که $(A^{T}A)X = 0$، آن‌گاه
+}
+\begin{align}
+	& 0 = X^{T}A^{T}AX = (AX)^{T}(AX) = \|AX\|_{2}^{2} \xrightarrow{\text{\rl{طبق خاصیت نرم}}} AX = 0\\
+	\Rightarrow & \operatorname{N}(A^{T}A) \subseteq \operatorname{N}(A) \label{eq:svd_part_ii_2}\\
+	& \eqref{eq:svd_part_ii_1}, \; \eqref{eq:svd_part_ii_2} \Rightarrow \operatorname{N}(A) = \operatorname{N}(A^{T}A), \; \operatorname{Nullity}(A) = \operatorname{Nullity}(A^{T}A)
+\end{align}
+\paragraph{\rl{اثبات. قسمت $(iii$}}
+\rl{
+$A$ یک ماتریس $m \times n$ و $\underset{n \times m}{A^{T}} \underset{m \times n}{A}$ یک ماتریس $n \times n$ است، بنابراین هر دو $n$ ستون دارند، لذا طبق قسمت $(ii$ به دست می‌آوریم:
+}
+\begin{align*}
+	\operatorname{Rank}(A) = n - \operatorname{Nullity}(A) = n - \operatorname{Nullity}(A^{T}A) = \operatorname{Rank}(A^{T}A)
+\end{align*}
+\paragraph{\rl{اثبات. قسمت $(iv$}}
+\rl{
+از آن‌جایی که ماتریس‌های $AA^{T}$ و $A^{T}A$ متقارن هستند، طبق یکی از تمرین‌ها، مقادیر ویژه‌ی این ماتریس‌ها همگی حقیقی اند. حال نشان می‌دهیم که مقادیر ویژه‌ی آن‌ها، نامنفی نیز می‌باشند. فرض کنیم $\lambda$ مقدار ویژه‌ای از $A^{T}A$ و $V$ بردار ویژه‌ای متناظر با این مقدار ویژه باشد. به‌طوری که $\|V\|_{2} = 1$. داریم:
+}
+\begin{align*}
+	0 \leq \|AV\|_{2}^{2} = (AV)^{T}(AV) = V^{T}A^{T}AV &= V^{T}(A^{T}AV) = V^{T}(\lambda V)\\
+	&= \lambda V^{T}V = \lambda \|V\|_{2}^{2} = \lambda
+\end{align*}
+\paragraph{\rl{اثبات. قسمت $(v$}}
+\rl{
+فرض کنیم $\lambda$ یک مقدار ویژه‌ی ناصفر از ماتریس $A^{T}A$ و $V$ بردار ویژه‌ای متناظر با این مقدار ویژه باشد:
+}
+\begin{align*}
+	A^{T}AV = \lambda V \Rightarrow (AA^{T})AV = \lambda AV
+\end{align*}
+\rl{
+اگر $AV = 0$، آن‌گاه $A^{T}AV = 0$ و این متناقض با ناصفر بودن $\lambda$ است. پس $AV \neq 0$ و در نتیجه $\lambda$ مقدار ویژه‌ای از ماتریس $AA^{T}$ می‌باشد. حال اگر $\lambda$ مقدار ویژه‌ی ناصفری از ماتریس $AA^{T}$ باشد، از آن‌جایی که $AA^{T} = (A^{T})^{T}A^{T}$، طبق بحث قبل، $\lambda$ مقدار ویژه‌ای از ماتریس $A^{T}(A^{T})^{T} = A^{T}A$ نیز می‌باشد.
+}
+\begin{greenbox}{\rl{تعریف تجزیه $\operatorname{SVD}$}}
+\rl{
+حال می‌خواهیم در مورد تجربه‌ی $\operatorname{SVD}$ ماتریس $A$ بیش‌تر توضیح دهیم.
+}
+\begin{align*}
+	A = U S V^{T}, \quad A \in \mathbb{R}^{m \times n}, \quad U \in \mathbb{R}^{m \times m}, \quad S \in \mathbb{R}^{m \times m}, \quad V \in \mathbb{R}^{n \times m}
+\end{align*}
+\rl{
+که $U$ و $V$ ماتریس‌هایی متعامد بوده. و $S$ ماتریسی است که درایه‌های خارج از قطر اصلی آن همگی صفر می‌باشند و $s_{1} \geq s_{2} \geq \cdots \geq s_{n} \geq 0$.
+}
+\begin{align*}
+	S = \begin{bmatrix}
+		s_{1} & \cdots & 0\\
+		\vdots & \ddots & \vdots\\
+		0 & \cdots & s_{n}\\
+		0 & 0 & 0
+	\end{bmatrix}
+\end{align*}
+\begin{align*}
+	A^{T} &= (U S V^{T})^{T} =  V S^{T} U^{T}\\
+	\Rightarrow AA^{T} &= U S \underbrace{V^{T}V}_{I} S^{T} U^{T} = U S S^{T} U^{T}\\
+	\Rightarrow (AA^{T})U &= U S S^{T}
+\end{align*}
+\begin{align*}
+	S &= \begin{bmatrix}
+		s_{1} & 0 &\cdots & 0\\
+		0 & s_{2} & \ddots & \vdots\\
+		\vdots & \ddots & \ddots & 0\\
+		0 & \cdots & \cdots & s_{n}\\
+		0 & \cdots & \cdots & 0\\
+		\vdots & \vdots & \vdots & \vdots\\
+		0 & \cdots & \cdots & 0
+	\end{bmatrix}_{m \times n}\\
+	SS^{T} &= \begin{bmatrix}
+		s_{1} & 0 &\cdots & 0\\
+		0 & s_{2} & \ddots & \vdots\\
+		\vdots & \ddots & \ddots & 0\\
+		0 & \cdots & \cdots & s_{n}\\
+		0 & \cdots & \cdots & 0\\
+		\vdots & \vdots & \vdots & \vdots\\
+		0 & \cdots & \cdots & 0
+	\end{bmatrix}_{m \times n} \begin{bmatrix}
+	s_{1} & 0 & \cdots & 0 & 0 & \cdots & 0\\
+	0 & s_{2} & \ddots & \vdots & \vdots & \cdots & \vdots\\
+	\vdots & \ddots & \ddots & 0 & \vdots & \cdots & \vdots\\
+	0 & \cdots & 0 & s_{n} & 0 & \cdots & 0
+	\end{bmatrix}_{n \times m}\\
+	&= \begin{bmatrix}
+		s_{1}^{2} & 0 & \cdots & 0 & 0 & \cdots & 0\\
+		0 & s_{2}^{2} & \ddots & \vdots & \vdots & \cdots & \vdots\\
+		\vdots & \ddots & \ddots & 0 & \vdots & \cdots & \vdots\\
+		0 & \cdots & 0 & s_{n}^{2} & 0 & \cdots & 0\\
+		\vdots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots\\
+		0 & \cdots & \cdots & \cdots & \cdots & \cdots & 0
+	\end{bmatrix}_{m \times m}
+\end{align*}
+\begin{align}
+	& U = \left[u_{1} \; u_{2} \; \cdots \; u_{m}\right] \quad \text{\rl{$u_{i}$ : ستون $i$ ام ماتریس $U$}}\\
+	& AA^{T} \left[u_{1} \; u_{2} \; \cdots u_{m}\right] = U S S^{T}\\
+	& \begin{array}{l l}
+		AA^{T} u _{i} = s_{i}^{2}u_{i}, & 1 \leq i \leq n\\
+		AA^{T} u _{i} = 0, & n + 1 \leq i \leq m
+	\end{array}\label{eq:svd_u1}
+\end{align}
+\rl{
+از روابط فوق نتیجه می‌گیریم که $s_{1}^{2}, \cdots, s_{n}^{2}$ مقادیر ویژه‌ی ماتریس $AA^{T}$ و $u_{1}, \cdots, u_{n}$، بردارهای ویژه‌ی متناظر با این مقادیر ویژه و $u_{n+1}, \cdots, u_{m}$ بردارهای ویژه‌ی متناظر با مقدار ویژه‌ی $0$ می‌باشند و از آن‌جایی که $AA^{T}$ متقارن است، این بردارهای ویژه طوری انتخاب شده‌اند که یک مجموعه‌ی متعامد یکه تشکیل داده و در نتیجه ماتریس $U = \left[u_{1} \; u_{2} \; \cdots \; u_{m}\right]$ متعامد باشد.
+}
+\begin{align*}
+	& A = U S V^{T}, \quad A^{T} = V S^{T} U^{T}\\
+	\Rightarrow & A^{T}A = V S^{T} \underbrace{U^{T}U}_{I} S V^{T} = V S^{T} S V^{T}\\
+	\Rightarrow & (A^{T}A) V = V S^{T} S
+\end{align*}
+\begin{align*}
+	S^{T} S &= \begin{bmatrix}
+		s_{1} & 0 & \cdots & 0 & 0 & \cdots & 0\\
+		0 & s_{2} & \ddots & \vdots & \vdots & \cdots & \vdots\\
+		\vdots & \ddots & \ddots & 0 & \vdots & \cdots & \vdots\\
+		0 & \cdots & 0 & s_{n} & 0 & \cdots & 0
+	\end{bmatrix}_{n \times m} \begin{bmatrix}
+		s_{1} & 0 &\cdots & 0\\
+		0 & s_{2} & \ddots & \vdots\\
+		\vdots & \ddots & \ddots & 0\\
+		0 & \cdots & \cdots & s_{n}\\
+		0 & \cdots & \cdots & 0\\
+		\vdots & \vdots & \vdots & \vdots\\
+		0 & \cdots & \cdots & 0
+	\end{bmatrix}_{m \times n}\\
+	&= \begin{bmatrix}
+		s_{1}^{2} & 0 & \cdots & 0\\
+		0 & s_{2}^{2} \ddots & \vdots\\
+		\vdots & \ddots & \ddots & \vdots\\
+		0 & \cdots & 0 & s_{n}^{2}
+	\end{bmatrix}_{n \times n}
+\end{align*}
+\begin{align*}
+	& V = \left[ v_{1} \; v_{2} \; \cdots \; v_{n} \right]\quad \text{\rl{$v_{i}$ : ستون $i$ ام ماتریس $V$}}\\
+	& A^{T}A \left[ v_{1} \; v_{2} \; \cdots \; v_{n} \right] = V S^{T} S\\
+	\Rightarrow & A^{T}Av_{i} = \sigma_{i}^{2}v_{1}, \quad i=1, \cdots, n
+\end{align*}
+\rl{
+بنابراین $s_{1}^{2}, \cdots, s_{n}^{2}$ مقادیر ویژه‌ی ماتریس $A^{T}A$ و $v_{1}, \cdots, v_{n}$ بردارهای ویژه‌ی متناظر با این مقادیر ویژه هستند که چون $A^{T}A$ متقارن است، این بردارهای ویژه طوری انتخاب شده‌اند که متعامد یکه بوده و لذا ماتریس $V = \left[ v_{1} \; v_{2} \; \cdots \; v_{n} \right]$ متعامد باشد.\\
+مقادیر منفرد ماتریس $A_{m \times n}$، ریشه‌های مثبت مقادیر ویژه‌ی ناصفر ماتریس $A^{T}A$ تعریف می‌شوند.
+}
+\end{greenbox}
+\paragraph{\rl{مثال.}}
+\begin{align*}
+	A = \begin{bmatrix}
+		1 & 0 & 1\\
+		0 & 1 & 0\\
+		0 & 1 & 1\\
+		0 & 1 & 0\\
+		1 & 1 & 0
+	\end{bmatrix}, A^{T} = \begin{bmatrix}
+		1 & 0 & 0 & 0 & 1\\
+		0 & 1 & 1 & 1 & 1\\
+		1 & 0 & 1 & 0 & 0
+	\end{bmatrix}, A^{T}A = \begin{bmatrix}
+		2 & 1 & 1\\
+		1 & 4 & 1\\
+		1 & 1 & 2
+	\end{bmatrix}
+\end{align*}
+\begin{align*}
+	\text{\rl{ : چندجمله‌ای مشخصه $A^{T}A$}} p_{\lambda} (A^{T}A) = & \lambda^{3} - 8 \lambda^{2} + 17 \lambda - 10 = (\lambda - 5)(\lambda - 2)(\lambda - 1)\\
+	\Rightarrow & \lambda_{1} = 5, \; \lambda_{2}=2, \lambda_{3} = 1\\
+	\Rightarrow & s_{1} = \sqrt{5}, \; s_{2} = \sqrt{2}, \; s_{3} = 1
+\end{align*}
+\rl{
+در صفحات قبل دیدیم که $s_{i}^{2}$ ها مقادیر ویژه‌ی ماتریس $AA^{T}$ (یا $A^{T}A$) بوده، $u_{i}$ ها (ستون‌های ماتریس $U$) بردارهای ویژه متناظر با این مقادیر ویژه برای ماتریس $AA^{T}$ و $v_{i}$ ها (ستون‌های ماتریس $V$) بردارهای ویژه متناظر با این مقادیر ویژه برای ماتریس $A^{T}A$ می‌باشد. در این قسمت نشان می‌دهیم که اگر $v_{i}$ ها مشخص شده باشند، با استفاده از آن‌ها می‌توان $u_{i}$ ها را به دست آورد:\\
+فرض کنیم برای ماتریس $A$، داشته باشم $s_{1} \geq s_{2} \geq \cdots s_{k} > 0$، و $k$ ستون $V$ متناظر با این مقادیر منفرد، $v_{1}, \cdots, v_{k}$ باشد. تعریف می‌کنیم:
+}
+\begin{align*}
+	u_{i} = \frac{1}{s_{i}} \underbrace{A}_{m \times n} \underbrace{v_{i}}_{n \times 1}, \quad i=1, 2, \cdots, k, \qquad u_{i} \in \mathbb{R}^{m}
+\end{align*}
+\rl{
+از آن‌جایی که $v_{i}$ ها بردارهای ویژه‌ی ماتریس $A^{T}A$ هستند که یک مجموعه‌ی متعامد یکه تشکیل می‌دهند، داریم:
+}
+\begin{align*}
+	u_{i}^{T} u_{j} &= (\frac{1}{s_{i}} Av_{i})^{T} (\frac{1}{s_{j}} Av_{j}) \qquad \qquad \qquad 1 \leq i, j \leq k\\
+	& = \frac{1}{s_{i} s_{j}} v_{i}^{T} A^{T}Av_{j} = \frac{1}{s_{i} s_{j}} v_{i}^{T} s_{j}^{2} v_{j} = \left\{ \begin{array}{l l} 0, & i \neq j\\ 1, & i = j \end{array}\right.
+\end{align*}
+\rl{
+بنابراین $\{u_{1}, \cdots, u_{k}\}$ یک محموعه‌ی متعامد یکه است. حال $m - k$ ستون دیگر $U$ را بردارهایی در نظر می‌گیریم که اگر به مجموعه‌ی $\{u_{1}, \cdots, u_{k}\}$ اضافه کنیم، در نهایت یک مجموعه‌ی مستقل خطی داشته باشم. سپس با به‌کارگیری الگوریتم گرام-اشمیت، این $m$ بردار را به $m$ بردار متعامد یکه تبدیل می‌کنیم. حال نشان می‌دهیم بردارهای $u_{i}$ تعریف‌شده در \ref{eq:svd_u1}، همان تجزیه‌ی $\operatorname{SVD}$ ماتریس $A$ را نتیجه می‌دهند؛ طبق تعریف $u_{1}, \cdots, u_{k}$ داریم:
+}
+\begin{align*}
+	u_{i} = \frac{1}{s_{i}} Av_{i}, \; i=1, \cdots, k \quad \Rightarrow \quad u_{i}s_{i} = Av_{i}, \; i=1, \cdots, k
+\end{align*}
+\rl{
+همچنین از آن جایی که $s_{k+1} = \cdots = s_{n} = 0$، بنابراین
+}
+\begin{align*}
+	A^{T}Av_{i} = 0, \; i = k+1, \cdots, n \quad \Rightarrow \quad Av_{i} = 0, \; i= k+1, \cdots, n
+\end{align*}
+\rl{
+طبق قضیه‌ی  \eqref{eq:svd_null_3}، $N(A) = N(A^{T}A)$، پس
+}
+\begin{align*}
+	v_{i} \in N(A), \; i = k+1, \cdots, n \Rightarrow Av_{i} = 0, \; i = k+1, \cdots, n
+\end{align*}
+\begin{align*}
+	AV &= A \left[v_{i} \; v_{2} \; \cdots \; v_{k} \; v_{k+1} \; \cdots \; v_{n}\right]\\
+	&= \left[Av_{i} \; Av_{2} \; \cdots \; Av_{k} \; Av_{k+1} \; \cdots \; Av_{n}\right]\\
+	&= \left[s_{1}u_{1} \; s_{2}u_{2} \; \cdots \; s_{k}u_{k} \; 0 \; \cdots \; 0\right]\\
+	&= \left[u_{1} \; u_{2} \; \cdots \; u_{k} \; u_{k+1} \; \cdots \; u_{m}\right] \begin{bmatrix}
+		s_{1} & 0 & \cdots & 0 & \cdots & 0\\
+		0 & s_{2} & 0 & \cdots & \ddots & \vdots\\
+		\vdots & 0 & \ddots & \cdots & \ddots & 0\\
+		0 & \cdots & 0 & s_{k} & \cdots & 0\\
+		0 & \cdots & \cdots & \cdots & \cdots & 0\\
+		\vdots & \vdots & \vdots & \vdots & \vdots & \vdots\\
+		0 & \cdots & \cdots & \cdots & \cdots & 0
+	\end{bmatrix}
+\end{align*}
+
+\begin{redbox}{\rl{تمرین امتیازی}}
+	\rl{
+	نشان دهید اگر $U_{1} \in \mathbb{R}^{m \times k}$ (با $k < m$) ماتریسی باشد که ستون‌های آن یک مجموعه‌ی متعامد یکه تشکیل دهند، آن‌گاه می‌توان $U_{2} \in \mathbb{R}^{m \times (m-k)}$  را به‌گونه‌ای یافت که $U = \left[U_{1} \; U_{2}\right] \in \mathbb{R}^{m \times m}$، یک ماتریس متعامد باشد.
+	}
+\end{redbox}
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+	ماتریس زیر را در نظر بگیرید:	
+	}
+	\begin{align*}
+		A = \begin{bmatrix}
+			1 & 0 & 1\\
+			0 & 1 & 0\\
+			0 & 1 & 1\\
+			0 & 1 & 0\\
+			1 & 1 & 0
+		\end{bmatrix}
+	\end{align*}
+	\rl{
+	با استفاده از بردارهای ویژه $AA^{T}$، ماتریس $U$ در تجزیه $\operatorname{SVD}$ ماتریس $A$ را به‌دست آورید.
+	}
+\end{redbox}
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+	تجزیه‌ی مقدار منفرد ماتریس زیر را به‌دست آورید.
+	}
+	\begin{align*}
+		\begin{bmatrix}
+			2 & 1\\
+			1 & 0\\
+			0 & 1
+		\end{bmatrix}
+	\end{align*}
+\end{redbox}
+\begin{greenbox}{\rl{ضرب داخلی}}
+	\rl{
+	فرض کنیم $V$ یک فضای برداری روی $\mathbb{R}$ باشد. تابع $\langle ., . \rangle : V \times V \rightarrow \mathbb{R}$ را یک ضرب داخلی روی $V$ گوییم هر گاه:
+	}
+	\begin{align*}
+		1. \; & \langle f , g \rangle = \langle g , f \rangle, \qquad \forall f, g \in V\\
+		2. \; & \langle \alpha f, g \rangle = \alpha \langle f , g \rangle, \qquad \forall f, g \in V, \; \forall \alpha \in \mathbb{R}\\
+		3. \; & \langle f + g, h \rangle = \langle f, g \rangle + \langle g , h \rangle, \qquad \forall f, g, h \in V\\
+		4. \; & \langle f, f \rangle > 0 \qquad \text{\lr{if }} f \neq 0
+	\end{align*}
+\end{greenbox}
+\rl{
+به سادگی نتیجه می‌شود که $\langle 0, 0 \rangle = 0$.\\
+$f, g \in V$ را متعامد گوییم هر گاه $\langle f , g \rangle = 0$.\\
+با استفاده از ضرب داخلی $\langle . , . \rangle$ روی فضای برداری $V$، می‌توان یک نرم روی $V$ به شکل زیر تعریف کرد:
+}
+\begin{align*}
+	\| f \| = \langle f , f \rangle^{\frac{1}{2}}
+\end{align*}
+\paragraph{\rl{مثال.}}
+\rl{
+برای فضای برداری $V \in \mathbb{R}^{n}$، رابطه‌ی زیر، یک ضرب داخلی تعریف می‌کند:
+}
+\begin{align*}
+	X, Y \in \mathbb{R}^{n}, \; & X = \begin{bmatrix}
+		x_{1}\\ x_{2}\\ \vdots\\ x_{n}
+	\end{bmatrix}, \; Y = \begin{bmatrix}
+		y_{1}\\ y_{2}\\ \vdots\\ y_{n}
+	\end{bmatrix}\\
+	& \langle X, Y \rangle = X^{T}Y = \left[x_{1} \; x_{2} \; \cdots \; x_{n}\right] \begin{bmatrix}
+		y_{1}\\ y_{2}\\ \vdots\\ y_{n}
+	\end{bmatrix} = \sum_{i=1}^{n} x_{i}y_{i}
+\end{align*}
+\begin{redbox}{\rl{نمرین}}
+	\rl{
+	نشان دهید رابطه‌ی فوق در خواص ضرب داخلی صدق می‌کند.
+	}
+\end{redbox}
+\rl{
+حال فضای برداری ماتریس‌های $m \times n$، $\mathbb{R}^{m \times n}$ را در نظر بگیرید. رابطه‌ی زیر یک ضرب داخلی روی این فضا تعریف می‌کند.
+}
+\begin{align*}
+	& A, B \in \mathbb{R}^{m \times n}, \quad A = (a_{ij}), \quad B = (b_{ij}), \quad A^{T} = (a^{T}_{ij})\\
+	& \langle A, B \rangle = \operatorname{tr}(A^{T}B)\\
+	& C = A^{T}B\\
+	& \operatorname{tr}(C) = \sum_{j=1}^{n} c_{jj}\\
+	& c_{jj} = \sum_{i=1}^{m} a_{ji}^{T} b_{ij} = \sum_{i=1}^{m} a_{ij} b_{ij}\\
+	& \operatorname{tr}(C) = \sum_{j=1}^{n} \sum_{i=1}^{m} a_{ij} b_{ij}\\
+	\Rightarrow & \langle A, B \rangle = \operatorname{tr}(A^{T}B) = \sum_{j=1}^{n} \sum_{i=1}^{m} a_{ij} b_{ij}
+\end{align*}
+\rl{
+و نرمی که با استفاده از این ضرب داخلی ساخته می‌شود:
+}
+\begin{align*}
+	\| A \| = \langle A, A \rangle ^{\frac{1}{2}} = (\sum_{j=1}^{n} \sum_{i=1}^{m} a_{ij}^{2})^{\frac{1}{2}}
+\end{align*}
+\rl{
+که همان نرم فروبینیوس ماتریسی است.\\
+با استفاده از ضرب داخلی فوق، دو ماتریس $A$ و $B$ را متعامد گوییم هر گاه
+}
+\begin{align*}
+	\langle A, B \rangle = \operatorname{tr}(A^{T}B) = 0
+\end{align*}
+\rl{
+قصد داریم با استفاده از تجزیه‌ی مقدار منفرد ماتریس $A$، یک پایه‌ی متعامد یکه برای فضای برداری $\mathbb{R}^{m \times n}$ ارائه دهیم.
+}
+\begin{bluebox}{\rl{یادآوری}}
+\r{
+	اگر $U \in \mathbb{R}^{m \times m}$ یک ماتریس متعامد به‌صورت $U = \left[u_{1} \; u_{2} \; \cdots \; u_{m}\right]$ باشد که $u_{j}$ ستون $j$ ام ماتریس $U$ است، آن‌گاه مجموعه‌ی بردارهای $\{u_{1}, u_{2}, \cdots u_{m}\}$ متعامد یکه هستند، زیرا با توجه به متعامد بودن $U$ داریم.%
+}%
+	\begin{align*}
+		& U^{T}U = I, \quad U = (u_{ij}), \; i, j = 1, \cdots, m\\
+		& Z = U^{T}U = I \Rightarrow z_{ij} = \left\{ \begin{array}{l l}
+			0 & i \neq j\\
+			1 & i=j 
+		\end{array} \right.
+	\end{align*}
+	\begin{align*}
+		& \begin{aligned}
+			z_{ij} = \sum_{k=1}^{m} u_{ik}^{T} u_{kj} & = \sum_{k=1}^{m} u_{ki} u_{kj}\\
+			& = \left[u_{1i} \; u_{2i} \; \cdots u_{mi}\right] \begin{bmatrix}
+				u_{1j}\\ u_{2j}\\ \vdots\\ u_{mj}
+			\end{bmatrix} = u_{i}^{T}u_{j}
+		\end{aligned}\\
+		& z_{ij} = u_{i}^{T} u_{j} = \left\{ \begin{array}{l l}
+			0 & i \neq j\\
+			1 & i = j
+		\end{array} \right.
+	\end{align*}
+\end{bluebox}
+
+\begin{greenbox}{\rl{قضیه.}}
+	\rl{
+	فرض کنیم $A \in \mathbb{R}^{m \times n}$ و $A = U S V^{T}$ تجزیه‌ی مقدار منفرد ماتریس $A$ باشد. اگر ماتریس‌های $U$ و $V$ را به‌صورت $U = \left[u_{1} \; u_{2} \; \cdots \; u_{n}\right]$ و $V = \left[v_{1} \; v_{2} \; \cdots \; v_{n}\right]$ در نظر بگیریم که $u_{i}$ ها ستون‌های $U$ و $v_{i}$ ستون‌های $V$ هستند، آن‌گاه ماتریس‌های
+	$$u_{i} v_{j}^{T}, \qquad i = 1, \cdots, m, \; j = 1, \cdots, n$$
+	یک پایه‌ی متعامد یکه برای $\mathbb{R}^{m \times n}$ تشکیل می‌دهند.
+	}
+\end{greenbox}
+
+\paragraph{\rl{اثبات.}}
+
+\rl{
+کافی است نشان دهیم ماتریس‌های $u_{i}v_{j}^{T}$ که $i=1, \cdots, m$ و $j = 1, \cdots, n$ یک مجموعه‌ی متعامد یکه تشکیل می‌دهند. در این صورت از متعامد بودن، مستقل خطی بودن نیز نتیجه‌شده و چون تعداد ماتریس‌های $u_{i}v_{j}^{T}$ که $i=1, \cdots, m$ و $j = 1, \cdots, n$، $mn$ تا است پس یک پایه‌ی متعامد یکه تشکیل می‌دهند.\\
+اثبات متعامد یکه بودن $u_{i}v_{j}^{T}$ ها با توجه به ضرب داخلی تعریف‌شده روی $\mathbb{R}^{m \times n}$ در صفحات قبل:
+}
+
+\begin{align*}
+	& \boxed{\langle A, B \rangle = \operatorname{tr}(A^{T}B)}\\
+	& u_{i} \in \mathbb{R}^{m \times 1}, \quad v_{j} \in \mathbb{R}^{n \times 1}, \quad u_{i}v_{j}^{T} \in \mathbb{R}^{T}\\
+	& \langle u_{i} v_{j}^{T}, u_{k}v_{\ell}^{T} = \operatorname{tr} \left( (u_{i}v_{j}^{T})^{T} u_{k}v_{\ell}^{T} \right) = \operatorname{tr} \left( v_{j} u_{i}^{T} u_{k} v_{\ell}^{T}\right)\\
+	& = \operatorname{tr} \left( v_{j} u_{i}^{T} u_{k} v_{\ell}^{T} \right) = \left\{ \begin{array}{l l}
+		0 & i \neq k\\
+		\operatorname{tr} \left( u_{k}v_{\ell}^{T} v_{j} u_{i}^{T} \right) = 0 & \ell \neq j\\
+		1 & i = k, ; j = \ell
+	\end{array} \right.
+\end{align*}
+
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+	در تساوی 
+	$\operatorname{tr}\left( v_{j} u_{i}^{T} u_{k} v_{\ell}^{T} \right) = \operatorname{tr} \left( u_{k} v_{\ell}^{T} v_{j} u_{i}^{T} \right)$
+	از رابطه‌ی $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ استفاده کرده‌ایم. نشان دهید این رابطه برقرار است.
+}
+\end{redbox}
+
+\section{\rl{تقریب مرتبه $k$ ام ماتریس}}
+
+\paragraph{$m \geq n$}
+
+\rl{
+تصویر این بخش رسم نشده است.\\
+%% TODO
+ماتریس $U$ را به‌صورت $U = \left( U_{1} \; U_{2}\right)$ در نظر می‌گیریم که $U_{1} \in \mathbb{R}^{m \times n}$ و $U_{2} \in \mathbb{R}^{m \times (m - n)}$ و برای ماتریس $S$ هم قرار می‌دهیم $S = \binom{S_{1}}{0}$ که $S_{1} \in \mathbb{R}^{n \times n}$. در این صورت هنگام ضرب ماتریس $U$ در ماتریس $S$، بلوک $U_{1}$ در $S_{1}$ و بلوک $U_{2}$ در بلوک صفر ماتریس $S$ ضرب خواهد شد، بنابراین داریم: 
+}
+
+\begin{align*}
+	A = U S V^{T} & = U_{1} S_{1} V^{T}\\
+	A = U_{1} S_{1} V^{T} &= \left[ u_{1} \; u_{2} \; \cdots \; u_{n} \right] \begin{bmatrix}
+		\sigma_{1} & & & \\
+		& \sigma_{2} & & \\
+		& & \ddots & \\
+		& & & \sigma_{n}
+	\end{bmatrix} \begin{bmatrix}
+		v_{1}^{T}\\ v_{2}^{T}\\ \vdots\\ v_{n}^{T}
+	\end{bmatrix}\\
+	&= \left[ u_{1} \; u_{2} \; \cdots \; u_{n} \right] \begin{bmatrix}
+		\sigma_{1} v_{1}^{T}\\ \sigma_{2} v_{2}^{T}\\ \vdots \\ \sigma_{n} v_{n}^{T}
+	\end{bmatrix} = \sum_{i=1}^{n} \sigma_{i} \cdot u_{i} \cdot v_{i}^{T}
+\end{align*}
+
+\rl{
+که $u_{1} \in \mathbb{R}^{m \times 1}$ و $v_{i}^{T} \in \mathbb{R}^{1 \times n}$، لذا $u_{i} v_{i}^{T} \in \mathbb{R}^{m \times n}$.
+}
+
+\rl{
+دیدیم که با استفاده از تجزیه‌ی مقدار منفرد ماتریس $A$، ماتریس $A$ را می‌توان به‌صورت
+}
+
+\begin{align}
+	A = \sum_{i=1}^{n} \sigma_{i} u_{i} v_{i}^{T} \label{eq:svd_sumform}
+\end{align}
+
+\rl{
+یعنی ترکیب خطی توابع پایه‌ی $u_{i}^{T} v_{j}$ ها نوشت. با توجه به تساوی \eqref{eq:svd_sumform}، اطلاعات موجود در ماتریس $A$ را می‌توان به‌صورت مرتب‌شده در نظر گرفت و بنابراین اگر بخوایم ماتریس $A$ را با یک تقریب مرتبه‌ی $k$ جایگزین کنیم، قرار می‌دهیم:
+}
+
+\begin{align}
+	A \simeq A_{k} = \sum_{i=1}^{k} \sigma_{i} u_{i} v_{i}^{T} \label{eq:svd_approx}
+\end{align}
+
+\rl{
+در واقع در مجموع \eqref{eq:svd_sumform} جملاتی اهمیت بیش‌تری دارند که ضریب $\sigma_{i}$ آن‌ها بزرگ‌تر است.
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

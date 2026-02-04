@@ -1,0 +1,493 @@
+\chapter{\rl{تجزیه \text{\lr{QR}}}}
+
+\section{\rl{تعریف تجزیه \text{\lr{QR}}}}
+\rl{
+ماتریس مربعی $Q$ را متعامد گوییم هر گاه $QQ^{T} = Q^{T}Q = I$، به عبارت دیگر هر گاه $Q^{-1} = Q^{T}$.\\
+تجزیه $\operatorname{QR}$ ماتریس $A$، تجزیه این ماتریس به‌صورت $A = QR$ است که در آن $Q$ ماتریسی متعامد و $R$ ماتریسی بالامثلثی است.\\
+از کاربردهای تجزیه‌ی $\operatorname{QR}$ می‌توان به حل دستگاه خطی $AX = b$ و نیز محاسبه‌ی مقدار ویژه‌ی یک ماتریس اشاره کرد.\\
+در مورد حل دستگاه خطی $AX = b$، اگر تجزیه $\operatorname{QR}$ ماتریس $A$ محاسبه شده باشد، با کمک این تجزیه می‌توانیم به‌صورت زیر دستگاه را حل کنیم:
+}
+\begin{align*}
+	AX = b \Leftrightarrow QRX=b \Leftrightarrow Q^{T}QRX = Q^{T}b \Leftrightarrow RX = Q^{T}b
+\end{align*}
+\rl{
+بنابراین دستگاه $AX = b$ معادل با دستگاه بالامثلثی $RX = Q^{T}b$ می‌باشد و دستگاه بالامثلثی را می‌توان با جای‌گذاری پسرو به سادگی حل کرد.\\
+در این‌جا قصد داریم با استفاده از ماتریس‌های هاوس-هولدر، تجزیه $\operatorname{QR}$ یک ماتریس را محاسبه کنیم.
+}
+
+\section{\rl{ماتریس‌های هاوس-هولدر}}
+\begin{greenbox}{\rl{تعریف ماتریس هاوس-هولدر}}
+	\rl{
+		اگر $W$ برداری ناصفر باشد، آن‌گاه ماتریس $H = I - 2 \frac{WW^{T}}{W^{T}W}$، ماتریس هاوس-هولدر متناظر با $W$ نامیده می‌شود.
+	}
+\end{greenbox}
+\begin{align*}
+	W = \begin{bmatrix}
+		w_{1}\\ w_{2}\\ \vdots\\ w_{n}
+	\end{bmatrix}, \quad WW^{T} & = \begin{bmatrix}
+		w_{1}\\ w_{2}\\ \vdots\\ w_{n}
+	\end{bmatrix} \begin{bmatrix}
+		w_{1} & w_{2} & \cdots & w_{n}
+	\end{bmatrix} =
+	\begin{bmatrix}
+		w_{1}^{2} & w_{1}w_{2} & \cdots & w_{1}w_{n}\\
+		w_{2}w_{1} & w_{2}^{2} & \cdots & w_{2}w_{n}\\
+		\vdots & & \ddots & \vdots\\
+		w_{n}w_{1} & w_{n}w_{2} & \cdots & w_{n}^{2}
+	\end{bmatrix}\\
+	W^{T}W & = \begin{bmatrix}
+		w_{1} & w_{2} & \cdots & w_{n}
+	\end{bmatrix} \begin{bmatrix}
+		w_{1}\\ w_{2}\\ \vdots\\ w_{n}
+	\end{bmatrix} = w_{1}^{2} + w_{2}^{2} + \cdots + w_{n}^{2} = \|W\|_{2}^{2}
+\end{align*}
+
+\paragraph{\rl{مثال.}}
+\rl{
+	ماتریس هاوس-هولدر متناظر با بردار $W = \begin{bmatrix} 1\\ 1 \end{bmatrix}$ را بیابید.
+}
+\paragraph{\rl{حل.}}
+\begin{align*}
+	& H = I - 2 \frac{WW^{T}}{W^{T}W}, \quad WW^{T} = \begin{bmatrix} 1\\ 1 \end{bmatrix} \begin{bmatrix} 1 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 1\\ 1 & 1 \end{bmatrix}\\
+	& W^{T}W  = \begin{bmatrix} 1 & 1 \end{bmatrix} \begin{bmatrix} 1\\ 1 \end{bmatrix} = 2\\
+	& H = \begin{bmatrix} 1 & 0\\ 0 & 1\end{bmatrix} - \frac{2}{2}\begin{bmatrix} 1 & 1\\ 1 & 1\end{bmatrix} = \begin{bmatrix} 0 & -1\\ -1 & 0\end{bmatrix}
+\end{align*}
+
+\subsection{\rl{ویژگی‌های ماتریس هاوس-هولدر $H$}}
+\begin{greenbox}{\rl{تقارن}}
+	\begin{align*}
+		H^{T} = \left( I - 2 \frac{WW^{T}}{W^{T}W} \right)^{T} & = I - \frac{2}{W^{T}W} (WW^{T})^{T}\\
+		& = I - \frac{2}{W^{T}W}WW^{T} = H
+	\end{align*}
+\end{greenbox}
+
+\begin{greenbox}{\rl{تعامد}}
+	\begin{align*}
+		HH^{T} = & HH = H^{2}\\
+		= & \left( I - 2 \frac{WW^{T}}{W^{T}W} \right) \left( I - 2 \frac{WW^{T}}{W^{T}W} \right)\\
+		= & I - 2 \frac{WW^{T}}{W^{T}W} - 2 \frac{WW^{T}}{W^{T}W} + 4 \frac{W\cancel{(W^{T}W)}W^{T}}{(W^{T}W)^{4}}  = I
+	\end{align*}
+\end{greenbox}
+
+\begin{greenbox}{\rl{تاثیرناپذیری در نرم اقلیدوسی}}
+	\rl{
+	اگر $X$ برداری $n$-تایی باشد، آن‌گاه $H$ نرم اقلیدوسی بردار $X$ را تغییر نمی‌دهد، یعنی $\|HX\|_{2} = \|X\|_{2}$.
+	}
+	\begin{align*}
+		\|HX\|_{2}^{2} = (HX)^{T} (HX)) = X \cancel{H^{T}H}X = X^{T}X = \|X\|_{2}^{2}
+	\end{align*}
+\end{greenbox}
+\rl{
+دقت کنیم که در روابط بالا، در واقع فقط از متعامد بودن ماتریس $H$ استفاده کرده‌آیم و این یک نتیجه‌ی کلی در مورد ماتریس‌های متعامد است: نرم اقلیدوسی بردارها تحت ماتریس‌های متعامد تغییر نمی‌کند.\\
+اگر $X$ و $Y$ دو بردار باشند به‌طوری که $\|X\| = \|Y\|$، آن‌گاه ماتریس هاوس-هولدر $H$ وجود دارد به‌طوری که $Y = HX$. کافی است قرار دهیم $W = X - Y$ و ماتریس هاوس-هولدر متناظر با $W$ را به دست آوریم؛
+}
+\begin{align*}
+	H = I - 2 \frac{WW^{T}}{W^{T}W}, \quad HX = X - 2 \frac{WW^{T}X}{W^{T}W}&\\
+	W^{T}W = (X-Y)^{T}(X-Y) = (X^{T}-Y^{T})(X-Y) & = X^{T}X + Y^{T}Y - X^{T}Y - Y^{T}X\\
+	& = \|X\|_{2}^{2} + \|Y\|_{2}^{2} - 2X^{T}Y\\
+	& = 2\|X\|_{2}^{2} - 2x^{T}Y\\
+	& = 2 ( X^{T}X - X^{T}Y)\\
+	W^{T}X = (X^{T} - Y^{T})X = X^{T}X - Y^{T}X = \frac{1}{2}W^{T}W & \\
+	\Rightarrow HX = X - 2 \frac{W (\frac{1}{2}W^{T}W)}{W^{T}W} = X - W = Y
+\end{align*}
+\hrule
+\rl{
+\\فرض کنیم $W$ یک بردار ناصفر و $H$ ماتریس هاوس-هولدر متناظر با آن باشد. اگر $X$ برداری دل‌خواه باشد، آن‌گاه $HX$ به‌صورت زیر به‌دست می‌آید:\\
+}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.0, every node/.style={font=\sffamily}]
+		% axes
+		\draw[thick, ->, >=stealth] (0,-1.2) -- (0,1.2);
+		\draw[thick, ->] (-1.4,0) -- (1.4,0);
+		
+		% magenta diagonal line
+		\draw[line width=1.2pt, magenta!80!black, -, >=stealth]
+		(-1.05,0.9) -- (1.05,-0.9);
+		
+		% magenta vector 'w'
+		\draw[line width=1.2pt, magenta!80!black, ->, >=stealth]
+		(0, 0) -- (1.2, 0.7) node[above right] {$w$};
+		
+		% green vector 'x'
+		\draw[line width=1.2pt, teal!20!green!80!black, ->, >=stealth]
+		(0,0) -- (0.9,0.8) node[above right] {$x$};
+		
+		% dark green vector 'H x'
+		\draw[line width=1.2pt, green!30!black, ->, >=stealth]
+		(0,0) -- (-0.9,-0.5) node[left] {$Hx$};
+		
+		% small angle arc (decorative)
+		\draw[magenta!80!black, line width=0.9pt] 
+		(0,0) ++(30:0.3) arc (30:-40:0.3);
+	\end{tikzpicture}
+\end{figure}
+\hrule
+\rl{
+	\\حالتی که $\|X\| = \|Y\|$ و $W = X - Y$:
+}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.0, every node/.style={font=\sffamily}]
+		\draw[thick, ->] (0,-1.2) -- (0,1.2);
+		\draw[thick, ->] (-1.4,0) -- (1.4,0);
+		
+		% magenta 'x' vector
+		\draw[line width=1.2pt, magenta!80!black, -{Stealth[length=3mm]}]
+		(0,0) -- (0.55,0.95) node[above right] {$X$};
+		
+		% magenta 'Y' vector
+		\draw[line width=1.0pt, magenta!80!black, -{Stealth[length=3mm]}]
+		(0,0) -- (0.95,0.60) node[above right] {$Y$};
+		
+		% magenta '-Y' vector
+		\draw[line width=1.0pt, magenta!80!black, -{Stealth[length=3mm]}]
+		(0,0) -- (-0.95,-0.60) node[below left] {$-Y$};
+		
+		% green diagonal line
+		\draw[line width=1.2pt, teal!20!green!80!black, -, >=stealth]
+		(-0.75,-0.75) -- (0.75,0.75);
+		
+		% black 'W = X - Y' vector
+		\draw[line width=1.2pt, green!30!black, -{Stealth[length=3mm]}]
+		(0,0) -- (-0.75,0.75) node[left] {$W = X-Y$};
+		
+		\draw[thick] (0.15,0.15) -- (0,0.3) -- (-0.15,0.15);
+	\end{tikzpicture}
+\end{figure}
+\rl{
+\\حال بردار $X$ را در نظر می‌گیریم. می‌خواهیم ماتریس هاوس-هولدر $H$ را طوری به‌دست آوریم که $X$ را به ضریبی از $e_{1} = \begin{bmatrix}  1\\ 0 \\ \vdots \\ 0\end{bmatrix}$ تبدیل کند.
+}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.0, every node/.style={font=\sffamily}]
+		\draw[thick, ->] (0,-1.2) -- (0,1.2);
+		\draw[thick, ->] (-1.4,0) -- (1.4,0);
+		
+		\draw[line width=1.2pt, magenta!80!black, -{Stealth[length=3mm]}]
+		(0,0) -- (1,1) node[above right] {$X$};
+		
+		\draw[line width=1.2pt, magenta!80!black, -{Stealth[length=3mm]}]
+		(0,0) -- (-1,0) node[below] {$-\|X\|e_{1}$};
+		
+		\draw[line width=1.2pt, magenta!80!black, -{Stealth[length=3mm]}]
+		(0,0) -- (1,0) node[below] {$\|X\|e_{1}$};
+	\end{tikzpicture}	
+\end{figure}
+\begin{align*}
+	& X \rightarrow ke_{1} = Y\\
+	& k = \| X \|_{2} \text{\lr{ or }} k = -\|X\|_{2}\\
+	& W = X- Y = X \pm \|X\|_{2}e_{1}\\
+	& W = X \pm \|X\|_{2}e_{1} = \begin{bmatrix} x_{1}\\ x_{2}\\ \vdots\\ x_{n}\end{bmatrix} \pm \|X\|_{2} \begin{bmatrix} 1 \\ 0 \\ \vdots \\ 0 \end{bmatrix} = \begin{bmatrix} x_{1} \pm \|X\|_{2}\\ x_{2} \\ \vdots \\ x_{n} \end{bmatrix}
+\end{align*}
+\rl{
+	از آن‌‌جایی که $\|X\|_{2} = \|Y\|_{2}$، کافی است قرار دهیم $W = X - Y$ و ماتریس هاوس-هولدر متناظر با $W$ را به دست آوریم و در این صورت داریم: $HX = Y$.\\
+برای کم شدن خطا در سیستم‌های نمایش، بهتر است $W$ را به‌صورت $W = X + \operatorname{sgn}(x_{1}) \|X\|_{2}e_{1}$ در نظر بگیریم که:
+}
+\begin{align*}
+	\operatorname{sgn}(x) = \left\{
+		\begin{array}{ll}
+			1 & x > 0\\
+			-1 & x < 0
+		\end{array}
+	 \right.
+\end{align*}
+
+\section{\rl{محاسبه تجزیه \text{\lr{QR}} با استفاده از ماتریس‌های هاوس-هولدر}}
+\paragraph{\rl{مثال.}}
+\rl{
+قصد داریم با کمک ماتریس‌های هاوس-هولدر، تجزیه $\operatorname{QR}$ ماتریس $A$ را به دست آوریم.
+}
+\begin{align*}
+	A = \begin{bmatrix}
+		0 & 1 & 1\\
+		1 & 2 & 3\\
+		1 & 1 & 1
+	\end{bmatrix}
+\end{align*}
+\paragraph{\rl{حل.}}
+\rl{
+ابتدا ستون اول ماتریس $A$ یعنی $X = \begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix}$ را با کمک ماتریس‌های هاوس-هولدر به ضریبی از $e_{1}$ تبدیل می‌کنیم.
+}
+\begin{align*}
+	W &= X + \operatorname{sgn}(x_1) \|X\|_2 e_1 \\
+	\|X\|_2 &= \sqrt{0^2 + 1^2 + 1^2} = \sqrt{2} \\
+	W &= \begin{bmatrix}
+		0 \\ 1\\ 1
+	\end{bmatrix} + \sqrt{2}
+	\begin{bmatrix}
+		1 \\ 0\\ 0
+	\end{bmatrix} = \begin{bmatrix}
+		\sqrt{2} \\ 1\\ 1
+	\end{bmatrix} \\
+	WW^T &= \begin{bmatrix}
+		\sqrt{2} \\ 1 \\ 1
+	\end{bmatrix}
+	\begin{bmatrix}
+		\sqrt{2} & 1 & 1
+	\end{bmatrix} = \begin{bmatrix}
+		2 & \sqrt{2} & \sqrt{2} \\
+		\sqrt{2} & 1 & 1 \\
+		\sqrt{2} & 1 & 1
+	\end{bmatrix} \\
+\end{align*}
+\begin{align*}
+	W^T W &= \begin{bmatrix}
+		\sqrt{2} & 1 & 1
+	\end{bmatrix}
+	\begin{bmatrix}
+		\sqrt{2} \\
+		1\\ 1
+	\end{bmatrix} = 2 + 1 + 1 = 4 \\
+	H_1 &= I - 2\frac{WW^T}{W^T W} = \begin{bmatrix}
+		1 & 0 & 0 \\
+		0 & 1 & 0 \\
+		0 & 0 & 1
+	\end{bmatrix} - \frac{2}{4} \begin{bmatrix}
+		2 & \sqrt{2} & \sqrt{2} \\
+		\sqrt{2} & 1 & 1 \\
+		\sqrt{2} & 1 & 1
+	\end{bmatrix} \\
+	&= \begin{bmatrix}
+		0 & -\frac{\sqrt{2}}{2} & -\frac{\sqrt{2}}{2} \\
+		-\frac{\sqrt{2}}{2} & \frac{1}{2} & -\frac{1}{2} \\
+		-\frac{\sqrt{2}}{2} & -\frac{1}{2} & \frac{1}{2}
+	\end{bmatrix} \\
+	A_1 &= H_1 A = \begin{bmatrix}
+		-\sqrt{2} & -\frac{3\sqrt{2}}{2} & -2\sqrt{2} \\
+		0 & \frac{1 - \sqrt{2}}{2} & \frac{2 - \sqrt{2}}{2} \\
+		0 & \frac{-1 - \sqrt{2}}{2} & \frac{-2 - \sqrt{2}}{2}
+	\end{bmatrix}
+\end{align*}
+\rl{
+حال از ستون دوم ماتریس $A_{1}$، دو درایه آخر را در بردار $X$ قرار می‌دهیم، یعنی: $X = \begin{bmatrix} \frac{1 - \sqrt{2}}{2}\\ \frac{- 1 - \sqrt{2}}{2} \end{bmatrix}$.\\
+و با استفاده از ماتریس‌های هاوس-هولدر، $X$ را به ضریبی از $e_{1}$ تبدیل می‌کنیم.
+}
+\begin{align*}
+	W = \begin{bmatrix}
+		-1.4318\\ -1.2071
+	\end{bmatrix}, \quad \hat{H}_{2} = I - 2 \frac{WW^{T}}{W^{T}W} = \begin{bmatrix}
+	-0.1691 & -0.9856\\ -0.9856 & 0.1691 \end{bmatrix}
+\end{align*}
+\rl{
+از آن‌جایی که $A_{1}$ ماتریسی $3 \times 3$ و $\hat{H}_{2}$ ماتریسی $2 \times 2$ است، از روی $\hat{H}_{2}$ ، ماتریس $3 \times 3$ $H$ که متعامد و متقارن است را به‌صورت زیر تعریف می‌کنیم:
+}
+\begin{align*}
+	H_2 &= \begin{bmatrix}
+		1 & 0 & 0 \\
+		0 & \hat{H}_{2}
+	\end{bmatrix} \\
+	A_2 &= H_2 A_1 = \begin{bmatrix}
+		-1.4142 & -2.1213 & -2.8284 \\
+		0 & 1.2242 & -1.6330 \\
+		0 & 0 & -0.5774
+	\end{bmatrix}
+\end{align*}
+\rl{
+	$H_{1}$ و $H_{2}$ متعامد و متقارن هستند پس: $H_{1}^{-1} = H_{1}, \; H_{2}^{-1} = H_{2}$.\\
+قرار می‌دهیم: $R = A_{2} = H_{2}H_{1}A$ و طبق نکته بالا می‌توانیم به عبارت $H_{1}^{-1}H_{2}^{-1} R = A \Rightarrow H_{1}H_{2}R = A$ برسیم.
+}
+\begin{align*}
+	Q = H_{1}H_{2} \rightarrow \text{\rl{$Q$ متعامد است.}}
+\end{align*}
+
+\section{\rl{محاسبه تجزیه \text{\lr{QR}} با استفاده از ماتریس‌های دوران}}
+\begin{greenbox}{\rl{تعریف ماتریس دوران}}
+	\rl{یک ماتریس دوران $2 \times 2$ ماتریسی به فرم زیر است:
+		}
+		\begin{align*}
+			G = \begin{bmatrix}
+				c & s\\ -s & c
+			\end{bmatrix},\; c^2 + s^2 = 1, \qquad c = \cos(\theta), \; s = \sin(\theta)
+		\end{align*}
+		\rl{
+			بردار $X \in \mathbb{R}^{2}$ تحت این ماتریس به اندازه $\theta$ در جهت حرکت عقربه‌های ساعت، دوران می‌یابد.
+		}
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1.0, every node/.style={font=\sffamily}]
+			\draw[thick, ->] (0,-0.5) -- (0,2);
+			\draw[thick, ->] (-0.5,0) -- (2,0);
+			
+			\draw[line width=1.2pt, magenta!80!black, -{Stealth[length=3mm]}]
+			(0,0) -- (75:1.5) node[above] {$X$};
+			
+			\draw[line width=1.2pt, magenta!80!black, -{Stealth[length=3mm]}]
+			(0,0) -- (45:1.5) node[above right] {$GX$};
+			
+			\draw[magenta!80!black, line width=0.9pt] 
+			(0,0) ++(45:0.3) arc (45:75:0.3) node[above right] {$\theta$};
+		\end{tikzpicture}	
+	\end{figure}
+\end{greenbox}
+
+\paragraph{\rl{مثال.}}
+\begin{align*}
+	G = \begin{bmatrix}
+		0 & 1\\ -1 & 0
+	\end{bmatrix}, \; 0 = \cos(\theta), \; 1 = \sin(\theta) \rightarrow \theta = 90^{\circ}\\
+	X = \begin{bmatrix}
+		x_{1}\\ x_{2}
+	\end{bmatrix}, \quad GX = \begin{bmatrix}
+		0 & 1\\
+		-1 & 0
+	\end{bmatrix} \begin{bmatrix}
+		x_{1}\\ x_{2}
+	\end{bmatrix} = \begin{bmatrix}
+		x_{1}\\ -x_{2}
+	\end{bmatrix}
+\end{align*}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.0, every node/.style={font=\sffamily}]
+		\draw[thick, ->] (0,-1) -- (0,2);
+		\draw[thick, ->] (-0.5,0) -- (2,0);
+		
+		\draw[line width=1.2pt, magenta!80!black, -{Stealth[length=3mm]}]
+		(0,0) -- (45:1.5) node[above] {$X$};
+		
+		\draw[line width=1.2pt, magenta!80!black, -{Stealth[length=3mm]}]
+		(0,0) -- (-45:1.5) node[above right] {$GX$};
+		
+		\draw[thick] (0.15,0.15) -- (0.3,0) -- (0.15,-0.15);
+	\end{tikzpicture}	
+\end{figure}
+\rl{
+	به سادگی می‌توان دید که ماتریس دوران یک ماتریس متعامد است زیرا:
+}
+\begin{align*}
+	GG^{T} = \begin{bmatrix}
+		c & s\\ -s & c
+	\end{bmatrix} \begin{bmatrix}
+		c & -s\\ s & c
+	\end{bmatrix} = \begin{bmatrix}
+		c^2 + s^2 & 0\\ 0 & c^2 + s^2
+	\end{bmatrix} = \begin{bmatrix}
+		1 & 0\\ 0 & 1
+	\end{bmatrix}
+\end{align*}
+\rl{
+حال بردار $X = \begin{bmatrix} x_{1}\\x_{2} \end{bmatrix} \in \mathbb{R}^{2}$ را در نظر بگیرید. قرار می‌دهیم:
+}
+\begin{align*}
+		C &= \frac{x_1}{\sqrt{x_1^2 + x_2^2}}, \quad S = \frac{x_2}{\sqrt{x_1^2 + x_2^2}} \\
+		G &= \begin{bmatrix}
+			c & s \\
+			-s & c
+		\end{bmatrix} \\
+		GX &= \begin{bmatrix}
+			c & s \\
+			-s & c
+		\end{bmatrix}
+		\begin{bmatrix}
+			x_1 \\
+			x_2
+		\end{bmatrix} =
+		\begin{bmatrix}
+			\frac{x_1}{\sqrt{x_1^2 + x_2^2}} & \frac{x_2}{\sqrt{x_1^2 + x_2^2}} \\
+			-\frac{x_2}{\sqrt{x_1^2 + x_2^2}} & \frac{x_1}{\sqrt{x_1^2 + x_2^2}}
+		\end{bmatrix}
+		\begin{bmatrix}
+			x_1 \\
+			x_2
+		\end{bmatrix}
+		\cdot
+		\begin{bmatrix}
+			\sqrt{x_1^2 + x_2^2} \\
+			0
+		\end{bmatrix}
+	\end{align*}
+\rl{
+یعنی تصویر $X$ تحت ماتریس $G$ برداری است که مولفه‌ی دوم آن صفر بوده و روی محور $x$ ها قرار می‌گیرد:
+}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1.0, every node/.style={font=\sffamily}]
+		\draw[thick, ->] (0,-0.5) -- (0,2);
+		\draw[thick, ->] (-0.5,0) -- (2,0);
+		
+		\draw[line width=1.2pt, magenta!80!black, -{Stealth[length=3mm]}]
+		(0,0) -- (45:1.5) node[above] {$X$};
+		
+		\draw[line width=1.2pt, magenta!80!black, -{Stealth[length=3mm]}]
+		(0,0) -- (0:1.5) node[above right] {$GX$};
+	\end{tikzpicture}	
+\end{figure}
+\rl{
+دقت کنیم که چون ماتریس‌های دوران متعامد هستند، پس نرم اقلیدوسی بردارها را تغییر نمی‌دهند، یعنی $\|GX\|_{2} = \|X\|_{2}$.\\
+اگر $X$ برداری در $\mathbb{R}^{n}$ باشد، با استفاده از ماتریس‌های دوران می‌توان $X$ را به ضریبی از $e_{1}$ تبدیل کرد.\\
+به‌عنوان مثال	$X \in \mathbb{R}^{4}$ را در نظر بگیرید:
+}
+\begin{align*}
+	X &= \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix} \rightarrow \begin{bmatrix} k \\ 0 \\ 0 \\ 0 \end{bmatrix} = ke_1 \\
+\end{align*}
+\rl{
+	ابتدا مولفه چهارم را به‌صورت زیر صفر می‌کنیم:
+}
+\begin{align*}
+	\begin{bmatrix} x_{3}\\ x_{4} \end{bmatrix} &  \rightarrow \begin{bmatrix} \ast\\0 \end{bmatrix}  \\
+	c_1 &= \frac{x_3}{\sqrt{x_3^2 + x_4^2}} \quad s_1 = \frac{x_4}{\sqrt{x_3^2 + x_4^2}} \\
+	G_1 &= \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & c_1 & s_1 \\ 0 & 0 & -s_1 & c_1 \end{bmatrix}, \quad X^{1} = G_1 X = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & c_1 & s_1 \\ 0 & 0 & -s_1 & c_1 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \\ x_3 \\ x_4 \end{bmatrix} = \begin{bmatrix} x \\ x \\ \ast \\ 0 \end{bmatrix}
+\end{align*}
+
+\rl{
+	درایه‌های بردار $G_{1}X$ که با $x$ مشخص شده‌اند، در واقع با درایه‌های متناظر بردار $X$ برابر هستند.\\
+	حال مولفه‌ی سوم بردار به دست‌آمده را با استفاده از ماتریس زیر صفر می‌کنیم:
+}
+
+\begin{align*}
+	G_2 &= \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & c_2 & s_2 & 0 \\ 0 & -s_2 & c_2 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \quad X^{2} = G_2 X^{1} = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & c_2 & s_2 & 0 \\ 0 & -s_2 & c_2 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} x \\ x \\ x \\ 0 \end{bmatrix} = \begin{bmatrix} x \\ \ast \\ 0\\ 0 \end{bmatrix}
+\end{align*}
+
+\rl{
+	و در مرحله‌ی آخر، مولفه‌ی دوم بردار نتیجه‌شده در قسمت قبل را با کمک ماتریس زیر صفر می‌کنیم:
+}
+
+\begin{align*}
+	G_3 &= \begin{bmatrix} c_3 & s_3 & 0 & 0 \\ -s_3 & c_3 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \quad X^3 = G_3 X^2 = \begin{bmatrix} c_3 & s_3 & 0 & 0 \\ -s_3 & c_3 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix} \begin{bmatrix} x \\ x \\ 0 \\ 0 \end{bmatrix} = \begin{bmatrix} \ast \\ 0 \\ 0 \\ 0 \end{bmatrix}
+\end{align*}
+
+
+\paragraph{\rl{مثال.}}
+\begin{align*}
+	A = \begin{bmatrix}
+		6 & 5 & 0\\
+		\boxed{5} & 1 & 9\\
+		0 & 4 & 3
+	\end{bmatrix}
+\end{align*}
+\rl{
+ابتدا با استفاده از ماتریس‌های دوران، درایه‌ی زیر قطر اصلی ستون اول $A$، یعنی $\boxed{5}$ را صفر می‌کنیم.
+}
+
+\begin{align*}
+	c_1 &= \frac{6}{\sqrt{6^2 + 5^2}} = \frac{6}{\sqrt{61}} \simeq 0.7682, \quad s_1 = \frac{5}{\sqrt{6^2 + 5^2}} = \frac{5}{\sqrt{61}} \simeq 0.6402 \\
+	G_1 &= \begin{bmatrix}
+		c_1 & s_1 & 0 \\
+		-s_1 & c_1 & 0 \\
+		0 & 0 & 1
+	\end{bmatrix} \\
+	A_1 &= G_1 A = \begin{bmatrix}
+		7.8102 & 4.4813 & 2.5607 \\
+		0 & -2.4327 & 3.0729 \\
+		0 & \boxed{4} & 3
+	\end{bmatrix} \\
+	c_2 &= \frac{-2.4327}{\sqrt{(-2.4327)^2 + 4^2}} \simeq -0.5196 \\
+	s_2 &= \frac{4}{\sqrt{(-2.4327)^2 + 4^2}} \simeq 0.8544 \\
+	G_2 &= \begin{bmatrix}
+		1 & 0 & 0 \\
+		0 & c_2 & s_2 \\
+		0 & -s_2 & c_2
+	\end{bmatrix}, \quad A_2 = G_2 A_1 = \begin{bmatrix}
+		7.8102 & 4.4813 & 2.5607 \\
+		0 & 4.6817 & 0.9664 \\
+		0 & 0 & 4.1843
+	\end{bmatrix} \\
+	R &= A_2 = G_2 A_1 = G_2 G_1 A\\
+	&\Rightarrow G_1^T G_2^T R = A, \quad Q = G_1^T G_2^T
+\end{align*}
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+	بررسی کنید که اگر ماتریس $A$ وارون‌پذیر باشد، آیا تجزیه $\operatorname{QR}$ منحصربه‌فرد است یا نه.	
+}
+\end{redbox}

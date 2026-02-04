@@ -1,0 +1,86 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Input Settings
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{template.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% BEGIN DOCUMENT
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% === TITLE PAGE ===
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+
+  %— Smaller logo (20% of text width)
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.20\textwidth]{images/logo-fa.png}
+  \end{figure}
+
+  \vspace{1.5cm}
+
+  {\fontsize{24}{28}\selectfont \textbf{\rl{جزوه درس «آنالیز عددی»}} }
+
+  \vspace{2cm}
+
+  {\fontsize{18}{22}\selectfont \textbf{\rl{مدرس: دکتر محبوبه توکلی}} }
+
+  \vspace{1cm}
+
+  {\fontsize{16}{20}\selectfont \textbf{\rl{تهیه و تدوین: دکتر فاطمه شاکری}} }
+
+  \vspace{1cm}
+
+  {\fontsize{16}{20}\selectfont \textbf{\rl{تایپ: پدرام اسماعیل‌پور}} }
+
+  \vfill
+
+  {\fontsize{14}{18}\selectfont \textbf{\rl{دانشگاه صنعتی امیرکبیر}} }
+
+  \par
+
+  {\fontsize{14}{18}\selectfont \textbf{\rl{پاییز ۱۴۰۴}} }
+
+\end{titlepage}
+
+%— Switch to our fancy header/footer from this page onward
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% === ABSTRACT ===
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\chapter*{\rl{چکیده}}
+%\addcontentsline{toc}{chapter}{\rl{چکیده}}
+%% \thispagestyle{aftertitle}
+%
+%\rl{%
+%این چکیده‌ای از پروژه شماست. در این بخش باید خلاصه‌ای از اهداف، روش‌ها و نتایج کار خود را ارائه دهید. این متن باید بین ۱۵۰ تا ۲۵۰ کلمه باشد و خواننده را با کلیت کار آشنا کند.%
+%}
+%
+%\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% === TABLE OF CONTENTS ===
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tableofcontents
+\clearpage
+\pagestyle{aftertitle}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% === MAIN CONTENT ===
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\include{Chapters/0-Introduction}
+\include{Chapters/1-Norms}
+\include{Chapters/2-QR}
+\include{Chapters/3-IterativeMethods}
+\include{Chapters/4-Eigenvalues}
+\include{Chapters/5-SVD}
+\include{Chapters/6-LeastSquares}
+\include{Chapters/7-Differential-Equations-Initial-Value-Problem}
+\include{Chapters/8-Differential-Equations-Border}
+\include{Chapters/9-Partial-Differential-Equations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}

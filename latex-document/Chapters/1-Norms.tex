@@ -1,0 +1,469 @@
+\chapter{\rl{نرم‌ها}}
+
+\section{\rl{نرم برداری}}
+
+\begin{greenbox}{\rl{تعریف نرم بردار}}
+	\rl{%
+		فرض می‌کنیم $V$ یک فضای برداری روی میدان $F$ (اعداد حقیقی یا اعداد مختلط) باشد. تابع $||.|| : V \rightarrow \mathbb{R}$ را یک نرم روی $V$ گوییم هر گاه برای هر $X, Y \in V$ و هر اسکالر $\alpha \in F$ داشته باشیم:
+	}
+\begin{align}
+	1) \; & ||X|| = 0 \Rightarrow X = 0\\
+	2) \; & || \alpha X || = |\alpha| ||X||\\
+	3) \; & || X + Y || \leq ||X|| + ||Y||
+\end{align}
+\end{greenbox}
+
+\begin{redbox}{\rl{تمرین}}
+\rl{%
+نشان دهید اگر $X = 0$ آن‌گاه $||X|| = 0$.
+}
+\end{redbox}
+\begin{redbox}{\rl{تمرین}}
+	\rl{%
+		نشان دهید اگر $X \in V$ آن‌گاه $||X|| \geq 0$.
+	}
+\end{redbox}
+\rl{%
+حال فضای برداری $V$ را فضای بردارهای $n$ تایی با درایه‌های حقیقی، یعنی $\mathbb{R}^{n}$ در نظر می‌گیریم. $p$-نرم‌ها از معروف‌ترین نرم‌های روی $\mathbb{R}^{n}$ هستند و به‌صورت زیر تعریف می‌شوند:
+}
+\begin{greenbox}{\rl{تعریف $p$-نرم}}
+	\begin{align}
+		& X \in \mathbb{R}^{n},\; X = \begin{bmatrix} x_{1}\\ x_{2}\\ \vdots\\ x_{n} \end{bmatrix}, \quad 
+		\begin{array}{ll}
+			\|X\|_{p} = \left(\sum_{i=1}^{n} |x_{i}|^{p}\right)^{\frac{1}{p}}, & 1 \leq p < \infty\\
+			\|X\|_{\infty} = \max_{1 \leq i \leq n} |x_{i}| & 
+		\end{array}\label{eq:p_norm}
+	\end{align}
+\end{greenbox}
+\rl{%
+برای $p=1$ داریم:
+}
+\begin{align}
+		||X||_{1} = \sum_{i=1}^{n} |x_{i}|
+\end{align}
+\rl{%
+	برای $p=2$ داریم:
+}
+\begin{align}
+	\|X\|_{2} = \left(\sum_{i=1}^{n} |x_{i}|^{2}\right)^{\frac{1}{2}}
+\end{align}
+
+\begin{redbox}{\rl{تمرین}}
+	\rl{%
+		نشان دهید برای $p<1$، ضابطه تعریف‌شده در \eqref{eq:p_norm} نرم تعریف نمی‌کند.
+	}
+\end{redbox}
+
+\paragraph{\rl{مثال.}}
+\begin{align*}
+	& V = \mathbb{R}^{4}, \quad X \in V, X = \begin{bmatrix} 3 \\ 0 \\ -5 \\ 1 \end{bmatrix}\\
+	& \|X\|_{1} = |3| + |0| + |-5| + |1| = 9\\
+	& \|X\|_{2} = \left(|3|^{2} + |0|^{2} + |-5|^{2} + |1|^{2}\right)^{\frac{1}{2}} = \sqrt{35}\\
+	& \|X\|_{\infty} = \max\{|3|, |0|, |-5|, |1|\} = 5
+\end{align*}
+
+\paragraph{\rl{مثال.}}
+\rl{%
+	برای $\|.\|_{1}$، $\|.\|_{2}$ و $\|.\|_{\infty}$، مجموعه‌ی $\{X \in \mathbb{R}^{2} \;|\; ||X|| \leq 1 \}$ را مشخص کنید.
+}
+\paragraph{\rl{حل.}}
+\begin{align*}
+	\|.\| & \quad \longrightarrow \\
+	\|X\|_{1} \leq 1 & \Rightarrow |x_{1}| + |x_{2}| \leq 1 \\
+	& \begin{array}{l l l l}
+		\text{\rl{ربع اول}} \; : \; & x_{1} + x_{2} \leq 1 \quad & \text{\rl{ربع دوم}} \; : \; & -x_{1} + x_{2} \ \leq 1\\
+		\text{\rl{ربع سوم}} \; : \; & -x_{1} - x_{2} \leq 1 \quad & \text{\rl{ربع چهارم}} \; : \; & x_{1} - x_{2} \ \leq 1
+	\end{array}\\
+	\|.\|_{2} & \quad \longrightarrow \quad \|X\|_{2} \leq 1 \Rightarrow \sqrt{x_{1}^{2} + x_{2}^{2}} \leq 1\\
+	\|.\|_{\infty} & \quad \longrightarrow \quad \|X\|_{\infty} \leq 1 \Rightarrow \max \{|x_{1}|, |x_{2}|\} \leq 1
+\end{align*}
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1]
+		\draw[->] (-1.5,0) -- (1.5,0) node[right] {$x$};
+		\draw[->] (0,-1.5) -- (0,1.5) node[above] {$y$};
+		\draw[gray, dashed] (-1.5,-1.5) grid (1.5,1.5);
+		
+		% outer square (blue)
+		\draw[thick, blue, fill=blue!20] (-1,-1) rectangle (1,1);
+		
+		% circle (red)
+		\draw[thick, red, fill=red!20] (0,0) circle (1cm);
+		
+		% inner square (green)
+		\draw[thick, green, fill=green!20, rotate=45] (-0.706,-0.706) rectangle (0.706,0.706);
+		
+		\node[blue, fill=blue!20, draw=blue, thick, minimum size=0.5cm, label=right:{$\|X\|_{\infty} \leq 1$}] at (3.5,1.5) {};
+		\node[red, fill=red!20, draw=red, thick, circle, minimum size=0.5cm, label=right:{$\|X\|_{2} \leq 1$}] at (3.5,0.5) {};
+		\node[green, fill=green!20, draw=green, thick, minimum size=0.5cm, label=right:{$\|X\|_{1} \leq 1$}] at (3.5,-0.5) {};
+	\end{tikzpicture}
+	\caption{مجموعه‌های مشخص‌شده در مختصات دکارتی}
+	\label{fig:example_shapes1}
+\end{figure}
+\begin{redbox}{\rl{تمرین امتیازی}}
+	\rl{%
+		مجموعه‌ی مشخص‌شده با رنگ سبز را با استفاده از یکی از نرم‌های $\|.\|_{1}$، $\|.\|_{2}$، و $\|.\|_{\infty}$ معرفی کنید. دقت کنید که این مجموعه، یک مربع محاط‌شده در دایره‌ی واحد با اضلاع موازی محور $x$ و محور $y$ می‌باشد.
+	}
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.7]
+			\draw[->] (-1.5,0) -- (1.5,0) node[right] {$x$};
+			\draw[->] (0,-1.5) -- (0,1.5) node[above] {$y$};
+			\draw[gray, dashed] (-1.5,-1.5) grid (1.5,1.5);
+			
+			% circle (red)
+			\draw[thick, red, fill=red!20] (0,0) circle (1cm);
+			
+			% square (green)
+			\draw[thick, green, fill=green!20] (-0.7,-0.7) rectangle (0.7,0.7);
+			
+			\node[red, fill=red!20, draw=red, thick, circle, minimum size=0.5cm, label=right:{$\|X\| = \{\|X\|_{2} \leq 1\}$}] at (3.5,0.3) {};
+		\end{tikzpicture}
+	\end{figure}
+\end{redbox}
+
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+	نشان دهید مجموعه‌ی $\{X \in \mathbb{R}^{n} \;|\; \|X\|_{p} \leq 1\}$ به ازای $1 \leq p \leq \infty$ یک مجموعه محدب است.
+	}
+\end{redbox}
+
+\begin{greenbox}{\rl{تعریف معادل بودن نرم‌ها}}
+	\rl{
+	گوییم نرم‌های $\|.\|$ و $\|.\|'$ روی فضای برداری $V$ معادل هستند هر گاه ثابت‌های مثبت $\alpha$ و $\beta$ موجود باشند به‌طوری که به‌ازای هر $X \in V$ داشته باشیم:	
+}
+\begin{align*}
+	\alpha \|X\| \leq \|X\|' \leq \beta \|X\|
+\end{align*}
+دقت کنید که ثابت‌های $\alpha$ و $\beta$ مستقل از $X$ هستند.
+\end{greenbox}
+
+\begin{redbox}{\rl{تمرین}}
+	برای $X \in \mathbb{R}^{n}$ روابط زیر را ثابت کنید:
+	\begin{align*}
+		1) & \|X\|_{2} \leq \|X\|_{1} \leq \sqrt{n} \|X\|_{2}\\
+		2) & \|X\|_{\infty} \leq \|X\|_{2} \leq \sqrt{n}\|X\|_{\infty}\\
+		3) & \|X\|_{\infty} \leq \|X\|_{1} \leq n \|X\|_{\infty}
+	\end{align*}
+\end{redbox}
+\rl{%
+با توجه به روابط تمرین قبل و تعریف معادل بودن دو نرم، نتیجه می‌گیریم که $\|.\|_{1}$، $\|.\|_{2}$ و $\|.\|_{\infty}$ در $\mathbb{R}^{n}$ دو به دو با هم معادل هستند. در حالت کلی ثابت می‌شود که اگر $V$ یک فضای برداری با بعد متناهی باشد، آن‌گاه هر دو نرم تعریف‌شده روی $V$ با هم معادل هستند.
+}
+
+\section{\rl{نرم ماتریسی}}
+
+\rl{%
+حال فضای برداری $V$ را فضای برداری متشکل از ماتریس‌های $m \times n$ با درایه‌ّای حقیقی، یعنی $\mathbb{R}^{m \times n}$، در نظر گرفته و به معرفی چند نرم معروف روی این فضا می‌پردازیم.
+}
+
+\begin{align}
+	A \in \mathbb{R}^{m \times n} \quad : \quad A = (a_{ij})_{1 \leq i \leq m, \quad 1 \leq j \leq m}
+\end{align}
+
+\begin{greenbox}{\rl{تعریف نرم فروبینیوس}}
+	\begin{align}
+		\|A\|_{F} = \left(\sum_{i=1}^{m} \sum_{j=1}^{n} |a_{ij}|^{2}\right)^{\frac{1}{2}}
+	\end{align}
+\end{greenbox}
+
+\subsection{\rl{نرم‌های القایی (طبیعی) \text{\lr{Induced or natrual norm}}}}
+دسته مهمی از نرم‌های ماتریسی، نرم‌های ماتریسی القایی هستند که با به‌کارگیری نرم‌های برداری به دست می‌آیند. اگر $\|.\|_{v}$ یک نرم برداری روی $\mathbb{R}^{n}$ باشد، آن‌گاه می‌توان نشان داد ضابطه زیر یک نرم روی $\mathbb{R}^{m \times n}$ تعریف می‌کند؛
+\begin{greenbox}{تعریف نرم القایی (طبیعی)}
+	\begin{align}
+		\|A\|_{M} = \sup_{X \neq 0} \frac{\|AX\|_{v}}{\|X\|_{v}}, \qquad A \in \mathbb{R}^{m \times n}
+	\end{align}
+	می‌توان به شکل ساده‌تر زیر نیز بیان کرد:
+	\begin{align}
+		\|A\|_{M} = \sup_{X \neq 0} \frac{\|AX\|_{v}}{\|X\|_{v}} = \sup_{X \neq 0} \left\| \frac{AX}{\|X\|_{v}} \right\| = \sup_{\|Y\|_{v} = 1} \| AY\|_{v} = \max_{\|Y\|_{v} = 1} \|AY\|_{v}
+	\end{align}
+	\rl{
+	درباره تساوی آخر: با توجه به پیوسته بودن تابع $\|.\|$ و فشرده بودن مجموعه $\{Y \in \mathbb{R}^{n} \;|\; \|Y\|_{v} = 1\}$، $\sup$ به $\max$ تبدیل می‌شود.
+	}
+	\begin{align}
+		\|A\| = \max_{\|X\| = 1} \|AX\|
+	\end{align}
+\end{greenbox}
+
+\paragraph{\rl{مثال.}}
+
+\rl{%
+برای ماتریس $A = \begin{bmatrix} -2 & 2 \\ 0 & -1\end{bmatrix}$، نرم القایی $\|A\|_{1}$ را به دست آورید.
+}%
+
+\paragraph{\rl{حل.\\}}%
+
+\begin{minipage}{0.5\textwidth}
+	\centering
+	\begin{tikzpicture}[scale=1, baseline=(current bounding box.center)]
+		% Draw Cartesian axes
+		\draw[->] (-3,0) -- (3,0) node[right] {$x$};
+		\draw[->] (0,-2) -- (0,2) node[above] {$y$};
+		\draw[gray, very thin] (-2.5,-1.5) grid (2.5,1.5);
+		
+		% Draw the shape connecting the points
+		\draw[thick, blue, fill=blue!20] (-2,1) -- (2,0) -- (2,-1) -- (-2,0) -- cycle;
+		
+		% Mark the points
+		\filldraw[red] (-2,1) circle (2pt) node[above left] {$(-2,1)$};
+		\filldraw[red] (2,0) circle (2pt) node[above right] {$(2,0)$};
+		\filldraw[red] (-2,0) circle (2pt) node[below left] {$(-2,0)$};
+		\filldraw[red] (2,-1) circle (2pt) node[below right] {$(2,-1)$};
+	\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{0.5\textwidth}
+	\centering
+	\begin{tikzpicture}[scale=1, baseline=(current bounding box.center)]
+		% Draw Cartesian axes
+		\draw[->] (-1.5,0) -- (1.5,0) node[right] {$x$};
+		\draw[->] (0,-1.5) -- (0,1.5) node[above] {$y$};
+		\draw[gray, very thin] (-1.5,-1.5) grid (1.5,1.5);
+		
+		% Draw the 45-degree rotated square (diamond)
+		\draw[thick, blue, fill=blue!20] (1,0) -- (0,1) -- (-1,0) -- (0,-1) -- cycle;
+		
+		% Mark the points
+		\filldraw[red] (1,0) circle (2pt) node[below right] {$(1,0)$};
+		\filldraw[red] (0,1) circle (2pt) node[above right] {$(0,1)$};
+		\filldraw[red] (-1,0) circle (2pt) node[below left] {$(-1,0)$};
+		\filldraw[red] (0,-1) circle (2pt) node[below right] {$(0,-1)$};
+	\end{tikzpicture}
+\end{minipage}%
+
+\begin{align*}
+	\begin{array}{l l}
+		\begin{aligned}
+			A\begin{bmatrix} 1 \\ 0	\end{bmatrix} & = \begin{bmatrix} -2 & 2 \\ 0 & -1 \end{bmatrix} \begin{bmatrix} 1 \\ 0	\end{bmatrix} = \begin{bmatrix} -2 \\ 0	\end{bmatrix} & 
+			\\
+			A\begin{bmatrix} 0 \\ 1	\end{bmatrix} &= \begin{bmatrix} -2 & 2 \\ 0 & -1 \end{bmatrix} \begin{bmatrix} 0 \\ 1	\end{bmatrix} = \begin{bmatrix} 2 \\ -1	\end{bmatrix}
+			\\
+			A\begin{bmatrix} -1 \\ 0	\end{bmatrix} &= \begin{bmatrix} -2 & 2 \\ 0 & -1 \end{bmatrix} \begin{bmatrix} -1 \\ 0	\end{bmatrix} = \begin{bmatrix} 2 \\ 0	\end{bmatrix}
+			\\
+			A\begin{bmatrix} 0 \\ -1	\end{bmatrix} &= \begin{bmatrix} -2 & 2 \\ 0 & -1 \end{bmatrix} \begin{bmatrix} 0 \\ -1	\end{bmatrix} = \begin{bmatrix} -2 \\ 1	\end{bmatrix}
+		\end{aligned}
+		&
+		\begin{aligned}
+			& \max \{\|AX\|_{1} \; | \; \|X\|_{1} = 1\}\\
+			& = \max \left\{ \; \left\|\begin{bmatrix}-1\\0\end{bmatrix}\right\|_{1}, \; \left\|\begin{bmatrix}2\\ -1\end{bmatrix}\right\|_{1}, \; \left\|\begin{bmatrix}2\\0\end{bmatrix}\right\|_{1}, \; \left\|\begin{bmatrix}-2\\1\end{bmatrix}\right\|_{1} \; \right\}\\
+			& = \max \{2, 3, 2, 3\} = 3
+		\end{aligned}
+	\end{array}
+\end{align*}
+
+\begin{redbox}{\rl{تمرین}}
+	برای ماتریس مثال قبل، با روندی مشابه، نرم القایی $\|A\|_{\infty}$ را به دست آورید.
+\end{redbox}
+\rl{
+ثابت می‌شود که
+}
+\begin{flalign*}
+	\|A\|_{1} & = \max_{1\leq j \leq n} \sum_{i=1}^{m} | a_{ij} |\\
+	\|A\|_{\infty} & = \max_{1 \leq i \leq m} \sum_{j=1}^{n} | a_{ij} |\\
+	\|A\|_{2} & = \sqrt{\rho(A^{T}A)}, \qquad \left(\rho (B) = \max \{ |\lambda| : \text{\rl{$\lambda$ مقدار ویژه‌ای از ماتریس $B$ است.}}\}\right)
+\end{flalign*}
+
+\paragraph{\rl{مثال.}}
+\begin{align*}
+	A = \begin{bmatrix}
+		-2 & 2\\
+		0 & -1
+	\end{bmatrix}
+\end{align*}
+\begin{align*}
+	\| A \|_{F} & = \sqrt{(-2)^{2} + 2^{2} + 0^{2} + (-1)^{2}} = 2\\
+	\| A \|_{1} & = \max \{|-2| + |0|,\; |2| + |-1|\} = 3\\
+	\| A \|_{\infty} & = \max \{|-2| + |2|, \; |0| + |-1|\} = 4\\
+	A^{T}A & = \begin{bmatrix}
+		4 & -4\\
+		-4 & 5
+	\end{bmatrix} \rightarrow \text{\rl{مقادیر ویژه $A^{T}A$}} \; : \; 8.5311, \; 0.4689
+\end{align*}
+\begin{align*}
+	& \qquad \rho(A^{T}A) = 8.5311\\
+	\| A \|_{2} & = \sqrt{\rho(A^{T}A)} = 2.9208
+\end{align*}
+
+\begin{greenbox}{\rl{خاصیت زیرضربی}}
+	\rl{
+		می‌گوییم نرم ماتریسی $\| . \|$ روی فضای برداری $\mathbb{R}^{n \times n}$ در خاصیت زیرضربی صدق می‌کند هر گاه برای هر $A, B \in \mathbb{R}^{n \times n}$ داشته باشیم:
+	}
+
+	\begin{align*}
+		\|AB\| \leq \|A\| \|B\|
+	\end{align*}
+\end{greenbox}
+
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	اگر $\|.\|_{M}$ نرم ماتریسی القاشده از نرم برداری $\|.\|_{v}$ باشد، آن‌گاه
+	}
+	\begin{align}\label{eq:natnorm}
+		\| AX \|_{v} \leq \|A\|_{M} \|X\|_{v}, \qquad \forall A \in \mathbb{R}^{n \times n}, ; \forall X \in \mathbb{R}^{n}
+	\end{align}
+\end{greenbox}
+
+\paragraph{\rl{اثبات.}}
+\rl{
+با توجه به تعریف نرم القایی داریم:
+}
+\begin{align}\label{eq:natnorm2}
+	\| A \|_{M} = \max_{X \neq 0} \frac{\|AX\|_{v}}{\|X\|_{v}}
+\end{align}
+
+\rl{
+اگر $X = 0$، آن‌گاه حالت تساوی در \eqref{eq:natnorm} برقرار می‌باشد و اگر $X \neq 0$، طبق تعریف نرم القایی و رابطه‌ی \eqref{eq:natnorm2}، به‌دست می‌آوریم:
+}
+\begin{align*}
+	\|A\|_{M} \geq \frac{\|AX\|_{v}}{\|X\|_{v}} \Rightarrow \|AX\|_{v} \leq \|A\|_{M} \|X\|_{v}
+\end{align*}
+
+\begin{greenbox}{\rl{قضیه}}
+	هر نرم ماتریسی القایی در خاصیت زیرضربی صدق می‌کند.
+\end{greenbox}
+\paragraph{\rl{اثبات.}}
+\rl{
+طبق تعریف نرم ماتریسی القایی داریم:
+}
+\begin{align*}
+	\|AB\| = \max_{\|X\| = 1} \|ABX\|
+\end{align*}
+\rl{
+با توجه به قضیه‌ی قبل خواهیم داشت:
+}
+\begin{align*}
+	\|ABX\| & \leq \|A\| \; \|BX\|\\
+	& \leq \|A\| \; \|B\| \; \|X\| 
+\end{align*}
+\rl{
+و لذا نتیجه‌ی موردنظر به دست می‌آید.
+}
+
+\section{\rl{شعاع طیفی ماتریس}}
+\label{subsec:spectral_radius}
+%\rl{
+%شعاع طیفی ماتریس $A$، $\rho(A)$، به‌صورت زیر تعریف می‌شود:
+%}
+
+\begin{greenbox}{\rl{تعریف شعاع طیفی}}
+	\begin{align}
+		\rho (A) = & \max \{ |\lambda| : \text{\rl{$\lambda$ مقدار ویژه‌ای از ماتریس $A$ است.}}\}\\
+		& \left(\lambda = \alpha + i\beta \; : \; |\lambda| = \sqrt{\alpha^{2} + \beta^{2}}\right)
+	\end{align}
+\end{greenbox}
+
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	اگر $A$ یک ماتریس $n \times n$ باشد، آن‌گاه:	
+	}
+	\begin{align}
+		1) & \; \| A \|_{2} = \sqrt{\rho(A^{T}A)} \label{eq:spectralradius1}\\
+		2) & \; \rho(A) \leq \| A \| \qquad \text{\rl{برای هر نرم القایی $\| . \|$ برقرار است.}}  \label{eq:spectralradius2}
+	\end{align}
+\end{greenbox}
+\paragraph{\rl{اثبات.}}
+\rl{
+(فقط بخش $2$ یعنی \eqref{eq:spectralradius2} را اثبات می‌کنیم.) فرض کنیم $\lambda$ مقدار ویژه‌ای از ماتریس $A$ و $X$ بردار ویژه‌ای متناظر با آن باشد.
+}
+\begin{align*}
+	AX = \lambda X \Rightarrow & \; \|AX\| = \|\lambda X \| = |\lambda| \|X\|\\
+	\Rightarrow & |\lambda| \|X\| \leq \|A\| \; \|X\|\\
+	\xrightarrow{X \neq 0} & |\lambda| \leq \| A \|
+\end{align*}
+\rl{
+و بنابراین $\rho(A) \leq \|A\|$.
+}
+\begin{greenbox}{\rl{قضیه}}
+\rl{
+برای هر ماتریس $A$ و هر $\epsilon > 0$، نرم ماتریسی القایی وجود دارد به‌طوری که
+}
+\begin{align}\label{eq:natnorm4}
+	\rho(A) < \|A\| < \rho(A) + \epsilon
+\end{align}
+\end{greenbox}
+\paragraph{\rl{نتیجه.}}
+\rl{
+از دو قضیه‌ی \eqref{eq:spectralradius2} و \eqref{eq:natnorm4} نتیجه می‌گیریم که $\rho(A)$ بزرگ‌ترین کران پایین برای نرم‌های القایی روی ماتریس $A$ است.
+}
+\paragraph{\rl{مثال.}}
+\rl{
+برای ماتریس زیر $\|A\|_{2}$ را به دست آورید.
+}
+\begin{align*}
+	A = \begin{bmatrix}
+		1 & 1 & 0\\
+		1 & 2 & 1\\
+		-1 & 1 & 2
+	\end{bmatrix}
+\end{align*}
+\paragraph{\rl{حل.}}
+\begin{align*}
+	A^{T}A & = \begin{bmatrix}
+		1 & 1 & -1\\
+		1 & 2 & 1\\
+		0 & 1 & 2
+	\end{bmatrix}
+	\begin{bmatrix}
+		1 & 1 & 0\\
+		1 & 2 & 1\\
+		-1 & 1 & 2
+	\end{bmatrix} = \begin{bmatrix}
+		3 & 2 & -1\\
+		2 & 6 & 4\\
+		-1 & 4 & 5
+	\end{bmatrix}\\
+	0 & = \det(A^{T}A - \lambda I) = \det \left(\begin{bmatrix}
+		3 - \lambda & 2 & -1\\
+		2 & 6 - \lambda & 4\\
+		-1 & 4 & 5 - \lambda 
+	\end{bmatrix}\right) = - \lambda(\lambda^{2} - 14 \lambda + 42)\\
+	\lambda & = 0, \; \lambda = 7 \pm \sqrt{7}, \quad \rho(A^{T}A) = \max \{0, 7 - \sqrt{7}, 7 + \sqrt{7}\} = 7 + \sqrt{7}\\
+	\| A\|_{2} & = \sqrt{\rho(A^{T}A)} = \sqrt{7 + \sqrt{7}} \simeq 3.106
+\end{align*}
+\begin{greenbox}{\rl{هم‌گرایی ماتریس}}
+	\rl{
+	یک ماتریس $A_{n \times n}$ را هم‌گرا می‌گوییم هر گاه	
+	}
+	\begin{align}
+		\lim_{k \rightarrow\infty} (A^{k})_{ij} = 0, \; i=1, \cdots, n, \; j =1, \cdots, n
+	\end{align}
+\end{greenbox}
+\paragraph{\rl{مثال.}}
+\rl{
+نشان دهید ماتریس زیر یک ماتریس هم‌گراست.
+}
+\begin{align*}
+	A = \begin{bmatrix}
+		\frac{1}{2} & 0\\
+		\frac{1}{4} & \frac{1}{2}
+	\end{bmatrix}
+\end{align*}
+\paragraph{\rl{حل.}}
+\begin{align*}
+	A^{2} &= \begin{bmatrix}
+		\frac{1}{4} & 0\\
+		\frac{1}{4} & \frac{1}{4}
+	\end{bmatrix}, \quad A^{3} = \begin{bmatrix}
+		\frac{1}{8} & 0\\
+		\frac{3}{16} & \frac{1}{8}
+	\end{bmatrix}, \quad A^{4} = \begin{bmatrix}
+		\frac{1}{16} & 0\\
+		\frac{1}{8} & \frac{1}{16}
+	\end{bmatrix}\\
+	A^{k} &= \begin{bmatrix}
+		(\frac{1}{2})^{k} & 0\\
+		\frac{k}{2^{k+1}} & (\frac{1}{8})^{k}
+	\end{bmatrix}\\
+	\lim_{k \rightarrow \infty} (\frac{1}{2})^{k} & = 0, \quad \lim_{k \rightarrow \infty} \frac{k}{2^{k+1}} = 0
+\end{align*}
+
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	عبارت‌های زیر معادل هستند.
+	}
+	\begin{align}
+		1) \; & \; \text{\rl{$A$ یک ماتریس هم‌گراست.}}\\
+		2) \; & \; \text{\rl{نرم القایی ماتریسی وجود دارد که $\lim_{n \rightarrow \infty} \| A^{n} \| = 0$}}\\
+		3) \; & \; \text{\rl{برای هر نرم القایی ماتریسی $\lim_{n \rightarrow \infty} \| A^{n} \| = 0$}}\\
+		4) \; & \; \rho(A) < 1\label{eq:convergence4}\\
+		5) \; & \; \text{\rl{برای هر بردار $X$، $\lim_{n \rightarrow \infty} A^{n}X = 0$}}
+	\end{align}
+\end{greenbox}

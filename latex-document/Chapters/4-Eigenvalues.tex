@@ -1,0 +1,859 @@
+\chapter{\rl{مقادیر ویژه و بردارهای ویژه}}
+
+\rl{
+همان‌طور که می‌دانیم هر ماتریس مربعی $n \times n$ با درایه‌های حقیقی، یک نگاشت خطی از $\mathbb{R}^{n}$ به $\mathbb{R}^{n}$ تعریف می‌کند. ماتریس $A \in \mathbb{R}^{n \times n}$ را در نظر بگیرید. می‌خواهیم به بررسی بردارهای ناصفر $X$ ای ($X \in \mathbb{R}^{n}$) بپردازیم که تصویر آن‌ها تحت ماتریس $A$، یعنی $AX$، موازی خود بردار $X$ است. به عبارت دیگر، ثابت $\lambda$ وجود دارد به‌طوری که $AX = \lambda X$.\\
+اسکالر $\lambda$ را یک مقدار ویژه ماتریس مربعی $A$ گوییم هر گاه بردار ناصفر $X$ موجود باشد به‌طوری که $X \cdot AX = \lambda X$ را بردار ویژه‌ی متناظر با $\lambda$ می‌گوییم.
+}
+
+\begin{align}\label{eq:eig_1}
+	AX = \lambda X \Rightarrow AX - \lambda X = 0 \Rightarrow (A - \lambda I) X = 0
+\end{align}
+
+\rl{
+که $X$ ناصفر است.\\
+}
+
+\begin{bluebox}{\rl{یادآوری}}
+	\rl{
+		دستگاه $BX = 0$ جواب غیربدیهی دارد اگر و فقط اگر $\det(B) = 0$.\\
+		با توجه‌به رابطه‌ی \eqref{eq:eig_1}، $\lambda$ مقدار ویژه‌ای از ماتریس $A$ است هر گاه دستگاه $(A - \lambda I)X = 0$ جواب غیربدیهی (ناصفر) داشته باشد. که نتیجه می‌دهد:
+	}
+	
+	\begin{align*}
+		\det(A - \lambda I) = 0
+	\end{align*}
+\end{bluebox}
+
+\begin{greenbox}{\rl{تعریف چندجمله‌ای مشخصه}}
+
+\rl{
+$\det(A - \lambda I)$ یک چندجمله‌ای از درجه $n$ برحسب $\lambda$ است که آن را چندجمله‌ای مشخصه‌ی ماتریس $A$ می‌نامیم و با $p_{n}(\lambda)$ نمایش می‌دهیم.
+}
+
+\begin{align}
+	p_{n}(\lambda) = \det(A - \lambda I)
+\end{align}
+\end{greenbox}
+
+\rl{
+بنابراین مقدار ویژه‌ی ماتریس $A$، ریشه‌های چندجمله‌ای مشخصه آن می‌باشند. از آن‌جایی که $p_{n}$ یک چندجمله‌ای از درجه‌ی $n$ برحسب $\lambda$ است، بنابراین $n$ ریشه دارد که ممکن است حقیقی یا مختلط باشند.
+}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+مقادیر ویژه و بردارهای ویژه ماتریس زیر را به‌دست آورید.
+}
+
+\begin{align*}
+	A = \begin{bmatrix}
+		2 & 0 & 0\\
+		1 & 1 & 2\\
+		1 & -1 & 4
+	\end{bmatrix}
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\begin{align*}
+	& A - \lambda I = \begin{bmatrix}
+		2 & 0 & 0\\
+		1 & 1 & 2\\
+		1 & -1 & 4
+	\end{bmatrix} - \begin{bmatrix}
+		\lambda & 0 & 0\\
+		0 & \lambda & 0\\
+		0 & 0 & \lambda
+	\end{bmatrix} = \begin{bmatrix}
+		2 - \lambda & 0 & 0\\
+		1 & 1 - \lambda & 2\\
+		1 & -1 & 4 - \lambda
+	\end{bmatrix}\\
+	& p_{2} (\lambda) = \det(A - \lambda I) = - (\lambda^{3} - 7\lambda^{2} + 16 \lambda - 12) = - (\lambda- 3)(\lambda - 2)^{2}\\
+	& p_{3} (\lambda) = 0 \Rightarrow \lambda_{1} = 3, \lambda_{2} = 2
+\end{align*}
+
+\rl{
+بردار ویژه متناظر با $\lambda_{1} = 3$:
+}
+
+\begin{align*}
+	& (A - 3I)X = 0\\
+	\Rightarrow & \begin{bmatrix}
+		-1 & 0 & 0\\
+		1 & -2 & 2\\
+		1 & -1 & 1
+	\end{bmatrix} \begin{bmatrix}
+		x_{1}\\ x_{2}\\ x_{3}
+	\end{bmatrix} = \begin{bmatrix}
+		0\\ 0\\ 0
+	\end{bmatrix} \Rightarrow \left\{
+	\begin{array}{l l}
+		x_{1} = 0 & \rightarrow x_{1} = 0\\
+		x_{1} - 2x_{2} + 2x_{3} = 0 & \rightarrow x_{2} = x_{3}\\
+		x_{1} - x_{2} + x_{3} = 0 & \rightarrow x_{2} = x_{3}
+	\end{array}\right.
+\end{align*}
+
+\rl{
+هر بردار ناصفری به شکل $\begin{bmatrix} 0\\ x_{2}\\ x_{2} \end{bmatrix}$ یک بردار ویژه متناظر با مقدار ویژه $\lambda_{1} = 3$ است.\\
+بردار ویژه متناظر با $\lambda_{2} = ۲$:
+}
+
+\begin{align*}
+	& (A - 2I)X = 0\\
+	\Rightarrow & \begin{bmatrix}
+		0 & 0 & 0\\
+		1 & -1 & 2\\
+		1 & -1 & 2
+	\end{bmatrix} \begin{bmatrix}
+		x_{1}\\ x_{2}\\ x_{3}
+	\end{bmatrix} = \begin{bmatrix}
+		0\\ 0\\ 0
+	\end{bmatrix} \Rightarrow \left\{
+	\begin{array}{l}
+		x_{1} - x_{2} + 3x_{3} = 0
+	\end{array}\right.
+\end{align*}
+
+\rl{
+	هر بردار ناصفری به شکل $\begin{bmatrix} x_{1}\\ x_{2}\\ x_{3} \end{bmatrix}$ با این شرط که $x_{1} - x_{2} + 3x_{3} = 0$ یک بردار ویژه متناظر با مقدار ویژه $\lambda_{2} = 2$ است. بنابراین بردارهای ویژه متناظر با $\lambda_{2} = 2$ یک صفحه تعریف می‌کنند.
+}
+
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+	نشان دهید برای ماتریس $A = \begin{bmatrix} 0 & 1\\ -1 & 0\end{bmatrix}$، بردار $X \in \mathbb{R}^{2}$ وجود ندارد که $AX$ موازی $X$ باشد.
+	}
+\end{redbox}
+
+\begin{greenbox}{\rl{}}
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[>=stealth, scale=1.2]
+			% First row - Top panels
+			% Left panel - λ > 1 (stretch)
+			\begin{scope}[xshift=0cm]					
+				% Ax (magenta arrow) - stretched
+				\draw[->, line width=1.5pt, magenta] (0,0) -- (1.5,1.5) node[above right] {$A\mathbf{x}$};
+				
+				% Eigenvector x (black arrow)
+				\draw[->, line width=1.5pt, black] (0,0) -- (1,1) node[above] {$\mathbf{x}$};
+				
+				% Panel label
+				\node[above] at (0,1.7) {$\lambda > 1$};
+			\end{scope}
+			
+			% Right panel - 0 < λ < 1 (shrink)
+			\begin{scope}[xshift=4cm]				
+				% Eigenvector x (black arrow)
+				\draw[->, line width=1.5pt, black] (0,0) -- (1,1) node[above right] {$\mathbf{x}$};
+				
+				% Ax (magenta arrow) - shrunk
+				\draw[->, line width=1.5pt, magenta] (0,0) -- (0.5,0.5) node[right] {$A\mathbf{x}$};
+				
+				% Panel label
+				\node[above] at (0,1.7) {$0 < \lambda < 1$};
+			\end{scope}
+			
+			% Second row - Bottom panels
+			% Left panel - λ < -1 (reflection + stretch)
+			\begin{scope}[xshift=0cm, yshift=-3cm]			
+				% Eigenvector x (black arrow)
+				\draw[->, line width=1.5pt, black] (0,0) -- (1,1) node[right] {$\mathbf{x}$};
+				
+				% Ax (magenta arrow) - opposite direction and stretched
+				\draw[->, line width=1.5pt, magenta] (0,0) -- (-1.5,-1.5) node[above left] {$A\mathbf{x}$};
+				
+				% Panel label
+				\node[above] at (0,1.7) {$\lambda < -1$};
+			\end{scope}
+			
+			% Right panel - -1 < λ < 0 (reflection + shrink)
+			\begin{scope}[xshift=4cm, yshift=-3cm]				
+				% Eigenvector x (black arrow)
+				\draw[->, line width=1.5pt, black] (0,0) -- (1,1) node[right] {$\mathbf{x}$};
+				
+				% Ax (magenta arrow) - opposite direction and shrunk
+				\draw[->, line width=1.5pt, magenta] (0,0) -- (-0.5,-0.5) node[below left] {$A\mathbf{x}$};
+				
+				% Panel label
+				\node[above] at (0,1.7) {$-1 < \lambda < 0$};
+			\end{scope}
+		\end{tikzpicture}
+	\end{figure}
+\end{greenbox}
+
+\begin{bluebox}{\rl{یادآوری شعاع طیفی}}
+	\rl{
+	بخش شعاع طیفی از فصل اول 
+	}
+	\ref{subsec:spectral_radius}
+\end{bluebox}
+
+\section{\rl{قضیه‌ی گرشگورین}}
+
+\begin{greenbox}{\rl{قضیه‌ی گرشگورین}}
+
+\rl{
+	فرض کنیم $A$ یک ماتریس $n \times n$ و $R_{i}$ دیسکی در صفحه‌ی مختلط به مرکز $a_{ii}$ و شعاع $\sum_{j=1, \; j \neq i}^{n} |a_{ij}|$ باشد، یعنی:
+}
+
+\begin{align}
+	R_{i} = \{Z \in \mathbb{C} \; | \; |Z - a_{ii}| \leq \sum_{j=1, \; j \neq i}^{n} |a_{ij}| \}
+\end{align}
+
+\rl{
+	آن‌گاه مقادیر ویژه‌ی ماتریس $A$ همگی در $R = \bigcup_{i=1}^{n} R_{i}$ قرار می‌گیرند. علاوه‌بر این اجتماع هر $k$ دیسک که با $n-k$ دیک باقی‌مانده اشتراکی نداشته باشد، دقیقاً شامل $k$ مقدار ویژه از ماتریس $A$ است.
+}
+\end{greenbox}
+
+\paragraph{\rl{اثبات.}}
+
+\rl{
+فرض کنیم $\lambda$ مقدار ویژه‌ای از ماتریس $A$ و $X$ بردار ویژه‌ای متناظر با $\lambda$ باشد، به‌طوری که $\| X \|_{\infty} = 1$. داریم:
+}
+
+\begin{align*}
+	AX = \lambda X \Rightarrow \sum_{j=1}^{n} a_{ij} x_{j} = \lambda x_{j}, \; i = 1, 2, \cdots, n
+\end{align*}
+
+\rl{
+فرض کنیم $k$ عدد صحیحی باشد که به ازای آن $|x_{k}| - \| X\|_{\infty} = 1$،‌تساوی فوق را به ازای $i=k$ در نظر می‌گیریم:
+}
+
+\begin{align*}
+	& \sum_{j=1}^{n} a_{kj} x_{j} = \lambda x_{k}\\
+	\Rightarrow & \sum_{j=1 \; , \; j \neq k}^{n} a_{kj} x_{j} = \lambda x_{k} - a_{kk} x_{k} = (\lambda - a_{kk}) x_{k}\\
+	\Rightarrow & | \lambda - a_{kk} | \; |x_{k} | = | \sum_{j=1 \; , \; j \neq k}^{n} a_{kj} x_{j}| \leq \sum_{j=1 \; , \; j \neq k}^{n} |a_{kj}| \; |x_{j}| \leq \sum_{j=1 \; , \; j \neq k}^{n} |a_{kj}| \; |x_{k}|\\
+	\Rightarrow & | \lambda - a_{kk} | \leq \sum_{j=1 \; , \; j \neq k}^{n} |a_{kj}| \Rightarrow \lambda \in \mathbb{R}_{k} \Rightarrow \lambda \in \mathbb{R}
+\end{align*}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+قضیه‌ی گرش‌گورین را برای ماتریس زیر بررسی کنید.
+}
+
+\begin{align*}
+	A = \begin{bmatrix}
+		4 & 1 & 1\\
+		0 & 2 & 1\\
+		-2 & 0 & 9
+	\end{bmatrix}
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\begin{align*}
+	& R_{1} = \{Z \in \mathbb{C} \; | \; |Z - 4| \leq 2\}, \quad R_{2} = \{Z \in \mathbb{C} \; | \; |Z - 2| \leq 1\}\\
+	& R_{3} = \{ Z \in \mathbb{C} \; | \; |Z - 9| \leq 2 \}
+\end{align*}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1]
+		\draw[step=1cm, gray!30, very thin] (-1,-3) grid (12,3);
+		
+		% the coordinate axes
+		\draw[->] (-1, 0) -- (12, 0);
+		\draw[->] (0, -3) -- (0, 3);
+		
+		% the circles with labels
+		\draw (4, 0) circle [radius=2] node[above, yshift=2cm] {$R_1$};
+		\draw (2, 0) circle [radius=1] node[above, yshift=1cm] {$R_2$};
+		\draw (9, 0) circle [radius=2] node[above, yshift=2cm] {$R_3$};
+		
+		% the eigenvalues
+		\filldraw[blue] (8.48535, 0) circle (2pt) node[below] {$\lambda_1 = 8.48535$};
+		\filldraw[blue] (4.63183, 0) circle (2pt) node[below] {$\lambda_2 = 4.63183$};
+		\filldraw[blue] (1.88282, 0) circle (2pt) node[below] {$\lambda_3 = 1.88282$};
+	\end{tikzpicture}
+\end{figure}
+
+\rl{
+	مقادیر ویژه $A$ همگی در $R_{1} \cup R_{2} \cup R_{3}$ قرار می‌گیرند. هم‌چنین از آن‌جایی که $R_{3}$ اشتراکی با $R_{1} \cup R_{2}$ ندارد، پس یک مقدار ویژه در $R_{3}$ و دو مقدار ویژه در $R_{1} \cup R_{2}$ قرار می‌گیرد.\\
+}
+
+\section{\rl{الگوریتم گرام-اشمیت}}
+
+\begin{greenbox}{\rl{تعریف مجموعه‌ی مستقل خطی}}
+	
+	\rl{
+	مجموعه‌ی بردارهای $\{V^{(1)}, V^{(2)}, \cdots, V^{(k)}\}$ هر گاه از تساوی
+	}
+
+	\begin{align*}
+		\alpha_{1} V^{(1)} + \alpha_{2} V^{(2)} + \cdots + \alpha_{k} V^{(k)} = 0
+	\end{align*}
+
+	\rl{
+	نتیجه شود $\alpha_{1} = \alpha_{2} = \cdots = \alpha_{k} = 0$.\\
+	اگر مجموعه بردار های $\{V^{(1)}, V^{(2)}, \cdots, V^{(n)}\}$ در $\mathbb{R}^{n}$ مستقل خطی باشند، آن‌گاه این مجموعه پایه‌ای برای $\mathbb{R}^{n}$ تشکیل می‌دهد، یعنی برای هر $X \in \mathbb{R}^{n}$، ثابت‌های منحصربه‌فرد $\beta_{1}, \beta_{2}, \cdots, \beta_{n}$ وجود دارند که
+	}
+
+	\begin{align*}
+		X = \beta_{1} V^{(1)} + \beta_{2} V^{(2)} + \cdots + \beta_{n} V^{(n)}
+	\end{align*}
+\end{greenbox}
+
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	اگر $A$ یک ماتریس، و $\lambda_{1}, \cdots, \lambda_{k}$ مقادیر ویژه متمایز ماتریس $A$ و $X^{(1)}, \cdots, X^{(k)}$ بردارهای ویژه متناظر با این مقادیر ویژه باشند، آن‌گاه $\{X^{(1)}, \cdots, X^{(k)}\}$ یک مجموعه‌ی مستقل خطی است.
+	}
+\end{greenbox}
+
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+	قضیه بالا را اثبات کنید.
+	}
+\end{redbox}
+
+\rl{
+یک مجموعه از بردارهای $\{V^{(1)}, V^{(2)}, \cdots, V^{(n)}\}$ متعامد گفته می‌شود هر گاه$(V^{(i)})^{T} V^{(j)} = 0$ برای $i \neq j$، اگر $(V^{(i)})^{T} V^{(i)} = 1 \quad (i = 1, \cdots, n)$ آن‌گاه مجموعه را متعامد یکه گوییم.
+}
+
+\begin{align*}
+	(V^{(i)})^{T} V^{(i)} = \| V^{(i)}\|_{2}^{2} = 1
+\end{align*}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+نشان دهید بردارهای $V^{(1)} = \begin{bmatrix}0, 4, 2\end{bmatrix}^{T}$، $V^{(2)} = \begin{bmatrix}-5, -1, 2\end{bmatrix}^{T}$، $V^{(3)} = \begin{bmatrix}1, -1, 2\end{bmatrix}^{T}$ متعامد بوده، سپس با استفاده از این بردارها، یک مجموعه متعامد یکه ارائه دهید.
+}
+
+\paragraph{\rl{حل.}}
+
+\begin{align*}
+	& \begin{array}{l l}
+		(V^{(1)})^{T} V^{(2)} =& 0(-5) + 4(-1) + 2(2) = 0\\
+		(V^{(1)})^{T} V^{(3)} =& 0(1) + 4(-1) + 2(2) = 0\\
+		(V^{(2)})^{T} V^{(3)} =& -5(1) + -1(-1) + 2(2) = 0
+	\end{array}\\
+	& \begin{array}{l}
+		\| V^{(1)}\|_{2} = 2\sqrt{5}, \quad \|V^{(2)}\|_{2} = \sqrt{30}, \quad \|V^{(3)}\|_{2} = \sqrt{6}
+	\end{array}\\
+	& \begin{array}{l l}
+		u^{(1)} = \frac{V^{(1)}}{\|V^{(1)}\|_{2}} = \begin{bmatrix}0 & \frac{2\sqrt{5}}{5} & \frac{\sqrt{5}}{5} \end{bmatrix}^{T} &
+		u^{(2)} = \frac{V^{(2)}}{\|V^{(2)}\|_{2}} = \begin{bmatrix}-\frac{\sqrt{30}}{6} & -\frac{\sqrt{30}}{30} & \frac{\sqrt{30}}{15} \end{bmatrix}^{T}\\
+		u^{(3)} = \frac{V^{(3)}}{\|V^{(3)}\|_{2}} = \begin{bmatrix}\frac{\sqrt{6}}{6} & -\frac{\sqrt{6}}{6} & \frac{\sqrt{6}}{3} \end{bmatrix}^{T}
+	\end{array}
+\end{align*}
+
+\rl{
+پس $\{u^{(1)}, y^{(2)}, u^{(3)}\}$ یک مجموعه‌ی متعامد یکه است.
+}
+
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+	نشان دهید یک مجموعه‌ی متعامد از بردارهای ناصفر، مستقل خطی نیز می‌باشد.	
+	}
+\end{redbox}
+
+\begin{greenbox}{\rl{الگوریتم گرام-اشمیت}}
+	\rl{
+		الگوریتم گرام-اشمیت، یک مجموعه از $n$ بردار مستقل خطی در $\mathbb{R}^{n}$ را به‌عنوان ورودی در نظر گرفته و یک پایه‌ی متعامد برای  $\mathbb{R}^{n}$ ارائه می‌دهد. فرض کنیم $\{X_{1}, \cdots, X_{k}\}$ یک مجموعه از $k$ بردار مستقل خطی باشد. الگوریتم گرام-اشمیت مجموعه بردارهای متعامد $\{V_{1}, \cdots, V_{k}\}$ را به‌صورت زیر می‌سازد:
+	}
+
+	\begin{align*}
+		V_{1} = & X_{1},\\
+		V_{2} = & X_{2} - \left(\frac{V_{1}^{T}X_{2}}{V_{1}^{T}V_{1}}\right) V_{1},\\
+		V_{3} = & X_{3} - \left(\frac{V_{1}^{T}X_{3}}{V_{1}^{T}V_{1}}\right) V_{1} - \left(\frac{V_{2}^{T}X_{3}}{V_{2}^{T}V_{2}}\right) V_{2}\\
+		& \vdots\\
+		V_{k} = & X_{k} - \sum_{i=1}^{k-1} \left(\frac{V_{i}^{T}X_{k}}{V_{i}^{T}V_{i}}\right) V_{i}
+	\end{align*}
+
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=1, >=Stealth, every node/.style={font=\sffamily}]
+			% Coordinates (chosen so projection is visible)
+			\coordinate (O)   at (0,0);
+			\coordinate (V1)  at (2,1);    % V1 = X1
+			\coordinate (X2)  at (1,2.5);  % X2
+			\coordinate (proj) at (1.8,0.9);% projection of X2 onto V1 (approx.)
+			
+			% Axes
+			\draw[->] (0,0) -- (3.5,0) node[right] {$x$};
+			\draw[->] (0,0) -- (0,3.2) node[above] {$y$};
+			
+			% x_1
+			\draw[thick, blue, ->] (0, 0) -- (2.5, 0) node[below] {$X_{1} = V_{1}$};
+			
+			% x_2
+			\draw[thick, blue, ->] (0, 0) -- (1.5, 2.5) node[above right] {$X_{1}$};
+			
+			% dotted
+			\draw[dotted] (1.5, 0) -- (1.5, 2.5);
+			\draw[dotted] (0, 2.5) -- (1.5, 2.5);
+						
+			% proj_{v_1} (x_2)
+			\draw[thick, magenta, ->] (0, 0) -- (1.5, 0) node[below left] {$\left(\frac{V_{1}^{T}X_{2}}{V_{1}^{T}V_{1}}\right) V_{1}$};
+			
+			%  v_2 = x_2 - proj_{v_1} (x_2)
+			\draw[thick, magenta, ->] (0, 0) -- (0, 2.5) node[below left] {$X_{2} - \left(\frac{V_{1}^{T}X_{2}}{V_{1}^{T}V_{1}}\right) V_{1} = V_{2}$};
+		\end{tikzpicture}
+	\end{figure}
+\end{greenbox}
+
+\paragraph{\rl{اثبات.}}
+
+\rl{
+با استقرا به سادگی می‌توان نشان داد که مجموعه‌ی $\{V_{1}, \cdots, V_{k}\}$ متعامد است زیرا:
+}
+
+\begin{align*}
+	V_{2}^{T}V_{1} = X_{2}^{T}V_{1} - \left(\frac{V_{1}^{T}X_{2}}{\cancel{V_{1}^{T}V_{1}}}\right)\cancel{V_{1}^{T}V_{1}} = X_{2}^{T}V_{1} - V_{1}^{T}X_{2} = 0
+\end{align*}
+
+\rl{
+حال نشان می‌دهیم اگر مجموعه‌ی $\{V_{1}, \cdots, V_{r-1}\}$ متعامد باشد، آن‌گاه مجموعه‌ی $\{V_{1}, \cdots, V_{r-1}, V_{r}\}$ متعامد است.
+}
+
+\begin{align*}
+	1 \leq s \leq r-1 \; : \quad V_{r}^{T} V_{s} =& X_{r}^{T}V_{s} - \sum_{i=1}^{r-1} \left( \frac{V_{i}^{T}X_{r}}{V_{i}^{T}V_{i}}\right) V_{i}^{T}V_{s}\\
+	= & X_{r}^{T} V_{s} - \frac{V_{s}^{T}X_{r}}{V_{s}^{T}V_{s}} V_{s}^{T}V_{s} = 0
+\end{align*}
+
+\rl{
+خط دوم تساوی بالا از متعامد بودن $\{V_{1}, \cdots, V_{r-1}\}$ به نتیجه می‌رسد.\\
+از آن‌جایی که $V_{1}$ ها ناصفر نیز هستند، پس با استفاده از مجموعه‌ی متعامد $\{V_{1}, \cdots, V_{k}\}$ می‌توان یک مجموعه‌ی متعامد یکه نیز ساخت.
+}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+با استفاده از الگوریتم گرام-اشمیت یک مجموعه‌ی متعامد با در نظر گرفتن مجموعه‌ی مستقل خطی $\{X^{(1)}, X^{(2)}, X^{(3)}\}$ بسازید که $X^{(1)} = \begin{bmatrix} 1 & 0 & 0\end{bmatrix}^{T}, \; X^{(2)} = \begin{bmatrix} 1 & 1 & 0\end{bmatrix}^{T}, \; X^{(3)} = \begin{bmatrix} 1 & 1 & 1\end{bmatrix}^{T}$.
+}
+
+\paragraph{\rl{حل.}}
+
+\begin{align*}
+	V^{(1)} = & X^{(1)} = \left[ 1 \; 0 \; 0\right]^{T}\\
+	V^{(2)} = & \left[ 1 \; 1 \; 0\right]^{T} - \frac{\left[ 1 \; 0 \; 0\right]^{T} \left[ 1 \; 1 \; 0\right]}{\left[ 1 \; 0 \; 0\right]^{T}\left[ 1 \; 0 \; 0\right]} \left[ 1 \; 0 \; 0\right]^{T} = \left[ 1 \; 1 \; 0\right]^{T} - \left[ 1 \; 0 \; 0\right]^{T} = \left[ 0 \; 1 \; 0\right]^{T}\\
+	V^{(3)} = & \left[ 1 \; 1 \; 1\right]^{T} - \frac{\left[ 1 \; 0 \; 0\right]^{T}\left[ 1 \; 1 \; 1\right]}{\left[ 1 \; 0 \; 0\right]^{T}\left[ 1 \; 0 \; 0\right]}\left[ 1 \; 0 \; 0\right]^{T} - \frac{\left[ 0 \; 1 \; 0\right]^{T}\left[ 1 \; 1 \; 1\right]}{\left[ 0 \; 1 \; 0\right]^{T}\left[ 0 \; 1 \; 0\right]} \left[0 \; 1 \; 0\right]^{T}\\
+	=& \left[ 1 \; 1 \; 1\right]^{T} - \left[ 1 \; 0 \; 0\right]^{T}- \left[ 0 \; 1 \; 0\right]^{T} = \left[ 0 \; 0 \; 1\right]^{T}
+\end{align*}
+
+\section{\rl{روش توانی}}
+
+\rl{		روش توانی یک روش تکراری است که بزرگ‌ترین (از نظر قدر مطلق)‌ مقدار ویژه را تقریب می‌زند. برای به‌کارگیری روش توانی فرض کنیم ماتریس $A_{n \times n}$ دارای مقادیر ویژه $\lambda_{1}, \cdots, \lambda_{n}$ بوده و بردارهای ویژه‌ی متناظر با مقادیر ویژه را می‌توان به‌گونه‌ای انتخاب کرد که مستقل خطی باشند.\\		فرض کنیم $\{V^{(1)}, V^{(2)}, \cdots, V^{(n)}\}$ مجموعه بردارهای ویژه مستقل خطی باشند. علاوه‌بر این فرض می‌کنیم ماتریس $A$ دقیقاً یک مقدار ویژه $\lambda_{1}$ دارد که از نظر قدر مطلق از سایر مقادیر ویژه بزرگ‌تر است، یعنی:
+}
+
+\begin{align*}
+	\lambda_{1} > |\lambda_{2}| \geq |\lambda_{3}| \geq \cdots \geq |\lambda_{n}| \geq 0
+\end{align*}
+
+\rl{
+حال اگر $X$ برداری در $\mathbb{R}^{n}$ باشد، با توجه به مستقل خطی بودن مجموعه‌ی $\{V^{(1)}, V^{(2)}, \cdots, V^{(n)}\}$، ثابت‌های $\beta_{1}, \cdots, \beta_{n}$ وجود دارند که:
+}
+
+\begin{align*}
+	X =& \beta_{1}V^{(1)} + \beta_{2}V^{(2)} + \cdots + \beta_{n}V^{(n)} = \sum_{j=1}^{n} \beta_{j} V^{(j)}\\
+	\Rightarrow AX = & \sum_{j=1}^{n} \beta_{j} A V^{(j)} = \sum_{j=1}^{n} \beta_{j}\lambda_{j} V^{(j)}\\
+	A^{2}X = & \sum_{j=1}^{n} \beta_{j} \lambda_{j} A V^{(j)} = \sum_{j=1}^{n} \beta_{j}\lambda_{j}^{2} V^{(j)}\\
+	& \vdots\\
+	A^{k}X = & \sum_{j=1}^{n} \beta_{j} \lambda_{j}^{k} V^{(j)} = \lambda_{1}^{k} \sum_{j=1}^{n} \beta_{j}\left(\frac{\lambda_{j}}{\lambda_{1}}\right)^{k} V^{(j)}
+\end{align*}
+
+\rl{
+و چون $|\lambda_{1}| > |\lambda_{j}|$ به ازای $j = 2, \cdots, n$، پس:
+}
+
+\begin{align*}
+	& \lim_{k \rightarrow \infty} \left(\frac{\lambda_{j}}{\lambda_{1}}\right)^{k} = 0\\
+	\Rightarrow & \lim_{k \rightarrow \infty} A^{k}X = \lim_{k \rightarrow \infty} \lambda_{1}^{k} \beta_{1} V^{(1)} \left\{
+	\begin{array}{l l}
+		0 & \qquad \text{\rl{اگر $|\lambda_{1}| < 1$}}\\
+		\infty & \qquad \text{\rl{اگر $|\lambda_{1}| > 1$}}
+	\end{array}
+	\right.
+\end{align*}
+
+\begin{greenbox}{\rl{الگوریتم روش توانی}}
+	\rl{
+	۱) بردار اولیه $\hat{X}_{0}$ را در نظر می‌گیریم و تعریف می‌کنیم $X_{0} = \frac{\hat{X}_{0}}{\|\hat{X}_{0}\|_{\infty}}$.\\
+	۲) برای $k = 1, 2, \cdots$ قرار می‌دهیم:
+	}
+	\begin{align}
+		\hat{X}_{k} = AX_{k-1}, \quad X_{k} = \frac{\hat{X}_{k}}{\|\hat{X}_{k}\|_{\infty}}
+	\end{align}
+\end{greenbox}
+
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	فرض کنیم $A$ یک ماتریس $n \times n$ با مقادیر ویژه $\lambda_{1}, \cdots, \lambda_{n}$ باشد به‌طوری که
+	}
+
+	\begin{align*}
+		\lambda_{1} > | \lambda_{2}| \geq \cdots \geq |\lambda_{n}| \geq 0
+	\end{align*}
+
+	\rl{
+	و نیز بردارهای ویژه متنظر با $\lambda_{1}, \cdots, \lambda_{n}$، یعنی $V^{(1)}, \cdots, V^{(n)}$، مستقل خطی باشند. آن‌گاه دنباله $\{\|\hat{X}_{k}\|_{\infty}\}$ تولیدشده با روش توانی به مقدار ویژه $\lambda_{1}$ و $\{X_{k}\}$ به بردار ویژه‌ای متناظر با $\lambda_{1}$ هم‌گرا خواهد بود.
+	}
+
+\end{greenbox}
+
+\paragraph{\rl{اثبات.}}
+
+\begin{align*}
+	\hat{X}_{1} = AX_{0} = \frac{A\hat{X}_{0}}{\|\hat{X}_{0}\|_{\infty}}, \qquad &
+	X_{1} = \frac{\hat{X}_{1}}{\|\hat{X}_{1}\|_{\infty}} = \frac{A\hat{X}_{0}}{\|A\hat{X}_{0}\|_{\infty}}\\
+	\hat{X}_{2} = AX_{1} = \frac{A^{2}\hat{X}_{0}}{\| A\hat{X}_{0}\|_{\infty}}, \qquad &
+	X_{2} = \frac{\hat{X}_{2}}{\|\hat{X}_{2}\|_{\infty}} = \frac{A^{2}\hat{X}_{0}}{\|A^{2}\hat{X}_{0}\|_{\infty}}\\
+	\vdots&\\
+	\hat{X}_{k} = AX_{k-1} = \frac{A^{k}\hat{X}_{0}}{\|A^{k-1}\hat{X}_{0}\|_{\infty}}, \qquad &
+	X_{k} = \frac{A^{k}\hat{X}_{0}}{\|A^{k}\hat{X}_{0}\|_{\infty}}\\
+\end{align*}
+
+\rl{
+از آن‌جایی که بردارهای $V^{(1)}, \cdots, V^{(n)}$ مستقل خطی هستند، پس ثابت‌های $\beta_{1}, \cdots, \beta_{n}$ وجود دارند که
+}
+
+\begin{align*}
+	& \hat{X}_{0} = \beta_{1} V^{(1)} + \beta_{2} V^{(2)} + \cdots + \beta_{n} V^{(n)} = \sum_{j=1}^{n} \beta_{j} V^{(j)}\\
+	& \|\hat{X}_{k}\|_{\infty} = 
+	\frac{\|\sum_{j=1}^{n} \beta_{j} \lambda_{j}^{k} V^{(j)}\|_{\infty}}{\|\sum_{j=1}^{n} \beta_{j} \lambda_{j}^{k-1} V^{(j)}\|_{\infty}} =
+	\frac{\lambda_{1}^{k} {\| \sum_{j=1}^{n} \beta_{j} \left(\frac{\lambda_{j}}{\lambda_{1}}\right)^{k} V^{(j)}\|_{\infty}}}{\lambda_{1}^{k} {\| \sum_{j=1}^{n} \beta_{j} \left(\frac{\lambda_{j}}{\lambda_{1}}\right)^{k-1} V^{(j)}\|_{\infty}}}\\
+	& \lim_{k \rightarrow \infty} \| \hat{X}_{k} \|_{\infty} = \lambda_{1}\\
+	& X_{k} =
+	\frac{\lambda_{1}^{k} \sum_{j=1}^{n} \beta_{j} \left(\frac{\lambda_{j}}{\lambda_{1}}\right)^{k} V^{(j)}}{\lambda_{1}^{k} {\| \sum_{j=1}^{n} \beta_{j} \left(\frac{\lambda_{j}}{\lambda_{1}}\right)^{k} V^{(j)}\|_{\infty}}}\\
+	& \lim_{k \rightarrow \infty} X_{k} = \frac{\beta_{1} V^{(1)}}{\|\beta_{1} V^{(1)}\|_{\infty}} = \frac{\beta_{1}}{\| \beta_{1} V^{(1)}\|_{\infty}} V^{(1)}
+\end{align*}
+
+\subsection{\rl{روش توانی معکوس}}
+
+\rl{
+فرض کنیم $A$ یک ماتریس $n \times n$، $\lambda$ مقدار ویژه‌ای از ماتریس $A$، و $X$ بردار ویژه‌ای متناظر با $\lambda$ باشد. به سادگی می‌توان نشان داد که $\frac{1}{\lambda}$ مقدار ویژه‌ای برای ماتریس $A^{-1}$ و $X$ بردار ویژه‌ای متناظر با آن است، زیرا
+}
+
+\begin{align*}
+	AX = \lambda X \Rightarrow X = \lambda A^{-1} A \Rightarrow \frac{1}{\lambda}X = A^{-1}X
+\end{align*}
+
+\rl{
+بنابراین اگر $\lambda_{1}, \lambda_{2}, \cdots, \lambda_{n}$ مقادیر ویژه ماتریس $A$ و $X_{1}, X_{2}, \cdots, X_{n}$ بردارهای ویژه‌ی متناظر با این مقادیر ویژه باشد،‌آن‌گاه $\frac{1}{\lambda_{1}}, \frac{1}{\lambda_{2}}, \cdots, \frac{1}{\lambda_{n}}$ مقادیر ویژه‌ی $A^{-1}$ با بردارهای ویژه $X_{1}, X_{2}, \cdots, X_{n}$ می‌باشد و لذا برای به‌دست آوردن کوچک‌ترین مقدار ویژه‌ی ماتریس $A$، کافی است بزرگ‌ترین مقدار ویژه ماتریس $A^{-1}$ را به دست آورده و وارون کنیم.\\
+روش توانی معکوس، به‌کارگیری روش توانی روی ماتریس $A^{-1}$ (البته با این شرط که $A^{-1}$ شرایط به‌کارگیری روش توانی را داشته باشد.) با هدف یافتن کوچک‌ترین مقدار ویژه‌ی ماتریس $A$ می‌باشد.
+}
+
+\begin{greenbox}{\rl{الگوریتم روش توانی معکوس}}
+	\rl{
+		۱) بردار اولیه $\hat{X}_{0}$ را در نظر می‌گیریم و تعریف می‌کنیم $X_{0} = \frac{\hat{X}_{0}}{\|\hat{X}_{0}\|_{\infty}}$.\\
+		۲) برای $k = 1, 2, \cdots$ قرار می‌دهیم:
+	}
+
+	\begin{align*}
+		\hat{X}_{k} = A^{-1}X_{k-1}, \quad X_{k} = \frac{\hat{X}_{k}}{\|\hat{X}_{k}\|_{\infty}}
+	\end{align*}
+
+	\rl{
+	دقت کنیم که از آن‌جایی که به‌دست آوردن $A^{-1}$ به‌صورت مستقیم هزینه‌ی محاسباتی بالایی دارد، به‌جای محاسبه $\hat{X}_{k}$ از رابطه $\hat{X}_{k} = A^{-1}X_{k-1}$، دستگاه خطی $A\hat{X}_{k} = X_{k-1}$ را حل کرده و $\hat{X}_{k}$ را به‌دست می‌آوریم.
+	}
+\end{greenbox}
+
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+	چگونه با استفاده از روش توانی می‌توان از بین مقادیر ویژه $A$، مقدار ویژه‌ای را یافت که کم‌ترین فاصله تا مقداری از پیش تعیین‌شده نظیر $q$ را داشته باشد.
+}
+\end{redbox}
+
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+		نشان دهید
+	}
+	\begin{align*}
+		\det(A) =& \lambda_{1} \lambda_{2}\cdots \lambda_{n}\\
+		\operatorname{tr}(A) =& \lambda_{1} + \lambda_{2} + \cdots + \lambda_{n}
+	\end{align*}
+\end{redbox}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+با استفاده از روش توانی با معیار توقف $\| X_{k} - X_{k-1} \|_{\infty} < 0.01$، تقریبی از بزرگ‌ترین مقدار ویژه و بردار ویژه‌ی متناظر با آن برای ماتریس $A$ بیابید.
+}
+
+\begin{align*}
+	A = \begin{bmatrix}
+		1 & 2 & 0\\
+		-2 & 1 & 2\\
+		1 & 3 & 1
+	\end{bmatrix}, \qquad \hat{X}_{0} = \begin{bmatrix}
+		1 \\ 1 \\ 1
+	\end{bmatrix}
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\begin{align*}
+	\hat{X}_{1} = & AX_{0} = \begin{bmatrix}
+		1 & 2 & 0\\ -2 & 1 & 2\\ 1 & 3 & 1
+	\end{bmatrix} \begin{bmatrix}
+		1 \\ 1 \\ 1
+	\end{bmatrix} = \begin{bmatrix}
+		3 \\ 1 \\5
+	\end{bmatrix}, \qquad \|\hat{X}_{1} \|_{\infty} = 5\\
+	X_{1} =& \frac{\hat{X}_{1}}{\|\hat{X}_{1}\|_{\infty}} = \frac{1}{5} \begin{bmatrix} 3 \\ 1 \\ 5 \end{bmatrix} = \begin{bmatrix} 0.6 \\ 0.2 \\ 1.0 \end{bmatrix}\\
+	\hat{X}_{2} =& AX_{1} = \begin{bmatrix} 1.0 \\ 1.0 \\ 2.2 \end{bmatrix}, \qquad \|\hat{X}_{2}\|_{\infty} = 2.2\\
+	X_{2} =& \frac{\hat{X}_{2}}{\|\hat{X}_{2}\|_{\infty}} = \begin{bmatrix} 0.45 \\  0.45 \\ 1.0 \end{bmatrix}
+\end{align*}
+
+\begin{figure}[H]
+	\centering
+	\begin{LTR}
+	\begin{tabular}{|c | c | c | c | c | c | c | c|}
+		\hline
+		$X_{0}$ & $X_{1}$ & $X_{2}$ & $X_{3}$ & $X_{4}$ & $X_{5}$ & $X_{6}$ & $X_{7}$\\
+		\hline
+		$\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}$ & $\begin{bmatrix} 0.60 \\ 0.20 \\ 1.00 \end{bmatrix}$ & $\begin{bmatrix} 0.45 \\ 0.45 \\ 1 \end{bmatrix}$ & $\begin{bmatrix} 0.48 \\ 0.55 \\ 1 \end{bmatrix}$ & $\begin{bmatrix} 0.51 \\ 0.51 \\ 1 \end{bmatrix}$ & $\begin{bmatrix} 0.50 \\ 0.49 \\ 1 \end{bmatrix}$ & $\begin{bmatrix} 0.50 \\ 0.50 \\ 1 \end{bmatrix}$ & $\begin{bmatrix} 0.50 \\ 0.50 \\ 1 \end{bmatrix}$\\
+		\hline
+	\end{tabular}
+	\end{LTR}
+	\vspace{0.2cm}
+	\begin{LTR}
+	\begin{tabular}{|c | c | c | c | c | c | c | c|}
+		\hline
+		$\|\hat{X_{0}}\|_{\infty}$ & $\|\hat{X_{1}}\|_{\infty}$ & $\|\hat{X_{2}}\|_{\infty}$ & $\|\hat{X_{3}}\|_{\infty}$ & $\|\hat{X_{4}}\|_{\infty}$ & $\|\hat{X_{5}}\|_{\infty}$ & $\|\hat{X_{6}}\|_{\infty}$ & $\|\hat{X_{7}}\|_{\infty}$\\
+		\hline
+		$1.00$ & $5.00$ & $2.20$ & $2.82$ & $3.13$ & $3.02$ & $2.99$ & $3.00$\\
+		\hline
+	\end{tabular}
+	\end{LTR}
+\end{figure}
+
+\subsection{\rl{روش تقلیل توانی}}
+
+\rl{
+فرض کنیم $A$ یک ماتریس $n \times n$ و $\lambda_{1}, \lambda_{2}, \cdots, \lambda_{n}$ مقادیر ویژه‌ی ماتریس $A$ باشند به‌طوری که\\
+$$\lambda_{1} > \lambda_{2} > |\lambda_{3}| \geq \cdots \geq |\lambda_{n}| \geq 0$$\\
+و نیز بتوان بردارهای ویژه متناظر با مقادیر ویژه‌ی $A$ را به‌گونه‌ای یافت که متعامد باشند.\\
+در این صورت با استفاده از روش تقلیل توانی، می‌توان دومین مقدار ویژه‌ی ماتریس $A$ از نظر بزرگی، یعنی $\lambda_{2}$، و بردار ویژه‌ی متناظر با آن را تقریب زد.\\
+فرض کنیم $\lambda_{1}$ و بردار ویژه‌ی متناظر با آن، $V_{1}$ را توسط روش توانی و یا هر روش دیگری محاسبه کرده‌ایم. قرار می‌دهیم:
+}
+
+\begin{align*}
+	B = A - \lambda_{1} \frac{V_{1}V_{1}^{T}}{V_{1}^{T}V_{1}}
+\end{align*}
+
+\rl{
+حال نشان می‌دهیم $\lambda_{2}, \lambda_{3}, \cdots, \lambda_{n}, 0$ مقادیر ویژه‌ی ماتریس $B$ و $V_{2}, V_{3}, \cdots, V_{n}, V_{1}$ بردارهای ویژه‌ی نظر این مقادیر ویژه هستند.
+}
+
+\begin{align*}
+	& BV_{i} = AV_{i} - \lambda_{i} \frac{V_{1}V_{1}^{T}V_{i}}{V_{1}^{T}V_{1}} = AV_{i} = \lambda_{i} V_{i}, \qquad i = 2, 3, \cdots, n\\
+	& BV_{1} = AV_{1} - \lambda_{1} \frac{V_{1}V_{1}^{T}}{V_{1}^{T}V_{1}}V_{1} = AV_{1} - \lambda_{1} V_{1} = \lambda_{1} V_{1} - \lambda_{1} V_{1} = 0
+\end{align*}
+
+\rl{
+بنابراین $\lambda_{2}$ بزرگ‌ترین مقدار ویژه‌ی ماتریس $B$ از نظر بزرگی می‌باشد و لذا با به‌کارگیری روش توانی روی ماتریس $B$، دومین مقدار ویژه ماتریس $A$، $\lambda_{2}$ به‌دست می‌آيد.
+}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+برای ماتریس زیر، بزرگ‌ترین مقدار ویژه و بردار ویژه‌ی متناظر با آن را به‌صورت زیر داریم:
+}
+
+\begin{align*}
+	A = \begin{bmatrix}
+		7 & 4 & 1\\
+		4 & 4 & 4\\
+		1 & 4 & 7
+	\end{bmatrix}, \qquad \lambda_{1} = 12, \qquad V_{1} = \begin{bmatrix}
+		1 \\ 1 \\ 1
+	\end{bmatrix}
+\end{align*}
+
+\r{
+با استفاده از روش توانی، دومین مقدار ویژه‌ی ماتریس $A$ از نظر بزرگی را بیابید.
+}
+
+\paragraph{\rl{حل.}}
+
+\rl{
+طبق روش تقلیل توانی داریم:
+}
+
+\begin{align*}
+	& B = A - \lambda_{1} \frac{V_{1} V_{1}^{T}}{V_{1}^{T} V_{1}}\\
+	& V_{1}V_{1}^{T} = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} \begin{bmatrix} 1 & 1 & 1 \end{bmatrix}  = \begin{bmatrix}
+		1 & 1 & 1\\ 1 & 1 & 1\\ 1 & 1 & 1
+	\end{bmatrix}, \quad V_{1}^{T}V_{1} = \begin{bmatrix}
+		1 & 1 & 1
+	\end{bmatrix} \begin{bmatrix}
+		1 \\ 1\\ 1
+	\end{bmatrix} = 3\\
+	\Rightarrow & B = \begin{bmatrix}
+		7 & 4 & 1\\ 4 & 4 & 4\\ 1 & 4 & 7
+	\end{bmatrix} - \frac{12}{3} \begin{bmatrix}
+		1 & 1 & 1\\ 1 & 1 & 1\\ 1 & 1 & 1
+	\end{bmatrix} = \begin{bmatrix}
+		3 & 0 & 3\\ 0 & 0 & 0\\ -2 & 0 & 3
+	\end{bmatrix}
+\end{align*}
+
+\rl{
+حال با به‌کارگیری روش توانی روی ماتریس $B$، دومین مقدار ویژه‌ی ماتریس $A$، تقریب زده می‌شود.
+}
+
+\section{\rl{الگوریتم \text{\lr{QR}} برای محاسبه‌ی مقادیر ویژه}}
+
+\rl{
+قبل از به‌کارگیری الگوریتم $\operatorname{QR}$ روی ماتریس $A$، برای کاهش هزینه‌ی محاسباتی،‌ اگر\\
+1) ماتریس $A$ متقارن باشد، ماتریس متعامد $Q$ را طوری به دست می‌آوریم که $QAQ^{T}$ سه‌قطری متقارن باشد.\\
+2) ماتریس $A$ نامتقارن باشد، ماتریس $Q$ را طوری به‌دست می‌آوریم که $QAQ^{T}$ بالاهسنبرگی باشد.
+}
+
+\begin{greenbox}{\rl{ماتریس بالاهسنبرگی}}
+	\rl{
+	ماتریس $B$ را بالاهسنبرگی گوییم هرگاه به‌ازای هر $b_{ij} = 0, i > j + 1$.\\
+	تصویر این بخش رسم نشده است.
+	%% TODO
+	}
+\end{greenbox}
+
+\begin{greenbox}{\rl{تشابه ماتریس}}
+	\rl{
+	دو ماتریس $A$ و $B$ را مشابه گوییم هر گاه ماتریس وارون‌پذیر $H$ وجود داشته باشد به‌طوری که $A = HBH^{-1}$.
+	}
+\end{greenbox}
+
+\rl{
+نشان دهید مقادیر ویژه‌ی ماتریس‌های مشابه یکسان می‌باشد.\\
+در حالت‌های 1 و 2 از آن‌جایی که ماتریس $QAQ^{T}$ با ماتریس $A$ مشابه است، پس مقادیر ویژه‌ی آن همان مقادیر ویژه‌ی ماتریس $A$ بوده و به‌جای محاسبه‌ی مقادیر ویژه‌ی $A$،‌ مقادیر ویژه‌ی ماتریس $QAQ^{T}$ که یک ماتریس بالاهسنبرگی یا سه‌قطری است را محاسبه می‌کنیم.
+}
+
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+	با استفاده از تبدیلات هاوس-هولدر ماتریس متقارن زیر را به یک ماتریس سه‌قطری تبدیل کنید.
+	}
+\begin{align*}
+	A = \begin{bmatrix}
+		1 & 2 & -1 & -2\\
+		2 & 3 & 1 & 1\\
+		-1 & 1 & 4 & 0\\
+		-2 & 1 & 0 & 2
+	\end{bmatrix}
+\end{align*}
+\end{redbox}
+
+\rl{
+فرض کنیم ماتریس اولیه یک ماتریس متقارن بوده و با استفاده از ماتریس‌های متعامد آن را به یک ماتریس متقارن سه‌قطری مشابه با ماتریس اولیه تبدیل کرده‌ایم. بنابراین از این پس ماتریس $A$ را یک ماتریس متقارن سه‌قطری به شکل زیر در نظر می‌گیریم:
+}
+
+\begin{align*}
+	A = \begin{bmatrix}
+		a_{1} & b_{2} & 0 & \cdots & 0\\
+		b_{2} & a_{2} & b_{3} & \ddots & 0\\
+		0 & b_{3} & a_{3} & \ddots & \vdots\\
+		\vdots & \ddots & \ddots & \ddots & b_{n}\\
+		0 & 0 & \cdots & b_{n} & a_{n}
+	\end{bmatrix}
+\end{align*}
+
+\begin{greenbox}{\rl{نکته}}
+	\rl{
+	می‌دانیم که اگر یک ماتریس $A$ را بتوان به فرم بلوکی $A = \begin{bmatrix} B & 0\\ 0 & C \end{bmatrix}$ در نظر گرفت که $B$ و $C$ ماتریس‌های مربعی هستند، آن‌گاه مقادیر ویژه‌ی ماتریس $A$، اجتماع مقادیر ویژه‌ی ماتریس‌های $B$ و $C$ می‌باشد.
+	}
+\end{greenbox}
+
+\rl{
+با توجه به نکته‌ی فوق در ماتریس $A$، اگر $b_{2} = 0$،\\
+$$ A = \begin{bmatrix}
+	a_{1} & 0 & 0 & \cdots & 0\\
+	0 & a_{2} & b_{3} & \ddots & 0\\
+	0 & b_{3} & a_{3} & \ddots & 0\\
+	\vdots & \ddots & \ddots & \ddots & b_{n}\\
+	0 & \cdots & 0 & b_{n} & a_{n} 
+\end{bmatrix}$$
+آن‌گاه $a_{1}$ مقدار ویژه‌ای از ماتریس $A$ است. به‌طور مشابه اگر $b_{n}$، آن‌گاه $a_{n}$ مقدار ویژه‌ای از ماتریس $A$ است. هم‌چنین اگر $b_{j} = 0$ که $2 < j < n$، آن‌گاه مقادیر ویژه‌ی ماتریس $A$ اجتماع مقادیر ویژه‌ی دو ماتریس زیر تعریف می‌شود:
+}
+
+\begin{align*}
+	\begin{bmatrix}
+		a_{1} & b_{2} & 0 & \cdots & 0\\
+		b_{2} & a_{2} & b_{3} & \ddots & 0\\
+		0 & b_{3} & a_{3} & \ddots & 0\\
+		\vdots & \ddots & \ddots & \ddots & b_{j-1}\\
+		0 & \cdots & 0 & b_{j-1} & a_{j-1} 
+	\end{bmatrix} \qquad
+	\begin{bmatrix}
+		a_{j} & b_{j+1} & 0 & \cdots & 0\\
+		b_{j+1} & a_{j+1} & b_{j+2} & \ddots & 0\\
+		0 & b_{j+2} & a_{j+2} & \ddots & 0\\
+		\vdots & \ddots & \ddots & \ddots & b_{n}\\
+		0 & \cdots & 0 & b_{n} & a_{n} 
+	\end{bmatrix}
+\end{align*}
+
+\begin{greenbox}{\rl{الگوریتم \text{\lr{QR}}}}
+	
+	\rl{
+		1) قرار می‌دهیم: $A_{1} = A$.\\
+		2) برای $k = 1, 2, \cdots$، تجزیه‌ی $\operatorname{QR}$ ماتریس $A_{k}$ را به صورت $A_{k} = Q_{k}R_{k}$ یافته و قرار می‌دهیم: $A_{k+1} = R_{k}Q_{k}$.\\
+	از آن‌جایی که $A_{k+1} = R_{k} Q_{k} = Q_{k}^{T} A_{k}Q_{k}$\\
+	بنابراین ماتریس $A_{k+1}$ مشابه با $A_{k}$،‌$A_{k}$ مشابه با $A_{k-1}$ و $\cdots$ و $A_{2}$ مشابه با $A=A_{1}$ می‌باشد، پس $A_{k+1}$ مشابه با ماتریس اولیه‌ی $A$ است،‌ لذا مقادیر ویژه‌ی هر یک از ماتریس‌های $A_{k}$ با مقادیر ویژه‌ی ماتریس $A$ برابر است. ثابت می‌شود تحت شرایط خاصی،‌ دنباله‌ی $\{A_{k}\}$ به یک ماتریس قطری میل می‌کند و مقادیر ویژه‌ی آن، درایه‌های قطری است.
+	}
+\end{greenbox}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+الگوریتم $\operatorname{QR}$ را برای محاسبه‌ی مقادیر ویژه‌ی ماتریس زیر به‌کار ببرید. ($\epsilon = 0.001$)
+}
+
+\begin{align*}
+	& A = \begin{bmatrix}
+		3 & 1 & 0\\
+		1 & 3 & 1\\
+		0 & 1 & 3
+	\end{bmatrix}\\
+	& A = A_{1} = Q_{1} R_{1}\\
+	& Q_{1} = \begin{bmatrix}
+		0.94868 & -0.29409 & 0.11625\\
+		0.31623 & 0.88236 & -0.34874\\
+		0 & 0.36761 & 0.92998
+	\end{bmatrix},
+	R_{1} = \begin{bmatrix}
+		\sqrt{10} & \frac{3}{5}\sqrt{10} & \frac{\sqrt{10}}{10}\\
+		0 & 2.7203 & 1.9851\\
+		0 & 0 & 2.4412
+	\end{bmatrix}\\
+	& A_{2} = R_{1} Q_{1} = \begin{bmatrix}
+		3.6 & 0.86024 & 0\\
+		0.86024 & 3.12973 & 0.89740\\
+		0 & 0.89740 & 2.27027
+	\end{bmatrix}
+\end{align*}
+
+\rl{
+مجدداً تجزیه‌ی $\operatorname{QR}$ ماتریس $A_{2}$ را به‌صورت $A_{2} = Q_{2}R_{2}$ به دست آورده و قرار می‌دهیم $A_{3} = R_{2} Q_{2}$ و به همین ترتیب ادامه می‌دهیم:
+}
+
+\begin{align*}
+	A_{13} = \begin{bmatrix}
+		4.4139 & 0.01941 & 0\\
+		0.01941 & 3.0003 & \boxed{0.00095}\\
+		0 & \boxed{0.00095} & 1.5858
+	\end{bmatrix}
+\end{align*}
+
+\rl{
+$1.5858$ ترتیبی از یکی از مقادیر ویژه است و $0.00095 < \epsilon = 0.001$، پس از این‌جا به بعد کار را با ماتریس
+ $$\begin{bmatrix} 4.4139 & 0.01941\\ 0.01941 & 3.000# \end{bmatrix}$$
+ ادامه می‌دهیم.
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

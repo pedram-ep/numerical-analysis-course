@@ -1,0 +1,194 @@
+\documentclass[12pt]{report}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (1) LOAD PACKAGES *BEFORE* xepersian (bidi)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[utf8]{inputenc}  % if you ever need it for Latin text
+\usepackage{amsmath}
+\allowdisplaybreaks
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{framed}
+\usepackage[colorlinks=true]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lineno}
+\usepackage{pgf}
+\usepackage{titlesec}
+%\usepackage{titletoc}
+\usepackage{fancyvrb}
+\usepackage{tocloft}
+\usepackage{url}
+\usepackage{minted}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{geometry}
+\usepackage{setspace}  % for line spacing
+\usepackage{amsfonts}
+\usepackage{cancel}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{caption}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing,positioning}
+\usepackage{nicematrix}
+\usetikzlibrary{plotmarks}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (2) NOW load xepersian (which will load bidi)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{xepersian}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (3) INCREASE LINE SPACING
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\setstretch{1.2} % افزایش فاصله خطوط
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (4) FONT SETUP (after xepersian)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%— Persian (main) text font (scale = 1.2). Place Estedad-Regular.ttf in fonts/
+\settextfont[
+    Scale     = 1,
+    Path      = fonts/,
+    Extension = .ttf
+]{B Zar}
+
+%— Latin font (Times New Roman) with proper Bold/Italic etc.
+\defaultfontfeatures[\rmfamily,\sffamily]{}
+\setlatintextfont[
+    Ligatures      = TeX,
+    UprightFont    = * ,
+    BoldFont       = * Bold ,
+    ItalicFont     = * Italic ,
+    BoldItalicFont = * Bold Italic
+]{Times New Roman}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (5) GEOMETRY — Bigger paper (A4) with reduced top margin
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\geometry{
+  a4paper,
+  top    = 2cm,    % reduced top margin to bring header closer to page top
+  bottom = 3cm,
+  left   = 2.5cm,
+  right  = 2.5cm,
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (6) COLORED BOXES (tcolorbox)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{redbox}
+\newtcolorbox[use counter=redbox]{redbox}[1]{
+    colback   = magenta!5!white,
+    colframe  = magenta!75!black,
+    fonttitle = \bfseries,
+    title     = {#1},
+    breakable
+}
+
+\newcounter{bluebox}
+\newtcolorbox[use counter=bluebox]{bluebox}[1]{
+    colback   = blue!2!white,
+    colframe  = blue!60!white,
+    fonttitle = \bfseries,
+    title     = {#1},
+    breakable
+}
+
+\newcounter{greenbox}
+\newtcolorbox[use counter=greenbox]{greenbox}[1]{
+    colback   = teal!5!white,
+    colframe  = teal!75!black,
+    fonttitle = \bfseries,
+    title     = {#1},
+    breakable
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (7) CODE HIGHLIGHTING (minted) WITH GREY BACKGROUND
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\definecolor{codebg}{rgb}{0.95,0.95,0.95}
+\setminted{
+    style       = vs,
+    bgcolor     = codebg
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (8) TITLES & TOC DOTS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%— Chapter heading as a “run‐in” header rather than full‐page display
+\titleformat{\chapter}
+  {\fontsize{20}{24}\bfseries}
+  {\filleft\chaptertitlename\ \thechapter}
+  {1em}
+  {}
+
+\titleformat{\section}
+  {\fontsize{16}{18}\bfseries}
+  {\thesection}
+  {1em}
+  {}
+
+\titleformat{\subsection}
+  {\fontsize{14}{16}\bfseries}
+  {\thesubsection}
+  {1em}
+  {}
+
+% Force dots for chapters (tocloft style)
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftchapdotsep}}
+
+\renewcommand{\cftsecdotsep}{\cftdotsep}
+
+% Adjust indents to match your previous look (optional adjustments)
+\setlength{\cftchapindent}{0pt}
+\setlength{\cftsecindent}{1.5em}
+\setlength{\cftsubsecindent}{3.5em}
+
+%— Tweak tocloft so page numbers align neatly in the ToC
+\setlength{\cftchapnumwidth}{2.5em}
+\setlength{\cftsecnumwidth}{3em}
+\setlength{\cftsubsecnumwidth}{4em}
+\setlength{\cftparskip}{0pt}
+\setlength{\cftbeforechapskip}{0.5em}
+
+% Allow page breaks in table of contents
+\makeatletter
+\renewcommand{\@pnumwidth}{2em}  % Adjust page number width
+\renewcommand{\@tocrmarg}{3em}   % Adjust right margin
+\patchcmd{\@chapter}{\addtocontents{toc}{\protect\addvspace{10\p@}}}{}{}{}
+\makeatother
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% (9) FANCYHDR FOR HEADER & FOOTER, INCLUDING CHAPTER-FIRST-PAGE FIX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Define our fancy style
+\fancypagestyle{aftertitle}{%
+  \fancyhf{}% clear all header and footer fields
+  %— Header: left = month, center = course, right = document title
+  \lhead{\HeaderMonth}
+  \rhead{\CourseTitle}
+  \chead{\DocTitle}
+  %— Draw a thin black line under the header
+  \renewcommand{\headrulewidth}{0.4pt}
+  %— Footer: centered page number
+  \cfoot{\thepage}
+}
+% Make all “plain” pages use the same header/footer as “aftertitle”
+\fancypagestyle{plain}{
+  \fancyhf{}%
+  \lhead{\HeaderMonth}%
+  \rhead{\CourseTitle}%
+  \chead{\DocTitle}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \cfoot{\thepage}%
+}
+
+
+%— Commands for header content (you can adjust later)
+\newcommand{\DocTitle}{\rl{جزوه «آنالیز عددی»}}
+\newcommand{\CourseTitle}{\rl{دانشگاه صنعتی امیرکبیر}}
+\newcommand{\HeaderMonth}{\rl{پاییز ۱۴۰۴}}
+
+

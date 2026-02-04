@@ -1,0 +1,622 @@
+\chapter{\rl{حل عددی معادلات دیفرانسیل: معادلات دیفرانسیل مقدار مرزی}}
+
+\rl{
+در این بخش به بررسی معادلات دیفرانسیل مقدار مرزی دونقطه‌ای به فرم کلی زیر می‌پردازیم:
+}
+\begin{align}
+	\boxed{
+	y'' = f(x, y, y'), \qquad x \in [a, b], \qquad y(a) = \alpha, \quad y(b) = \beta
+	}
+\end{align}
+
+\begin{greenbox}{\rl{قضیه.}}\label{eq:border-value-unique-solution-theorem}
+	\rl{
+	معادله دیفرانسیل مقدار مرزی فوق را در نظر بگیرید. اگر $f$، $f_{y}$، و $f_{y'}$ روی $D = \{(x, y, y') \; | \; a \leq x \leq b, \; -\infty < y < \infty, \; -\infty < y' < \infty\}$ پیوسته بوده و هم‌چنین؛\\
+	$i$) ناتساوی $f_{y} (x, y, y') > 0$ به‌ازای هر $(x, y, y') \in D$ ،\\
+	$ii$) ثابت $M$ وجود داشته باشد به‌طوری که $|f_{y'} (x, y, y') | \leq M$، به ازای هر $(x, y, y') \in D$،\\
+	آن‌گاه مسئله‌ی مقدار مرزی جواب منحصربه‌فرد دارد.
+	}
+\end{greenbox}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+شرایط قضیه‌ی قبل را روی معادله‌ی زیر بررسی کنید.
+}
+\begin{align*}
+	y'' + e^{-xy} + \sin(y') = 0, \qquad x \in [1, 2], \qquad y(1) = y(2) = 0
+\end{align*}
+
+\paragraph{\rl{حل.}}
+\begin{align*}
+	y'' = \underbrace{-e^{-xy} - \sin (y')}_{f(x, y, y')}, \qquad f_{y} = xe^{-xy}, \qquad f_{y'} = - \cos(y')
+\end{align*}
+
+\rl{
+توابع $f, f_{y}, f_{y'}$ روی $D$ پیوسته بوده و از آن‌جایی که $x \in [1, 2]$، پس $f_{y} > 0$ و نیز $|f_{y'}| = |- \cos(y')| \leq 1$.\\
+و لذا طبق قضیه‌ی \eqref{eq:border-value-unique-solution-theorem}، معادله دیفرانسیل جواب منحصربه‌فرد دارد.
+}
+
+\begin{bluebox}{\rl{تعریف معادله دیفرانسیل خطی}}
+	\rl{
+	معادله دیفرانسیل $y'' = f(x, y, y')$ خطی گفته می‌شود هر گاه توابع $p(x)$، $q(x)$، و $r(x)$ وجود داشته باشند به‌طوری که $f(x, y, y') = p(x)y' + q(x)y + r(x)$.
+	}
+\end{bluebox}
+
+\begin{greenbox}{\rl{نتیجه.}}\label{eq:border-value-linear-theorem}
+	\rl{
+	مسئله‌ی مقدار مرزی خطی زیر را درنظر بگیرید:
+	}
+	\begin{align*}
+		y'' = p(x) y' + q(x) y + r(x), \qquad x \in [a, b], \qquad y(a) = \alpha, \quad y(b) = \beta
+	\end{align*}
+	
+	\rl{
+	اگر\\
+	$i$)
+	$p(x)$، $q(x)$، و $r(x)$ روی $[a, b]$ پیوسته باشند و\\
+	$ii$)
+	به‌ازای هر $x \in [a, b]$ داشته باشیم $q(x)>0$،\\
+	آن‌گاه مسئله‌ی مقدار مرزی جواب منحصربه‌فرد دارد.
+	}
+\end{greenbox}
+
+\section{\rl{روش پرتابی برای حل معادلات دیفرانسیل مقدار مرزی خطی}}
+
+\rl{
+مسئله‌ی مقدار مرزی خطی زیر را در نظر می‌گیریم:
+}
+\begin{align}\label{eq:border-value-linear-form}
+	y'' = p(x)y' + q(x) y + r(x), \qquad x \in [a, b], \qquad y(a) = \alpha, \quad y'(a) = \beta
+\end{align}
+
+\rl{
+فرض می‌کنیم $p(x)$، $q(x)$، و $r(x)$ شرایط گفته‌شده در نتیجه \eqref{eq:border-value-linear-theorem} را داشته باشند که مطمئن باشیم معادله جواب منحصربه‌فرد دارد. برای تقریب جواب یکتای معادله‌ی فوق، مسائل مقدار اولیه‌ی زیر را در نظر می‌گیریم:
+}
+\begin{align}
+	\boxed{
+	\begin{array}{l l l}
+		\operatorname{I} & y'' = p(x) y' + q(x) y + r(x), & x \in [a, b], \quad y(a) = \alpha, \quad y'(a) = 0\\
+		\operatorname{II}  & y'' = p(x) y' + q(x) y, & x \in [a, b], \quad y(a) = 0, \quad y'(a) = 1 
+	\end{array}
+	}
+\end{align}
+
+\rl{
+اگر $y_{1}(x)$ جواب معادله دیفرانسیل مقدار اولیه‌ی $\operatorname{I}$ و $y_{2}(x)$ جواب معادله دیفرانسیل مقدار اولیه‌ی $\operatorname{II}$ باشد، نشان می‌دهیم
+ $\boxed{y(x) = y_{1} (x) + \frac{\beta - y_{1}(b)}{y_{2}(b)} y_{2}(x)}$ 
+ جواب مسئله‌ی مقدار مرزی \eqref{eq:border-value-linear-form} می‌باشد. (فرض می‌کنیم $y_{2}(b) \neq 0$.)
+}
+\begin{align}
+	y'(x) &= y_{1}'(x) + \frac{\beta - y_{1}(b)}{y_{2}(b)} y_{2}'(x)\\
+	y''(x) &= y_{1}''(x) + \frac{\beta - y_{1}(b)}{y_{2}(b)} y_{2}''(x) \label{eq:blue-2-stars}
+\end{align}
+
+\rl{
+از آن‌جایی که $y_{1}$ و $y_{2}$ جواب‌های معادلات $\operatorname{I}$ و $\operatorname{II}$ هستند، پس
+}
+\begin{align*}
+	\begin{array}{l l l}
+		y_{1}'' = p(x) y_{1}' + q(x) y_{1} + r(x), & x \in [a, b], & y_{1}(a) = \alpha, \quad y_{1}' (a) = 0\\
+		y_{2}'' = p(x) y_{2}' + q(x) y_{2}, & x \in [a, b], & y_{2}(a) = 0, \quad y_{2}(a) = 1
+	\end{array}
+\end{align*}
+
+\rl{
+با جای‌گذاری $y_{1}''$ و $y_{2}''$ از روابط فوق در \eqref{eq:blue-2-stars} داریم:
+}
+\begin{align}
+	y'' &= p(x) y_{1}' + q(x) y_{1} + r(x) + \frac{\beta - y_{1} (b)}{y_{2}(b)} (p(x) y_{2}' + q(x) y_{2})\\
+	&= p(x) \left(y_{1}' + \frac{\beta - y_{1}(b)}{y_{2}(b)}\right) + q(x) \left( y_{1} + \frac{\beta - y_{1}(b)}{y_{2}(b)} y_{2}\right) + r(x)\\
+	&= p(x) y' + q(x) y + r(x) \label{eq:blue-3-stars}
+\end{align}
+
+\rl{
+همچنین داریم:
+}
+\begin{align} \label{eq:blue-4-stars}
+	\left\{
+	\begin{array}{l}
+		y(a) = \underbrace{y_{1}(a)}_{\alpha} + \frac{\beta - y_{1}(b)}{y_{2}(b)} \underbrace{y_{2}(a)}_{0} = \alpha\\
+		y(b) = y_{1}(b) + \frac{\beta - y_{1}(b)}{y_{2}(b)} y_{2}(b) = \beta
+	\end{array}
+	\right.
+\end{align}
+
+\rl{
+از \eqref{eq:blue-3-stars} و \eqref{eq:blue-4-stars} نتیجه می‌گیریم که $y$ تعریف‌شده جواب مسئله‌ی مقدار مرزی می‌باشد.
+}
+
+\begin{redbox}{\rl{تمرین امتیازی.}}
+	\rl{
+	در تعریف $y$ بر حسب $y_{1}$ و $y_{2}$، فرض کردیم $y_{2}(b) \neq 0$. نشان دهید تحت مفروضات نتیجه، $y_{2}(b)$ همواره ناصفر است.
+	}
+\end{redbox}
+
+\rl{
+بنابراین در روش پرتابی، برای حل مسئله‌ی مقدار مرزی، معادلات دیفرانسیل مقدار اولیه‌ی $\operatorname{I}$ و $\operatorname{II}$ را حل کرده و با استفاده از رابطه‌ی $y(x) = y_{1}(x) + \frac{\beta - y_{1}(b)}{y_{2}(b)}y_{2}(x)$، تقریب جواب مسئله‌ی مقدار مرزی را می‌یابیم. به عبارت دیگر اگر $w_{i}^{1} \quad (i=1, \cdots, N)$ تقریب جواب معادله‌ی $\operatorname{I}$ در نقطه‌ی $x_{i}$ و $w_{i}^{2} \quad (i=1, \cdots, N)$ تقریب جواب معادله‌ی $\operatorname{II}$ در نقطه‌ی $x_{i}$ باشد، آن‌گاه $w_{i} = w_{i}^{1} + \frac{\beta - w_{N}^{1}}{w_{N}^{2}} w_{i}^{2}$ تقریب مسئله‌ی مقدار مرزی در نقطه‌ی $x_{i}$ می‌باشد.
+}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+معادله دیفرانسیل مقدار مرزی زیر را با روش پرتابی با $h = \frac{1}{3}$ حل کنید.
+}
+\begin{align*}
+	y''(x) = xy' - 2y + x, \qquad x \in [0, 1], \qquad y(0) = \underbrace{0}_{\alpha}, \quad y_{1} = \underbrace{2}_{\beta}
+\end{align*}
+
+\rl{
+برای حل مسائل مقدار اولیه‌ی به‌دست آمده، از روش اویلر استفاده کنید.
+}
+
+\paragraph{\rl{حل.}}
+\begin{align*}
+	\operatorname{I} \quad y'' = xy' - 2y + x, \qquad x \in [0 , 1], \quad y(0) = 0, \quad y'(0) = 0
+\end{align*}
+
+\rl{
+مسئله‌ی مقدار اولیه‌ی فوق را به یک دستگاه معادلات دیفرانسیل مرتبه اول تبدیل می‌کنیم:
+}
+\begin{align*}
+	&  \left\{
+	\begin{array}{l l l}
+		y' = u \quad \rightarrow \ quad y' = u', & & y(0) = 0\\
+		& x \in [0, 1], &\\
+		u' = xu - 2y + x & & u(0) = 0
+	\end{array}
+	\right.\\
+	& Y = \begin{bmatrix} y\\ u \end{bmatrix}, \quad F(x, Y) = F(x, \begin{bmatrix} y\\ u \end{bmatrix}) = \begin{bmatrix} u \\ xu - 2y + x \end{bmatrix}\\
+	& \left\{
+	\begin{array}{l}
+		W_{0}^{1} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}\\
+		W_{i+1}^{1} = W_{i}^{1} +‌h F(x_{i}, W_{i}^{1})
+	\end{array}
+	\right.\\
+	& W_{1}^{1} = W_{0}^{1} + h F(x_{0}, W_{0}^{1})
+	= \begin{bmatrix} 0 \\ 0	\end{bmatrix}  + \frac{1}{3} F(0, \begin{bmatrix}0 \\ 0  \end{bmatrix})
+	= \begin{bmatrix} 0 \\ 0 \end{bmatrix} + \frac{1}{3} \begin{bmatrix}  0 \\ 0 \end{bmatrix}
+	= \begin{bmatrix} 0 \\ 0 \end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y_{1}(x_{1})$}}\\ . \end{matrix}\\
+	& W_{2}^{1} = W_{1}^{1} + h F(x_{1}, W_{1}^{1}) 
+	= \begin{bmatrix} 0 \\ 0	\end{bmatrix}  + \frac{1}{3} F(\frac{1}{3}, \begin{bmatrix}0 \\ 0  \end{bmatrix})
+	= \begin{bmatrix} 0 \\ 0 \end{bmatrix} + \frac{1}{3} \begin{bmatrix}  0 \\ \frac{1}{3} \end{bmatrix}
+	= \begin{bmatrix} 0 \\ \frac{1}{9} \end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y_{1}(x_{2})$}}\\ . \end{matrix}\\
+	& \begin{aligned}
+		W_{3}^{1} = W_{2}^{1} + h F(x_{2}, W_{2}^{1}) 
+		= \begin{bmatrix} 0 \\ \frac{1}{9}	\end{bmatrix}  + \frac{1}{3} F(\frac{2}{3}, \begin{bmatrix}0 \\ \frac{1}{9} \end{bmatrix})
+		&= \begin{bmatrix} 0 \\ \frac{1}{9} \end{bmatrix} + \frac{1}{3} \begin{bmatrix}  \frac{1}{9} \\ (\frac{1}{3} \times \frac{1}{9}) - (2 \times 0) + \frac{1}{9}\end{bmatrix}\\
+		&= \begin{bmatrix} \frac{1}{27} \\ \frac{14}{81} \end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y_{1}(x_{3})$}}\\ . \end{matrix}
+	\end{aligned}
+\end{align*}
+
+\begin{align*}
+	\operatorname{II} \quad y'' = xy' - 2y, \qquad x \in [0 , 1], \quad y(0) = 0, \quad y'(0) = 1
+\end{align*}
+
+\begin{align*}
+	&  \left\{
+	\begin{array}{l l l}
+		y' = u \quad \rightarrow \ quad y'' = u', & & y(0) = 0\\
+		& x \in [0, 1], &\\
+		u' = xu - 2y & & u(0) = 1
+	\end{array}
+	\right.\\
+	& Y(x) = \begin{bmatrix} y(x)\\ u(x) \end{bmatrix}, \quad F(x, Y) = F(x, \begin{bmatrix} y\\ u \end{bmatrix}) = \begin{bmatrix} u \\ xu - 2y \end{bmatrix}\\
+	& W_{0}^{2} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}\\
+	& W_{1}^{2} = W_{0}^{2} + h F(x_{0}, W_{0}^{2})
+	= \begin{bmatrix} 0 \\ 1	\end{bmatrix}  + \frac{1}{3} F(0, \begin{bmatrix}0 \\ 1  \end{bmatrix})
+	= \begin{bmatrix} 0 \\ 1 \end{bmatrix} + \frac{1}{3} \begin{bmatrix}  1 \\ 0 \end{bmatrix}
+	= \begin{bmatrix} \frac{1}{3} \\ 1 \end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y_{2}(x_{1})$}}\\ . \end{matrix}\\
+	& \begin{aligned}
+		W_{2}^{2} = W_{1}^{2} + h F(x_{1}, W_{1}^{2}) 
+		= \begin{bmatrix} \frac{1}{3} \\ 1	\end{bmatrix}  + \frac{1}{3} F(\frac{1}{3}, \begin{bmatrix}\frac{1}{3} \\ 1  \end{bmatrix})
+		&= \begin{bmatrix} \frac{1}{3} \\ 1 \end{bmatrix} + \frac{1}{3} \begin{bmatrix}  1 \\ (\frac{1}{3} \times 1) - (2 \times \frac{1}{3}) \end{bmatrix}\\
+		&= \begin{bmatrix} \frac{2}{3} \\ \frac{8}{9} \end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y_{2}(x_{2})$}}\\ . \end{matrix}
+	\end{aligned}\\
+	& \begin{aligned}
+		W_{3}^{2} = W_{2}^{2} + h F(x_{2}, W_{2}^{2}) 
+		&= \begin{bmatrix} \frac{2}{3} \\ \frac{8}{9}	\end{bmatrix}  + \frac{1}{3} F(\frac{2}{3}, \begin{bmatrix} \frac{2}{3} \\ \frac{8}{9} \end{bmatrix})\\
+		&= \begin{bmatrix} \frac{2}{3} \\ \frac{8}{9} \end{bmatrix} + \frac{1}{3} \begin{bmatrix}  \frac{8}{9} \\ (\frac{2}{3} \times \frac{8}{9}) - (2 \times \frac{2}{3}) \end{bmatrix}
+		= \begin{bmatrix} \frac{26}{27} \\ \frac{52}{81} \end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y_{2}(x_{3})$}}\\ . \end{matrix}
+	\end{aligned}\\
+	& y(x) = y_{1}(x) + \frac{\beta - y_{1}(b)}{y_{2}(b)} y_{2}(x)\\
+	& y(x_{1}) \simeq 0 + (\frac{2 - \frac{1}{27}}{\frac{26}{27}} \times \frac{1}{3})\\
+	& y(x_{2}) \simeq 0 + (\frac{2 - \frac{1}{27}}{\frac{26}{27}} \times \frac{2}{3})
+\end{align*}
+
+\section{\rl{روش پرتابی برای حل معادلات غیرخطی مرزی}}
+
+\begin{align}
+	y'' = f(x, y, y'), \qquad x \in [a, b], \qquad y(a) = \alpha, \quad y(b) = \beta
+\end{align}
+
+\rl{
+همان‌طور که در بخش قبل دیدیم، روش پرتابی جواب معادلات مقدار مرزی خطی را به شکل ترکیب خطی جواب‌های دو معادله دیفرانسیل مقدار اولیه بیان می‌کند و لذا حل معادله دیفرانسیل مقدار مرزی خطی به حل دو مسئله‌ی مقدار اولیه تبدیل می‌شود. در مورد مسائل مقدار مرزی غیرخطی، روش پرتابی جواب را بر اساس جواب های یک دنباله از مسائل مقدار اولیه، تقریب می‌زند.\\
+مسئله‌ی $k$اُم این دنباله به‌صورت زیر تعریف می‌شود:
+}
+\begin{align}
+	\boxed{
+	y'' = f(x, y, y'), \qquad x \in [a, b], \qquad y(a) = \alpha, \quad y'(a) = t_{k}
+	}
+\end{align}
+
+\rl{
+اگر $y(b, t_{k})$ جواب مسئله‌ی فوق در نقطه‌ی $b$ باشد، $t_{k}$ ها به گونه‌ای انتخاب می‌شوند که با افزایش $k$، $y(b, t_{k}) \rightarrow y(b) = \beta$ بدین منظور معادله‌ی
+}
+\begin{align}\label{eq:red-1-stars}
+	y(t) = y(b, t) - \beta = 0
+\end{align}
+
+\rl{
+را که یک معادله‌ی غیرخطی است، در نظر می‌گیریم.\\
+در واقع دنباله‌ی $\{t_{k}\}$ به‌صورتی انتخاب می‌شود که $(k \rightarrow \infty)$ ریشه‌ای از تابع $t_{k} \rightarrow g$ برای حل معادله‌ی \eqref{eq:red-1-stars}، از روش‌هایی که قبلاً در درس مبانی آنالیز عددی ارائه شده است، می‌توانیم استفاده کنیم. در این‌جا به‌عنوان نمونه، روش وتری را یادآوری می‌کنیم. در روش وتری برای یافتن ریشه‌ی تابع $g$، دو حدس اولیه‌ی $t_{0}$ و $t_{1}$ را در نظر گرفته و دنباله‌ی $\{t_{k}\}$ با ضابطه‌ی زیر تولید می‌شود:
+}
+
+\begin{align*}
+	t_{k}
+	&= t_{k-1} - \frac{y(t_{k-1}) \left(t_{k-1} - t_{k-1}\right)}{y(t_{k-1}) - y (t_{k-2})}\\
+	&= t_{k-1} = \frac{\left(y(b, t_{k-1}) - \beta\right) \left(t_{k-1} - t_{k-2}\right)}{\left(y (b, t_{k-1}) - \beta\right) \left(y(b, t_{k-2}) - \beta\right)}\\
+	&= t_{k-1} = \frac{\left(y(b, t_{k-1}) - \beta\right) \left(t_{k-1} - t_{k-2}\right)}{y(b, t_{k-1}) - y(b, t_{k-2})}, \qquad k=2, 3, \cdots
+\end{align*}
+
+\rl{
+تصویر این بخش رسم نشده است.
+%% TODOOOO
+}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+مسئله‌ی مقدار مرزی غیرخطی زیر را با روش پرتابی با $t_{0} = 1$ و $t_{1} = \frac{1}{2}$ حل کنید. (برای حل مسائل مقدار اولیه، از روش اویلر با $h=\frac{1}{2}$ استفاده کنید.)
+}
+\begin{align*}
+	y'' = 2y^{3}, \qquad x \in [-1, 0], \qquad y(-1) = \frac{1}{2}, \quad y(0) = \frac{1}{3}
+\end{align*}
+
+\paragraph{\rl{حل.}}
+\rl{
+مسئله‌ی ۱:
+}
+\begin{align*}
+	& \begin{array}{l l l}
+		y'' = 2y^{3}, & x \in [-1, 0], & y(-1) = \frac{1}{2}, \quad y'(-1) = \underbrace{1}_{t_{0}}
+	\end{array}\\
+	& \left\{
+	\begin{array}{l l l}
+		y' = u & & y(-1) = \frac{1}{2}\\
+		& x \in [-1, 0] &\\
+		u' = 2y^{3} & & u(-1) = 1
+	\end{array}
+	\right.\\
+	& \begin{array}{l l}
+		Y = \begin{bmatrix} y\\ u \end{bmatrix}, & F(x, \begin{bmatrix} y \\ u \end{bmatrix} - \begin{bmatrix} u \\ 2y^{3} \end{bmatrix})
+	\end{array}\\
+	& W_{0} = \begin{bmatrix} \frac{1}{2} \end{bmatrix}\\
+	& W_{1} = \begin{bmatrix} \frac{1}{2} \end{bmatrix} + \frac{1}{2} F(-1, \begin{bmatrix} \frac{1}{2} \end{bmatrix}) = \begin{bmatrix} \frac{1}{2} \\ 1 \end{bmatrix} + \frac{1}{2} \begin{bmatrix} 1 \\ 2 \times \frac{1}{8} \end{bmatrix} = \begin{bmatrix} 1 \\ \frac{9}{8} \end{bmatrix}\\
+	& W_{2} = \begin{bmatrix} 1 \\ \frac{9}{8} \end{bmatrix} + \frac{1}{2} F(-\frac{1}{2}, \begin{bmatrix}1 \\ \frac{9}{8}\end{bmatrix}) =  \frac{1}{2} \begin{bmatrix} \frac{9}{8} \\ 2\end{bmatrix} = \begin{bmatrix} \frac{25}{16} \\ \frac{17}{8}\end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y(0, t_{0})$}} \\ . \end{matrix}
+\end{align*}
+
+\rl{
+مسئله‌ی ۲:
+}
+\begin{align*}
+	& \begin{array}{l l l}
+		y'' = 2y^{3}, & x \in [-1, 0], & y(-1) = \frac{1}{2}, \quad y'(-1) = \underbrace{\frac{1}{2}}_{t_{1}}
+	\end{array}\\
+	& \left\{
+	\begin{array}{l l l}
+		y' = u & & y(-1) = \frac{1}{2}\\
+		& x \in [-1, 0] & \\
+		u' = 2y^{3} & & u(-1) = \frac{1}{2}
+	\end{array}
+	\right.\\
+	& W_{0} = \begin{bmatrix} \frac{1}{2}\\ \frac{1}{2} \end{bmatrix}, \qquad W_{1} = \begin{bmatrix} \frac{3}{4} \\ \frac{5}{8} \end{bmatrix}, \qquad W_{2} = \begin{bmatrix} \frac{17}{16} \\ \frac{67}{64} \end{bmatrix} \begin{matrix} \rightarrow \text{\rl{تقریب $y(0, t_{1})$}}\\ . \end{matrix}\\
+	& t_{2} = t_{1} - \frac{\left( y(0, t_{1}) - \frac{1}{3} \right) (t_{1} - t_{0})}{y(0, t_{1}) - y(0, t_{0})} = \frac{1}{2} - \frac{\left(\frac{17}{16} - \frac{1}{3}\right) (\frac{1}{2} - 1)}{\frac{17}{16} - \frac{25}{16}} = \frac{35}{48}
+\end{align*}
+
+\rl{
+حال مسئله‌ی زیر را با $t_{2}$ در نظر گرفته و حل می‌کنیم:\\
+مسئله‌ی ۲:
+}
+\begin{align*}
+	& \begin{array}{l l l}
+		y'' = 2y^{3}, & x \in [-1, 0], & y(-1) = \frac{1}{2}, \quad y'(-1) = \underbrace{\frac{35}{48}}_{t_{2}}
+	\end{array}\\
+\end{align*}
+
+\rl{
+و به همین ترتیب ادامه می‌دهیم تا $y(0, t_{k})$ به دست آمده در مسئله‌ی $k$اُم، به اندازه‌ی کافی به $y(b) = y(0) = \frac{1}{2}$ نزدیک باشد.
+}
+
+\begin{redbox}{\rl{تمرین امتیازی.}}
+	\rl{
+	تحقیق کنید چگونه می‌توان برای یافتن تقریب ریشه‌ی تابع $y$، از روش نیوتن به‌جای روش وتری استفاده کرد؟
+	}
+\end{redbox}
+
+\section{\rl{روش تفاضلات متناهی برای حل عددی معادلات دیفرانسیل مقدار مرزی خطی}}
+
+\rl{
+ایده‌ای اصلی روش تفاضلات متناهی، جای‌گزین کردن مشتقات موجود در معادله با تقریب‌های تفاضلی است.
+}
+\begin{align}
+	y'' = p(x) y' + q(x) y + r(x), \qquad x \in [a, b], \qquad y(a) = \alpha, \quad y(b) = \beta
+\end{align}
+
+\rl{
+ابتدا بازه‌ی $[a, b]$ را با استفاده از نقاط $a = x_{0} < x_{1} < \cdots < x_{N} < x_{N+1} = b$ گسسته‌سازی می‌کنیم که $x_{i+1} - x_{i} = h$ برای $i = 0, \cdots, N$ و $h = \frac{b-a}{N+1}$.\\
+مسئله‌ی مقدار مرزی مورد نظر را در نقاط $x_{i}$ که $i = 1, \cdots, N$، بازنویسی می‌کنیم:
+}
+\begin{align}
+	\boxed{
+	y''(x_{i}) = p(x_{i}) y'(x) + q(x_{i}) y(x_{i}) + r(x_{i})
+	} \label{eq:finite-differences-red-1-stars}
+\end{align}
+
+\rl{
+حال با فرض $y \in x^{4} [x_{i-1}, x_{i+1}]$، تقریبی برای $y''(x_{i})$ می‌یابیم.
+}
+\begin{align}
+	\begin{array}{l l}
+		\operatorname{I} & y(x_{i+1}) = y(x_{i}+ h) = y(x_{i}) + hy'(x_{i}) + \frac{h^{2}}{2} y''(x_{i}) + \frac{h^{3}}{3!} y'''(x_{i}) + \frac{h^{4}}{4!} y^{(4)} (\xi_{i}^{+})\\
+		\operatorname{II} & y(x_{i-1}) = y(x_{i} - h) = y(x_{i}) - hy'(x_{i}) + \frac{h^{2}}{2} y''(x_{i}) - \frac{h^{3}}{3!} y'''(x_{i}) + \frac{h^{4}}{4!} y^{(4)} (\xi_{i}^{-})
+	\end{array}
+\end{align}
+
+\rl{
+که $\xi_{i}^{+} \in (x_{i}, x_{i+1})$ و $\xi_{i}^{-} \in (x_{i-1}, x_{i})$.
+}
+\begin{align}
+	\operatorname{I + II}: & y(x_{i}) + y(x_{i-1}) = 2y(x_{i}) + h^{2} y''(x_{i}) + \frac{h^{4}}{4!} \left[ y^{(4)} (\xi_{i}^{+}) + y^{(4)} (\xi_{i}^{-}) \right]\\
+	\Rightarrow & y''(x_{i}) = \frac{1}{h^{2}} \left[ y(x_{i+1}) - 2y(x_{i}) + y(x_{i-1}) \right] - \frac{h^{2}}{24} \left[ y^{(4)} (\xi_{i}^{+}) + y^{(4)} (\xi_{i}^{-}) \right]
+\end{align}
+
+\rl{
+با توجه به این‌که $y \in c^{4} [x_{i-1}, x_{i+1}]$ و \underbrace{\text{\rl{با استفاده از فضیه‌ی مقدار میانگین $\xi_{i} \in (x_{i-1}, x_{i+1})$ وجود دارد که}}}_{\text{\rl{تمرین}}}
+}
+
+\begin{align}\label{eq:finite-differences-red-2-stars}
+	y''(x_{i}) = 
+	\underbrace{ \frac{1}{h^{2}} \left[ y(x_{i+1}) - 2y(x_{i}) + y(x_{i-1}) \right]}_{\text{\rl{تقریب مرکزی برای $y''(x_{i})$}}}
+	- \frac{h^{2}}{12} y^{(4)} (\xi_{i})
+\end{align}
+
+\rl{
+به‌طور مشابه برای $y'(x_{i})$ یک تقریب تفاضلی مرکزی به‌صورت زیر می‌توان ارائه داد:
+}
+\begin{align}\label{eq:finite-differences-red-3-stars}
+	y'(x_{i}) = \underbrace{\frac{1}{2h} \left[ y(x_{i+1}) - y(x_{i-1}) \right]}_{\text{\rl{تقریب مرکزی برای $y'(x_{i})$}}} - \frac{h^{2}}{6} y'''(\eta_{i})
+\end{align}
+
+\rl{
+که $\eta_{i} \in (x_{i-1}, x_{i+1})$.\\
+حال \eqref{eq:finite-differences-red-2-stars} و \eqref{eq:finite-differences-red-3-stars} را در \eqref{eq:finite-differences-red-1-stars} جای‌گذاری می‌کنیم:
+}
+\begin{align}
+	\frac{y(x_{i+1}) - 2y(x_{i}) + y(x_{i-1})}{h^{2}} = & p(x_{i}) \left[ \frac{y(x_{i+1}) - y(x_{i-1})}{2h}\right] + q(x_{i}) y(x_{i})\\
+	& + r(x_{i}) - \frac{h^{2}}{12} \left[ 2p(x_{i}) y'''(\eta_{i}) - y^{(4)} (\xi_{i}) \right]
+\end{align}
+
+\rl{
+با صرف نظر کردن از جمله‌ی آخر سمت راست به‌عنوان جمله‌ی خطا و جای‌گزین کردن تقریب $w_{i}$ به‌جای $y(x_{i})$ به‌دست می‌آوریم:
+}
+\begin{align} \label{eq:finite-differences-red-4-stars}
+	\begin{aligned}
+		\left( \frac{-w_{i+1} + 2w_{i} - w_{i-1}}{h^{2}}\right) + p(x_{i}) \left( \frac{w_{i+1} - w_{i-1}}{2h}\right) + q(x_{i}) w_{i} &= - r(x_{i})\\
+		& i=1, \cdots, N
+	\end{aligned}
+\end{align}
+
+\rl{
+و با در نظر گرفتن شرایط مرزی داریم:
+}
+\begin{align*}
+	& y(a) = y(x_{0}) = \alpha, \qquad y(b) = y(x_{N+1}) = \beta\\
+	& \Rightarrow w_{0} = \alpha, \qquad w_{N+1} = \beta
+\end{align*}
+
+\rl{
+و با ضرب \eqref{eq:finite-differences-red-4-stars} در $h^{2}$ به تساوی زیر خواهیم رسید:
+}
+\begin{align*}
+	& - (1 + \frac{h}{2} p(x_{i})) w_{i-1} + (2 + h^{2} q(x_{i})) w_{i} - (1 - \frac{h}{2} p(x_{i})) w_{i+1} = - h^{2} r(x_{i})\\
+	i=1 \; : \; & - (1 + \frac{h}{2} p(x_{1})) \underbrace{w_{0}}_{\alpha} + (2 + h^{2} q(x_{1})) w_{1} - (1 - \frac{h}{2} p(x_{1})) w_{2} = - h^{2} r(x_{1})\\
+	& \Rightarrow (2 + h^{2} q(x_{1})) w_{1} - (1 - \frac{h}{2} p (x_{1})) w_{2} = (1 + \frac{h}{2}p(x_{1})) \alpha - h^{2} r(x_{1})\\
+	i=2 \; : \; & - (1 + \frac{h}{2} p(x_{2})) w_{1} + (2 + h^{2} q(x_{2})) w_{2} - (1 - \frac{h}{2} p(x_{2})) w_{3} = - h^{2} r(x_{2})\\
+	\vdots\\
+	i=N-1 \; : \; & - (1 + \frac{h}{2} p(x_{N-1})) w_{N-2} + (2 + h^{2} q(x_{N-1})) w_{N-1} - (1 - \frac{h}{2} p(x_{N-1})) w_{N} = - h^{2} r(x_{N-1})\\
+	i = N \; : \; & - (1 + \frac{h}{2} p(x_{N})) w_{N-1} + (2 + h^{2} q(x_{N})) w_{N} - (1 - \frac{h}{2} p(x_{N})) \underbrace{w_{N+1}}_{\beta} = - h^{2} r(x_{N})\\
+	& \Rightarrow - (1 + \frac{h}{2} p(x_{N})) w_{N-1} + (2 + h^{2} q(x_{N})) w_{N} - (1 - \frac{h}{2} p(x_{N})) \beta - h^{2} r(x_{N})
+\end{align*}
+
+\rl{
+و بنابراین دستگاه خطی زیر را خواهیم داشت:
+}
+\begin{align*}
+	& Aw = b\\
+	& A = \begin{bmatrix}
+		2 + h^{2} q(x_{1}) & -1 + \frac{h}{2} p(x_{1}) & 0 & \cdots & 0\\
+		-1 -\frac{h}{2} p(x_{2}) & 2 + h^{2} q(x_{2}) & -1 + \frac{h}{2} p(x_{2}) & \ddots & \vdots\\
+		0 & \ddots & \ddots & \ddots & 0\\
+		\vdots & \ddots & \ddots  & \ddots & -1 + \frac{h}{2} p(x_{N-1})\\
+		0 & \cdots & 0 & -1 -\frac{h}{2} p(x_{N}) & 2 + h^{2} q(x_{N})
+	\end{bmatrix}\\
+	& W = \begin{bmatrix}
+		w_{1}\\ w_{2}\\ \vdots\\ w_{N-1}\\ w_{N}
+	\end{bmatrix}, \qquad
+	b = \begin{bmatrix}
+		-h^{2} r(x_{1}) + (1 + \frac{h}{2} p(x_{1})) w_{0}\\
+		-h^{2} r(x_{2})\\
+		\vdots\\
+		-h^{2} r(x_{N-1})\\
+		-h^{2} r(x_{N}) + (1 - \frac{h}{2} p (x_{n})) w_{N+1}
+	\end{bmatrix}
+\end{align*}
+
+\begin{greenbox}{\rl{قضیه.}}
+	\rl{
+	فرض کنیم $p$، $q$، و $r$ روی $[a, b]$ پیوسته بوده و $q(x)>0$ روی $[a, b]$. اگر $h < \frac{2}{L}$ که $L = \max_{x \in[a, b]} |p(x)|$، آن‌گاه دستگاه سه‌قطری حاصل از به‌کارگیری روش تفاضلات متناهی روی مسئله‌ی مقدار مرزی خطی،‌جواب منحصربه‌فرد دارد.
+	}
+\end{greenbox}
+
+\paragraph{\rl{مثال.}}
+\rl{
+مسئله‌ی مقدار مرزی زیر را با روش تفاضلات متناهی با $h = \frac{1}{4}$ حل کنید.
+}
+\begin{align*}
+	y'' = xy' - 2y + x, \qquad x \in [0, 1], \qquad y(0) = 0, \quad y(1) = 2
+\end{align*}
+
+\paragraph{\rl{حل.}}
+\begin{align*}
+	& Aw = b, \\
+	& A \begin{bmatrix}
+			2 + h^{2} q(x_{1}) & -1 + \frac{h}{2} p(x_{1}) & 0\\
+			-1 - \frac{h}{2} p (x_{2}) & 2 + h^{2} q(x_{2}) & -1 + \frac{h}{2} p(x_{2})\\
+			0 & -1 - \frac{h}{2} p(x_{3}) & 2 + h^{2} q(x_{3})
+		\end{bmatrix} = \begin{bmatrix}
+			2 +\frac{1}{16} (-2) & -1 + \frac{1}{8} (\frac{1}{4}) & 0\\
+			-1 - \frac{1}{8}  (\frac{1}{2}) & 2 + (\frac{1}{16}) (-2) & -1 + \frac{1}{8} (\frac{1}{2})\\
+			0 & -1 - \frac{1}{8} (\frac{3}{4}) & 2 + \frac{1}{16} (-2)
+		\end{bmatrix}\\
+	& w = \begin{bmatrix} w_{1}\\ w_{2}\\ w_{3} \end{bmatrix}, \quad 
+	b = \begin{bmatrix}
+		-h^{2} r(x_{1}) + (1+\frac{h}{2}p(x_{1})) w_{0}\\
+		-h^{2} r(x_{2})\\
+		-h^{2} r(x_{4}) + (1 - \frac{h}{2} p(x_{3})) w_{4}
+	\end{bmatrix}, \quad
+	\begin{bmatrix}
+		- (\frac{1}{16})(\frac{1}{4}) + (1+(\frac{1}{8})(\frac{1}{4}))\times \underbrace{0}_{w_{0}}\\
+		-(\frac{1}{16})(\frac{1}{2})\\
+		-(\frac{1}{16})(\frac{3}{4}) + (1 - (\frac{1}{8})(\frac{3}{4})) = \underbrace{2}_{w_{4}}
+	\end{bmatrix}
+\end{align*}
+
+\section{\rl{روش تفاضلات متناهی برای حل عددی مسائل مقدار مرزی غیرخطی}}
+\begin{align}
+	y'' = f(x, y, y'), \qquad x \in [a, b], \qquad y(a) = \alpha, \quad y(b) = \beta
+\end{align}
+
+\rl{
+ایده‌ی روش تفاضلات متناهی برای معادلات مقدار مرزی غیرخطی مشابه معادلات مرزی خطی است، تفاوت در دستگاه حاصل‌شده‌ی نهایی است. برای معادلات مقدار مرزی غیرخطی، این دستگاه غیرخطی است.
+}
+\begin{align*}
+	& a = x_{0} < x_{1} < \cdots < x_{N} < x_{N+1} = b, \qquad x_{i+1} - x_{1} = h, \; i=0, \cdots, N, \quad h = \frac{b-a}{N+1}\\\\
+	& \frac{y(x_{i}) - 2y(x_{i}) + y(x_{i-1})}{h^{2}} = f(x_{i}, y(x_{i}), \frac{y(x_{i+1}) - y(x_{i-1})}{2h} - \frac{h^{2}}{6} y''' (\eta_{i})) + \frac{h^{2}}{12} y^{(4)} (\xi_{i})
+\end{align*}
+
+\rl{
+که $\eta_{i}, \xi_{i} \in (x_{i-1}, x_{i+1})$.
+}
+\begin{align*}
+	-\frac{w_{i+1} - 2w_{i} + w_{i-1}}{h^{2}} + f(x_{i}, w_{i}, \frac{w_{i+1} - w_{i-1}}{2h}) = 0, \qquad i=1, \cdots, N
+\end{align*}
+
+\paragraph{\rl{مثال.}}
+\rl{
+روش تفاضلات متناهی را با $h=\frac{1}{2}$ روی معادله‌ی مقدار مرزی زیر اعمال کنید.
+}
+\begin{align*}
+	& y'' = \frac{1}{8}(32 + 2x^{3} - yy'), \qquad x \in [1, 3], \qquad y(1) = 17, \quad y(3) = \frac{43}{3}\\
+	& \frac{w_{i+1} - 2w_{i} + w_{i-1}}{h^{2}} = \frac{1}{8} (32 + 2x_{i}^{3} - w_{i} \frac{w_{i+1} - w_{i-1}}{2h}) = 0, \qquad i=1, 2, 3\\
+	& - (w_{i+1} - 2w_{i} + w_{i-1}) + \frac{h^{2}}{8} (32 + 2x_{i}^{3} - w_{i} \frac{w_{i+1} - w_{i-1}}{2h}) = 0, \qquad i=1, 2, 3\\
+	i=1 \; : \; & -(w_{2} - 2w_{1} + \overbrace{w_{0}}^{17}) + \frac{(\frac{1}{2})^{2}}{8} (32 + 2(\frac{3}{2})^{3} - w_{1} \frac{w_{2} - \overbrace{w_{0}}^{17}}{2(\frac{1}{2})}) = 0\\
+	i=2 \; : \; & -(w_{3} - 2w_{2} + w_{1}) +  \frac{(\frac{1}{2})^{2}}{8} (32 + 2(\frac{3}{2})^{3} - w_{1} \frac{w_{2} - \overbrace{w_{0}}^{17}}{2(\frac{1}{2})}) = 0\\
+	i=3 \; : \; & - ( \overbrace{w_{4}}^{\frac{43}{3}} - 2w_{3} + w_{2}) + \frac{(\frac{1}{2})^{2}}{8} ( 32 + 2 (\frac{5}{2})^{3} - w_{3} \frac{\overbrace{w_{4}}^{\frac{43}{3}} - w_{2}}{2(\frac{1}{2})}) = 0
+\end{align*}
+
+\rl{
+همان‌طور که می‌بینیم دستگاه فوق یک دستگاه غیرخطی با سه مجهول $w_{1}, w_{2}, w_{3}$ است. برای حل آن از روش‌هایی نظیر روش نیوتن می‌توان استفاده کرد.
+}
+
+\section{\rl{یادآوری روش نیوتن برای حل معادلات و دستگاه‌های غیرخطی}}
+\subsection{\rl{روش نیوتن برای حل معادله‌ی غیرخطی $f(x) = 0$:}}
+\rl{
+در روش نیوتن، حدس اولیه‌ی $x_{0}$ را در نظر گرفته و دنباله‌ی $\{x_{n}\}$ را به‌صورت زیر تولید می‌کنیم:
+}
+\begin{align*}
+	x_{n} = x_{n-1} - \frac{f(x_{n-1})}{f'(x_{n-1})}, \quad n \geq 1
+\end{align*}
+
+\subsection{\rl{روش نیوتن برای حل معادله‌ی غیرخطی $F(x) = 0$:}}
+
+\begin{align*}
+	\left\{
+	\begin{array}{l}
+		f_{1} (x_{1}, x_{2}, \cdots, x_{n}) = 0\\
+		f_{2} (x_{1}, x_{2}, \cdots, x_{n}) = 0\\
+		\vdots\\
+		f_{n} (x_{1}, x_{2}, \cdots, x_{n}) = 0
+	\end{array}
+	\right., \qquad X = \begin{bmatrix} x_{1}\\ x_{2} \\ \vdots\\ x_{n} \end{bmatrix}, \qquad F(X) = \begin{bmatrix}
+		f_{1} (x_{1}, x_{2}, \cdots, x_{n})\\
+		f_{2} (x_{1}, x_{2}, \cdots, x_{n})\\
+		\vdots\\
+		f_{n} (x_{1}, x_{2}, \cdots, x_{n}) 
+	\end{bmatrix}
+\end{align*}
+
+\rl{
+و این‌جا نیز بردار اولیه‌ی $X^{(0)} = \begin{bmatrix} x_{1}^{(0)}\\ x_{2}^{(0)}\\ \vdots\\ x_{n}^{(0)} \end{bmatrix}$ را در نظر گرفته و دنباله‌ی برداری $\{x^{(0)}\}$ را به‌صورت زیر تولید می‌کنیم:
+}
+\begin{align*}
+	& X_{n} = X_{n-1} - (J_{F} (X_{n-1}))^{-1} F(X_{n-1}), \qquad n \geq 1\\
+	& J_{F} (X) = \begin{bmatrix}
+		\frac{\partial f_{1}}{\partial x_{1}} (x) & \cdots & \frac{\partial f_{1}}{\partial x_{n}} (x)\\
+		\vdots & \ddots & \vdots\\
+		\frac{\partial f_{n}}{\partial x_{1}} (x) & \cdots & \frac{\partial f_{n}}{\partial x_{n}} (x)
+	\end{bmatrix}
+\end{align*}
+
+\rl{
+یادآوری می‌کنیم که برای به‌دست آوردن $X_{n}$، $(J_{F} (X_{n-1}))^{-1}$ را مستقیم محاسبه نمی‌کنیم و به‌صورت زیر عمل می‌کنیم:
+}
+\begin{align*}
+	& \delta X_{n-1} = -(J_{F} (X_{n-1}))^{-1} F(X_{n-1})\\
+	\Rightarrow & \underbrace{\left( J_{F}(X_{n-1}) \right)}_{\text{\rl{معلوم}}} \underbrace{\delta X_{n-1}}_{\text{\rl{مجهوب}}} = \underbrace{-F(X_{n-1})}_{\text{\rl{معلوم}}}
+\end{align*}
+
+\rl{
+بنابراین با حل دستگاه خطی فوق، بردار $\delta X_{n-1}$ مشخص شده و در نتیجه $X_{n}$ به دست می‌آید.
+}
+
+\paragraph{\rl{ادامه‌ی مثال قبل.}}
+
+\begin{align*}
+	& \left\{
+	\begin{array}{l}
+		\overbrace{-(w_{2} -2 w_{1}) - \frac{1}{32} w_{1} w_{2} - 16 + \frac{17}{32}w_{1} + \frac{27}{128}}^{f_{1}(w_{1}, w_{2}, w_{3})} = 0\\\\
+		\overbrace{-(w_{3} - 2w_{2} + w_{1}) - \frac{1}{32} w_{2} (w_{3} - w_{1}) + \frac{3}{2}}^{f_{2}(w_{1}, w_{2}, w_{3})} = 0\\\\
+		\overbrace{-(-2w_{3}+w_{2}) + \frac{1}{32} w_{3} w_{2} + 1 - \frac{43}{3} + \frac{125}{128} - \frac{43}{96} w_{3}}^{f_{3}(w_{1}, w_{2}, w_{3})} = 0
+	\end{array}
+	\right.
+	, \qquad W = \begin{bmatrix}
+		w_{1}\\ w_{2}\\ w_{3}
+	\end{bmatrix}\\
+	& F(W) = \begin{bmatrix}
+		f_{1} (w_{1}, w_{2}, w_{3})\\ f_{2} (w_{1}, w_{2}, w_{3})\\ f_{3} (w_{1}, w_{2}, w_{3})
+	\end{bmatrix}\\
+	& J_{F} (W) = \begin{bmatrix}
+		2 - \frac{w_{2}}{32} + \frac{17}{32} & -1 - \frac{w_{1}}{32} & 0 \\
+		-1 + \frac{w_{2}}{32} & 2 - \frac{w_{3}}{32} + \frac{w_{1}}{32} & -1 -\frac{w_{2}}{32} \\
+		0 & -1 + \frac{w_{3}}{32} & 2 + \frac{w_{2}}{32} - \frac{43}{96}
+	\end{bmatrix}
+\end{align*}
+
+\begin{redbox}{\rl{تمرین.}}
+	\rl{
+		با در نظر گرفتن بردار اولیه‌ی $W_{0} = \begin{bmatrix} -1\\ 0 \\ 1 \end{bmatrix}$، یک تکرار از روش نیوتن را در حل دستگاه فوق به کار برده و تقریب‌هایی برای $w_{1}$، $w_{2}$، و $w_{3}$ ارائه دهید.
+	}
+\end{redbox}
+
+\begin{redbox}{\rl{تمرین}}
+	\rl{
+		همان‌طور که مشخص است، ماتریس $J_{F}(W)$ در مثال قبل یک ماتریس سه‌قطری است. نشان دهید در حالت کلی در معادلات مقدار مرزی غیرخطی، اگر برای $y'$ و $y''$ تقریب‌های تفاضلی با خطای $O(h^{2})$ را به‌کار ببریم، $J_{F} (X)$ همواره سه‌قطری است.
+	}
+\end{redbox}
+
+
+
+
+
+

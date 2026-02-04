@@ -1,0 +1,393 @@
+\chapter{\rl{روش‌های تکراری برای حل دستگاه‌های خطی}}
+\rl{
+روش‌های تکراری به‌طور کلی دستگاه $AX = b$ را به یک دستگاه معادل $X = TX + c$ تبدیل می‌کنند که $T$ یک ماتریس و $c$ یک بردار است. سپس بردار اولیه $X^{(0)}$ را در نظر گرفته و دنباله‌ی برداری $\{X^{(k)}\}$ به‌صورت زیر تولید می‌شود:
+}
+\begin{align}
+	X^{(k)} = TX^{(k-1)} + c, \quad k = 1, 2, \cdots .
+\end{align}
+
+\begin{greenbox}{\rl{لم}}
+	\rl{
+	اگر $\rho(T) < 1$، آن‌گاه $(I-T)^{-1}$ وجود دارد و	
+	}
+	\begin{align*}\label{eq:it_lemma1}
+		(I - T)^{-1} = I + T + T^{2} + \cdots = \sum_{j=0}^{\infty} T^{j}
+	\end{align*}
+\end{greenbox}
+
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+		برای هر بردار $X^{(0)} \in \mathbb{R}^{n}$، دنباله‌ی $\{X^{(k)}\}$ تولیدشده با $X^{(k)} = TX^{(k-1)} + c$ به جواب یکتای دستگاه $X = TX + c$ همگراست اگر و فقط اگر $\rho(T) < 1$.
+	}
+\end{greenbox}
+\paragraph{\rl{اثبات.}}
+\rl{
+فرض کنید $\rho(T)<1$. داریم:
+}
+\begin{align*}
+	X^{(k)} & = TX^{(k-1)} + c\\
+	& = T(TX^{k-2} + c) + c\\
+	& = T^{2} X^{(k-2)} + (T+I)c\\
+	& \vdots\\
+	& = T^{k}X^{(0)} + (T^{k-1} + \cdots + T + I)c 
+\end{align*}
+\rl{
+	از آن‌جایی که $\rho(T)<1$، طبق قضیه‌ی \eqref{eq:convergence4} که قبلاً داشتیم $\lim_{k \rightarrow \infty} T^{k} X^{(0)} = 0$، بنابراین
+}
+\begin{align*}
+	\lim_{k \rightarrow \infty} X^{(k)} = \left( \sum_{j=0}^{\infty} T^{j}\right)c = (I - T)^{-1} c = X & \Rightarrow (I-T)X = c\\
+	& \Rightarrow X = TX + c
+\end{align*}
+\paragraph{\rl{اثبات قسمت عکس.}}
+
+\rl{
+	نشان می‌دهیم برای هر بردار $Z \in \mathbb{R}^{n}$ داریم $\lim_{k \rightarrow \infty} T^{k}Z = 0$، و این طبق قضیه‌ای که قبلاً داشتیم، معادل است با $\rho(T)<1$.\\
+	فرض کنیم $Z$ یک بردار دل‌خواه و $X$ جواب یکتای دستگاه $X = TX + c$ باشد. تعریف می‌کنیم $X^{(0)} = X - Z$ و $X^{(k)} = TX^{(k-1)}$ برای $k\geq 1$.\\
+	بردار $\{X^{(k)}\}$ همگرا به $X$ است و نیز
+}
+\begin{align*}
+	X - X^{(k)} = (TX + c) - (TX^{(k-1)} + c) & = T(X - X^{(k-1)})\\
+	& = T^{2}(X - X^{(k-2)})\\
+	& \vdots
+	& = T^{k}(X - X^{(0)}) = T^{k}Z\\
+	\Rightarrow \lim_{k \rightarrow \infty} T^{k}Z = \lim_{k \rightarrow \infty} (X - X^{(k)}) = 0 &
+\end{align*}
+\rl{
+و از آن‌جایی که بردار $Z$، دل‌خواه بود، پس $\rho(T) < 1$.
+}
+
+\section{\rl{روش ژاکوبی}}
+
+\begin{align*}
+	& AX = b\\
+	& A = \begin{bmatrix}
+		a_{11} & a_{12} & \cdots & a_{1n}\\
+		a_{21} & a_{22} & \cdots & a_{2n}\\
+		\vdots & & \ddots & \vdots\\
+		a_{n1} & a_{n2} & \cdots & a_{nn}
+	\end{bmatrix}, \qquad X = \begin{bmatrix}
+		x_{1}\\ x_{2}\\ \vdots\\ x_{n}
+	\end{bmatrix}, \quad b = \begin{bmatrix}
+		b_{1}\\ b_{2}\\ \vdots\\ b_{n}
+	\end{bmatrix}
+\end{align*}
+\rl{
+	سطر $i$ ام دستگاه $AX = b$:
+}
+\begin{align*}
+	& a_{i1}x_{1} + \cdots + a_{ii}x_{i} + \cdots + a_{in}x_{n} = b_{i}\\
+	\Rightarrow \; & a_{ii} x_{i} = b_{i} - \left( a_{i1} x_{1} + \cdots + a_{i \, i-1} x_{i-1} + a_{i \, i+1} x_{i+1} + \cdots + a_{in} x_{n} \right)\\
+	\Rightarrow \; & \boxed{ x_{i} = \frac{1}{a_{ii}} \left[ b_{i} - \sum_{j=1, \; j\neq i}^{n} a_{ij}x_{j} \right]} \;, \quad i = 1, \cdots, n
+\end{align*}
+
+\rl{
+	در روش ژاکوبی، بردار اولیه $X^{(0)}$ را در نظر گرفته و دنباله $\{X^{(k)}\}$ را به‌صورت زیر تولید می‌کنیم:
+}
+
+\begin{align*}
+	X^{(k)} & = \begin{bmatrix}
+		x_{1}^{(k)}\\ \vdots\\ x_{n}^{(k)}
+	\end{bmatrix}, \quad x_{i}^{(k)} = \frac{1}{a_{ii}} \left[ b_{i} + \sum_{j=1, \; j\neq i}^{n} (-a_{ij} x_{j}^{(k-1)}) \right], \; i = 1, \cdots, n\\
+	A & = \begin{bmatrix}
+		a_{11} & a_{12} & \cdots & a_{1n}\\
+		a_{21} & a_{22} & \cdots & a_{2n}\\
+		\vdots & & \ddots & \vdots\\
+		a_{n1} & a_{n2} & \cdots & a_{nn}
+	\end{bmatrix}\\
+	& = \underbrace{\begin{bmatrix}
+			a_{11} & 0 & \cdots & 0\\
+			0 & a_{22} & \cdots & 0\\
+			\vdots & & \ddots & \vdots\\
+			0 & 0 & \cdots & a_{nn}
+	\end{bmatrix}}_{D} + \underbrace{\begin{bmatrix}
+			0 & \cdots & \cdots & 0\\
+			a_{21} & \ddots & \ddots & \vdots\\
+			\vdots & \ddots & \ddots & \vdots\\
+			a_{n1} & \cdots & a_{n \; n-1} & 0
+	\end{bmatrix}}_{L} + \underbrace{\begin{bmatrix}
+			0 & a_{21} & \cdots & a_{1n}\\
+			\vdots & \ddots & \ddots & \vdots\\
+			\vdots & \ddots & \ddots & a_{n-1, \; n}\\
+			0 & \cdots & \cdots & 0
+	\end{bmatrix}}_{U}\\
+	A & = D + L + U\\
+	AX & = b, \quad (D + L + U)X = b \Rightarrow DX = - (L + U)X + b\\
+	X & = -D^{-1} (L + U) X + D^{-1} b \quad \text{\rl{اگر $D^{-1}$ وجود داشته باشد.}}
+\end{align*}
+
+\begin{greenbox}{\rl{روش ژاکوبی}}
+\begin{align}
+	\text{\rl{:روش ژاکوبی}} \qquad X^{(k)} & = -D^{-1} ( L + U ) X^{(k-1)} + D^{-1}b\\
+	X^{(k)} & = T_{J} X^{(k-1)} + c_{J}\\
+	T_{J} & = -D^{-1} (L + U), \quad c_{J} = D^{-1}b 
+\end{align}
+\end{greenbox}
+
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	اگر ماتریس $A$ غالب‌قطری اکید باشد، روش ژاکوبی در حل دستگاه $AX = b$ به ازای هر بردار اولیه دل‌خواه $X^{(0)}$، همواره به جواب دستگاه همگرا می‌باشد.
+	}
+\end{greenbox}
+\paragraph{\rl{اثبات.}}
+\rl{
+از آن‌جایی که $A$ غالب‌قطری اکید است، طبق تعریف داریم:
+}
+\begin{align}\label{eq:it_diagonally_dominant}
+	|a_{ii}| > \sum_{j=1, \; j \neq i}^{n} | a_{ij}|, \quad i = 1, \cdots, n
+\end{align}
+\begin{align*}
+	T_{J} = \begin{bmatrix}
+		0 & -\frac{a_{21}}{a_{11}} & \cdots & \cdots & - \frac{a_{1n}}{a_{11}}\\
+		-\frac{a_{21}}{a_{22}} & 0 & -\frac{a_{23}}{a_{22}} & \cdots & - \frac{a_{2n}}{a_{22}}\\
+		\vdots & \ddots & \ddots & \ddots & \vdots\\
+		\vdots & \ddots & \ddots & \ddots & - \frac{a_{n-1 \; n}}{a_{n-1 \; n-1}}\\
+		-\frac{a_{n1}}{a_{nn}} & \cdots & \cdots & -\frac{a_{n \; n-1}}{a_{n \; n}} & 0
+	\end{bmatrix}
+\end{align*}
+\begin{align*}
+	\eqref{eq:it_diagonally_dominant} \Rightarrow \sum_{j=1 \; , \; j \neq i}^{n} \frac{|a_{ij}|}{|a_{ii}|} < 1 & \Rightarrow \|T_{J}\|_{\infty} < 1\\
+	& \Rightarrow \rho(T_{J}) < 1
+\end{align*}
+\rl{بنابراین روش ژاکوبی در این حالت همگراست.}
+
+\section{\rl{روش گاوس-سایدل}}
+\begin{greenbox}{\rl{روش گاوس-سایدل}}
+	\rl{
+		در روش گاوس-سایدل، بردار اولیه‌ی $X^{(0)}$ را در نظر گرفته و دنباله‌ی $\{X^{(k)}\}$ را به‌صورت زیر تولید می‌کنیم:
+	}
+	\begin{align}
+		X^{(k)} = \begin{bmatrix}
+			x_{1}^{(k)}\\ \vdots \\ x_{n}^{(k)}
+		\end{bmatrix}, \qquad
+		x_{i}^{k} = \frac{1}{a_{ii}}\left[ b_{i} - \sum_{j=1}^{i-1} a_{ij} x_{j}^{(k)} - \sum_{j=i+1}^{n} a_{ij} x_{j}^{(k-1)} \right], \; i = 1, \cdots, n
+	\end{align}
+	\begin{align}
+		DX^{(k)} =& - LX^{(k)} - UX^{(k-1)} + b\\
+		\Rightarrow X^{(k)} =& -(D+L)^{-1} UX^{(k)} + (D + L)^{-1}b\\
+		T_{GS} =& -(D + L)^{-1}U, \quad c_{GS} = (D + L)^{-1} b
+	\end{align}
+\end{greenbox}
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	اگر ماتریس $A$ غالب قطری اکید باشد، روش تکراری گاوس-سایدل در حل دستگاه $AX = b$ به‌ازای هر بردار اولیه‌ی دل‌خواه $X^{(0)}$ ، همواره به جواب دستگاه هم‌گرا می‌باشد.
+	}
+\end{greenbox}
+
+\paragraph{\rl{اثبات.}}
+\rl{
+نشان می‌دهیم $\rho(T_{GS}) < 1$.\\
+$\lambda$ را مقدار ویژه‌ی دل‌خواهی از ماتریس $T_{GS}$ و $Y$ را بردار ویژه‌ای متناظر با $\lambda$ در نظر می‌گیریم به‌طوری که\\
+$|y_{k}| = \underbrace{\max_{j} | y_{j}|}_{\|Y\|_\infty} = 1$
+}%
+
+\begin{align*}
+	T_{GS} y = \lambda y & \Rightarrow -(D + L)^{-1}Uy = \lambda y\\
+	& \Rightarrow -Uy = (D + L) \lambda y\\
+	& \Rightarrow -\sum_{j=i+1}^{n} a_{ij} y_{j} = \lambda \sum_{j=1}^{i} a_{ij} y_{j}, \quad c=1, \cdots, n\\
+	& \Rightarrow \lambda a_{ii} y_{i} = - \lambda \sum_{j=1}^{i-1} a_{ij} y_{j} - \sum_{j=i+1}^{n} a_{ij} y_{j}, \quad i = 1, \cdots, n\\
+	& \Rightarrow |\lambda| \; |a_{kk}| \leq |\lambda| \sum_{j=1}^{k-1} |a_{kj}| + \sum_{j=k+1}^{n} |a_{kj}\\
+	& \Rightarrow |\lambda| \leq \frac{\sum_{j=k+1}^{n} |a_{kj}}{|a_{kk}| - \sum_{j=1}^{k-1} |a_{kj}}\\
+	\text{\rl{$A$ غالب‌قطری اکید}} & \Rightarrow |a_{kk}| - \sum_{j=1}^{k-1} |a_{kj}| > \sum_{j=k+1}^{n} |a_{kj}|\\
+	& \Rightarrow |\lambda| < 1\\
+	& \Rightarrow \rho(T_{GS}) < 1
+\end{align*}
+
+\rl{
+بنابراین روش گاوس-سایدل همگرا است.
+}
+
+\begin{greenbox}{\rl{قضیه}}
+	\rl{
+	اگر $A$ یک ماتریس متقارن معین مثبت باشد، آن‌گاه روش گاوس-سایدل در حل دستگاه $AX = b$ به‌ازای هر بردار اولیه‌ی دل‌خواه $X^{(0)}$، همواره به جواب دستگاه همگرا است.
+	}
+\end{greenbox}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+دستگاه زیر را با روش ژاکوبی با بردار اولیه $X^{(0)} = \begin{bmatrix} 0\\ 0\\ 0\end{bmatrix}$، با معیار توقف $\| X^{(k+1)} - X^{(k)}\|_{\infty} < 0.005$ حل کنید.
+}
+\begin{align*}
+	\left\{
+	\begin{array}{l}
+		5x_{1} + 2x_{2} - x_{3} = 6\\
+		x_{1} + 6x_{2} - 3x_{3} = 4\\
+		2x_{1} + x_{2} + 4x_{3} = 7
+	\end{array}
+	\right.\qquad \qquad
+	\text{\rl{جواب دقیق دستگاه}} \; : \; X =   \begin{bmatrix} 1\\ 1\\ 1\end{bmatrix}
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\begin{align*}
+	X^{(0)} =  \begin{bmatrix} 0\\ 0\\ 0\end{bmatrix} \begin{array}{l l}
+		\rightarrow & x_{1}^{(0)} = 0\\
+		\rightarrow & x_{2}^{(0)} = 0\\
+		\rightarrow & x_{3}^{(0)} = 0
+	\end{array}
+\end{align*}
+
+\begin{align*}
+	x_{1}^{(k+1)} &= \frac{1}{5} (6 - 2x_{2}^{(k)} + x_{3}^{(k)})\\
+	x_{2}^{(k+1)} &= \frac{1}{6} (4 - x_{1}^{(k)} + 3x_{3}^{(k)})\\
+	x_{3}^{(k+1)} &= \frac{1}{4} (7 - 2x_{1}^{(k)} - x_{2}^{(k)})\\
+	k = 0 \; : \; & x_{1}^{(1)} = \frac{1}{5} (6 - \cancel{2x_{2}^{(0)}} + \cancel{x_{3}^{(0)}}) = \frac{6}{5}\\
+	& x_{2}^{(1)} = \frac{1}{6} (4 - \cancel{x_{1}^{(0)}} + \cancel{3x_{3}^{(0)}}) = \frac{4}{6}\\
+	& x_{3}^{(1)} = \frac{1}{4} (7 - \cancel{2x_{1}^{(0)}} - \cancel{x_{2}^{(0)}}) = \frac{7}{4}\\
+	& X^{(1)} = \begin{bmatrix} \frac{6}{5}\\ \frac{4}{6}\\ \frac{7}{4} \end{bmatrix}, \quad X^{(1)} - X^{(0)} = \begin{bmatrix} \frac{6}{5}\\ \frac{4}{6}\\ \frac{7}{4} \end{bmatrix}\\
+	& \| X^{(1)} - X^{(0)} \|_{\infty} = \frac{7}{4} \cancel{<} 0.005
+\end{align*}
+
+\begin{table}[ht]
+	\centering
+	\begin{LTR}
+		%	\renewcommand{\arraystretch}{2.5}
+		\begin{tabular}{|c || c || c | c | c | c | c | c| c | c | c | c | c|}
+			\hline
+			$k$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ \\
+			\hline
+			$x_{1}^{(k)}$ & $0$ & $1.200$ & $1.283$ & $0.86$ & $0.976$ & $1.052$ & $0.988$ & $0.989$ & $1.007$ & $1.000$ & $0.997$ & $1.000$\\
+			$x_{2}^{(k)}$ & $0$ & $0.666$ & $1.341$ & $0.944$ & $0.909$ & $1.045$ & $1.008$ & $0.982$ & $1.003$ & $1.003$ & $0.997$ & $0.999$\\
+			$x_{3}^{(k)}$ & $0$ & $1.750$ & $0.983$ & $0.772$ & $1.083$ & $1.034$ & $0.962$ & $1.003$ & $1.009$ & $0.995$ & $0.998$ & $1.001$\\
+			\hline
+		\end{tabular}
+	\end{LTR}
+\end{table}
+
+\begin{align*}
+	\| X^{(11)} - X^{(10)} \|_{\infty} = 0.003 < 0.005 \Rightarrow \text{\rl{$X^{(11)}$ تقریبی از جواب دستگاه است.}}
+\end{align*}
+
+\hrule
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+	دستگاه زیر را با روش گاوس-سایدل با بردار اولیه $X^{(0)} = \begin{bmatrix} 0\\ 0\\ 0\end{bmatrix}$، با معیار توقف $\| X^{(k+1)} - X^{(k)}\|_{\infty} < 0.005$ حل کنید.
+}
+
+\begin{align*}
+	\left\{
+	\begin{array}{l}
+		5x_{1} + 2x_{2} - x_{3} = 6\\
+		x_{1} + 6x_{2} - 3x_{3} = 4\\
+		2x_{1} + x_{2} + 4x_{3} = 7
+	\end{array}
+	\right.\qquad \qquad
+	\text{\rl{جواب دقیق دستگاه}} \; : \; X =   \begin{bmatrix} 1\\ 1\\ 1\end{bmatrix}
+\end{align*}
+
+\paragraph{\rl{حل.}}
+
+\begin{align*}
+	x_{1}^{(k+1)} &= \frac{1}{5} (6 - 2x_{2}^{(k)} + x_{3}^{(k)})\\
+	x_{2}^{(k+1)} &= \frac{1}{6} (4 - x_{1}^{(k+1)} + 3x_{3}^{(k)})\\
+	x_{3}^{(k+1)} &= \frac{1}{4} (7 - 2x_{1}^{(k+1)} - x_{2}^{(k+1)})\\
+	k = 0 \; : \; & x_{1}^{(1)} = \frac{1}{5} (6 - \cancel{2x_{2}^{(0)}} + \cancel{x_{3}^{(0)}}) = \frac{6}{5}\\
+	& x_{2}^{(1)} = \frac{1}{6} (4 - \underset{\frac{6}{5}}{\cancel{x_{1}^{(1)}}} + \cancel{3x_{3}^{(0)}}) = \frac{14}{30}\\
+	& x_{3}^{(1)} = \frac{1}{4} (7 - \underset{\frac{6}{5}}{\cancel{2x_{1}^{(1)}}} - \underset{\frac{140}{30}}{\cancel{x_{2}^{(2)}}}) = \frac{31}{30}\\
+	& X^{(1)} = \begin{bmatrix} \frac{6}{5}\\ \frac{140}{30}\\ \frac{31}{30} \end{bmatrix}, \quad X^{(1)} - X^{(0)} = \begin{bmatrix} \frac{6}{5}\\ \frac{140}{30}\\ \frac{31}{30} \end{bmatrix}\\
+	& \| X^{(1)} - X^{(0)} \|_{\infty} = \frac{6}{5} \cancel{<} 0.005
+\end{align*}
+
+\begin{table}[ht]
+	\centering
+	\begin{LTR}
+		%	\renewcommand{\arraystretch}{2.5}
+		\begin{tabular}{|c || c || c | c | c | c | c | c| c |}
+			\hline
+			$k$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ \\
+			\hline
+			$x_{1}^{(k)}$ & $0$ & $1.200$ & $1.22$ & $0.987$ & $1.23$ & $0.995$ & $1.003$ & $0.999$ \\
+			$x_{2}^{(k)}$ & $0$ & $0.466$ & $0.98$ & $0.949$ & $1.005$ & $0.994$ & $1.001$ & $0.999$ \\
+			$x_{3}^{(k)}$ & $0$ & $1.033$ & $0.895$ & $1.0.19$ & $0.986$ & $1.003$ & $0.998$ & $1.000$ \\
+			\hline
+		\end{tabular}
+	\end{LTR}
+\end{table}
+
+\begin{align*}
+	\| X^{(7)} - X^{(6)} \|_{\infty} = 0.004 < 0.005 \Rightarrow \text{\rl{$X^{(7)}$ تقریبی از جواب دستگاه است.}}
+\end{align*}
+
+
+\subsection{\rl{همگرایی روش‌های تکراری ژاکوبی و گاوس-سایدل}}
+\rl{
+فرض کنید در دستگاه مثال‌های قبل، جای معادلات اول و دوم را عوض کنیم:
+}
+
+\begin{align*}
+	\left\{
+	\begin{array}{l}
+		x_{1} + 6x_{2} - 3x_{3} = 4\\
+		5x_{1} + 2x_{2} - x_{3} = 6\\
+		2x_{1} + x_{2} + 4x_{3} = 7
+	\end{array}
+	\right.
+\end{align*}
+
+\rl{
+واضح است که با جابه‌جایی معادلات، جواب دقیق دستگاه تغییر نمی‌کند و همان $X = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}$ باقی می‌ماند. حال اگر روش ژاکوبی یا گاوس-سایدل را روی این فرم دستگاه با همان بردار اولیه‌ی $X^{(0)} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}$ به کار بگیریم، چه اتفاقی می‌افتد؟\\
+روش ژاکوبی:
+}
+
+\begin{align*}
+	x_{1}^{(k+1)} &= \frac{1}{6} (4 - x_{1}^{(k)} + 3x_{3}^{(k)})\\
+	x_{2}^{(k+1)} &= \frac{1}{5} (6 - 2x_{2}^{(k)} + x_{3}^{(k)})\\
+	x_{3}^{(k+1)} &= \frac{1}{4} (7 - 2x_{1}^{(k)} - x_{2}^{(k)})
+\end{align*}
+
+\begin{table}[ht]
+	\centering
+	\begin{LTR}
+		%	\renewcommand{\arraystretch}{2.5}
+		\begin{tabular}{|c || c || c | c | c | c | c c}
+			\hline
+			$k$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+			\hline
+			$x_{1}^{(k)}$ & $0$ & $4$ & $-8.750$ & $37.750$ & $119.281$ & $\cdots$ \\
+			$x_{2}^{(k)}$ & $0$ & $3$ & $-6.125$ & $24.375$ & $87.546$ & $\cdots$ & واگرا \\
+			$x_{3}^{(k)}$ & $0$ & $1.750$ & $-1.000$ & $7.656$ & $23.218$ & $\cdots$ \\
+			\hline
+		\end{tabular}
+	\end{LTR}
+\end{table}
+
+\rl{\\
+در حالت اول که همگرایی وجود داشت، ماتریس ضرایب دستگاه برابر با
+$A_{1} = \begin{bmatrix} 5 & 2 & -1\\ 1 & 6 & -3\\ 2 & 1 & 4 \end{bmatrix}$\\
+و حالت دوم که واگرایی اتفاق افتاد، ماتریس ضرایب دستگاه برابر با
+$A_{2} = \begin{bmatrix} 1 & 6 & -3\\ 5 & 2 & -1\\ 2 & 1 & 4 \end{bmatrix}$\\\\
+بود. $A_{1}$ دارای یک ویژگی به نام «غالب قطری اکید» بوده که این ویژگی سبب همگرایی روش ژاکوبی و گاوس-سایدل شده است. اما این ویژگی چیست؟
+}
+
+\begin{greenbox}{\rl{تعریف ماتریس غالب قطری اکید}}
+	\rl{
+	ماتریس $A$ را غالب قطری اکید گوییم هر گاه
+	}
+	\begin{align}
+		|a_{ii}| > \sum_{j=1 \; , \; j \neq i}^{n} |a_{ij}|, \quad i = 1, \cdots, n
+	\end{align}
+\end{greenbox}
+
+\begin{align*}
+	A_{1} = \begin{bmatrix} 5 & 2 & -1\\ 1 & 6 & -3\\ 2 & 1 & 4 \end{bmatrix} \begin{array}{l} |5| > |2| + |-1|\\ |6| > |1| + |-3|\\ |4| > |2| + |1| \end{array} \Rightarrow \text{\rl{$A_{1}$ غالب قطری اکید است.}}\\
+	A_{2} = \begin{bmatrix} 1 & 6 & -3\\ 5 & 2 & -1\\ 2 & 1 & 4 \end{bmatrix} \begin{array}{l}
+		|1| \cancel{>} |6| + |-3|
+	\end{array} \Rightarrow \text{\rl{$A_{1}$ غالب قطری اکید نیست.}}\\
+\end{align*}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

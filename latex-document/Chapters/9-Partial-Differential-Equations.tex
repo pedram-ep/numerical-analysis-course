@@ -1,0 +1,809 @@
+\chapter{\rl{حل عددی معادلات دیفرانسیل جزئی}}
+
+\rl{
+یک معادله دیفرانسیل جزئی، معادله دیفرانسیلی است که تابع مجهول آن یک تابع چندمتغیره است که مشتقات جزئی آن در معادله ظاهر می‌شوند. مرتبه‌ی یک معادله دیفرانسیل جزئی، بالاترین مرتبه‌ی مشتق جزئی است که در آن ظاهر شده است.
+}
+
+\section{\rl{معادلات دیفرانسیل جزئی خطی}}
+
+\rl{
+فرم کلی یک معادله دیفرانسیل جزئی خطی مرتبه‌ی دو به‌صورت زیر می‌باشد:
+}
+\begin{align}\label{eq:pde-general-form}
+	\boxed{
+	A u_{xx} + 2 B u_{xy} + C u_{yy} + D u_{x} + E u_{y} + F u + G = 0
+	}
+\end{align}
+
+\rl{
+که $A$، $B$، $C$، $D$، $E$، $F$، $G$ توابعی از $x$ و $y$ هستند.\\
+$u(x, y)$، تابع مجهول دو متغیره‌ای است که با حل معادله‌ی فوق، در پی یافتن آن هستیم.
+}
+
+\subsection{\rl{دسته‌بندی معادلات دیفرانسیل جزئی خطی مرتبه‌ی دو}}
+
+\begin{align}
+	\operatorname{i)} \quad B^{2} - AC < 0 \quad \rightarrow \quad \text{\rl{معادله دیفرانسیل بیضوی (\text{\lr{elliptic}})}}
+\end{align}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+معادله‌ی پواسن: $u_{xx} + u_{yy} = f(x, y)$
+}
+\begin{align*}
+	u_{xx} + u_{yy} - f(x, y) = 0, \qquad &A = 1,\; B=0,\; C=11\\
+	& B^{2} - AC = -1 < 0
+\end{align*}
+
+\begin{align}
+	\operatorname{ii)} \quad B^{2} - AC < 0 \quad \rightarrow \quad \text{\rl{معادله دیفرانسیل هذلولوی (\text{\lr{hyperbolic}})}}
+\end{align}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+	معادله‌ی موج: $u_{tt} - a^{2} u_{xx} = 0$
+}
+\begin{align*}
+	A = - a^{2}, \quad B=0, \quad C=1, \quad B^{2} - AC = a^{2} > 0
+\end{align*}
+
+\begin{align}
+	\operatorname{iii)} \quad B^{2} - AC = 0 \quad \rightarrow \quad \text{\rl{معادله دیفرانسیل  سهموی (\text{\lr{parabolic}})}}
+\end{align}
+
+\rl{
+	معادله‌ی گرما: $u_{t} - a^{2} u_{xx} = 0$
+}
+\begin{align*}
+	A = - a^{2}, \quad B=0, \quad C=0, \quad B^{2} - AC = 0
+\end{align*}
+
+\begin{redbox}{\rl{تمرین.}}
+	\rl{
+	در مورد علت نام‌گذاری معادلات دیفرانسیل جزئی خطی مرتبه‌ی دو به شکل بیضوی، هذلولوی و سهموی تحقیق کنید.
+	}
+\end{redbox}
+
+\section{\rl{روش تفاضلات متناهی برای حل عددی معادلات دیفرانسیل بیضوی}}
+
+\rl{
+در این بخش قصد داریم به حل عددی معادله‌ی پواسن بپردازیم.
+}
+\begin{align*}
+	& \nabla^{2} u(x, y) \equiv \frac{\partial^{2} u}{\partial x^{2}} (x, y) + \frac{\partial^{2} u}{\partial y^{2}} (x, y) = f(x, y)\\
+	& (x, y) \in D : \quad \underbrace{D}_{\text{\rl{دامنه‌ی معادله}}} = \{(x, y) \; | \; a \leq x \leq b, \quad c \leq y \leq d\}\\
+	& \underbrace{u(x, y) = y(x, y), \quad (x, y) \in S}_{\text{\rl{شرط مرزی}}}, \qquad \text{\rl{$S$ مرز $D$}} 
+\end{align*}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=1, >=Stealth, every node/.style={font=\sffamily}]
+		% Coordinates (chosen so projection is visible)		
+		\filldraw  [gray] (0, 0) circle [radius=1pt] node[below left] {$0$};
+		
+		\filldraw  [gray] (1, 0) circle [radius=1pt] node[below] {$a$};
+		\filldraw  [gray] (4, 0) circle [radius=1pt] node[below] {$b$};
+		
+		\filldraw  [gray] (0, 1) circle [radius=1pt] node[left] {$c$};
+		\filldraw  [gray] (0, 3) circle [radius=1pt] node[left] {$d$};		
+%		
+		\filldraw [gray] (2.5, 1.75) circle[radius=0pt] node[above] {\rl{دامنه‌ی معادله}}; 
+		
+		\draw[thick, black, -] (1, 1) -- (4, 1) ;
+		\draw[thick, black, -] (1, 3) -- (4, 3) ;
+		\draw[thick, black, -] (4, 1) -- (4, 3) ;
+		\draw[thick, black, -] (1, 1) -- (1, 3) ;
+		
+		% Axes
+		\draw[->] (0,0) -- (5,0) node[right] {$x$};
+		\draw[->] (0,0) -- (0,4) node[above] {$y$};
+	\end{tikzpicture}
+\end{figure}
+
+\rl{
+برای به‌کارگیری روش تفاضلات متناهی، ابتدا یک گسسته‌سازی در جهت $x$ و یک گسسته‌سازی در جهت $y$ به‌صورت زیر انجام می‌دهیم:
+}
+\begin{align*}
+	& \begin{aligned}
+		\text{\rl{(طول گام برای}}&\\
+		\text{\rl{گسسته‌سازی $[a, b]$)}}&
+	\end{aligned} \quad
+	h=\frac{b-a}{n}, \quad a = x_{0} < x_{1} < \cdots < x_{n} = b, \quad \begin{aligned}
+		& x_{i+1} - x_{i} = h,\\
+		& i=0, \cdots, n-1
+	\end{aligned}\\
+	& \begin{aligned}
+		\text{\rl{(طول گام برای}}&\\
+		\text{\rl{گسسته‌سازی $[c, d]$)}}&
+	\end{aligned} \quad
+	k=\frac{d-c}{m}, \quad c = y_{0} < y_{1} < \cdots < y_{m} = d, \quad \begin{aligned}
+		& y_{j+1} - y_{j} = k,\\
+		& j=0, \cdots, m-1
+	\end{aligned}
+\end{align*}
+
+\rl{
+بدین ترتیب دامنه‌ی $D$ را با شبکه‌ی زیر گسسته‌سازی می‌کنیم:\\
+تصویر این بخش رسم نشده است.\\
+}
+%% TODO
+
+\rl{
+خطوط $x=x_{i}$ و $y=y_{j}$ را خطوط شبکه و تقاطع این خطوط را نقاط شبکه گوییم.\\
+حال معادله دیفرانسیل را در نقاط داخلی شبکه، بازنویسی می‌کنیم:
+}
+\begin{align}
+	\frac{\partial^{2} u}{\partial x^{2}} (x_{i}, y_{j}) + \frac{\partial^{2} u}{\partial y^{2}} (x_{i}, y_{j}) = f(x_{i}, y_{j}), \quad \begin{aligned}
+		& i = 1, \cdots, n-1\\
+		& j=1, \cdots, m-1
+	\end{aligned}
+\end{align}
+
+\rl{
+و سپس برای مشتقات جزئی موجود در معادله از تقریب‌های تفاضلی استفاده می‌کنیم.
+}
+\begin{align}
+	\frac{\partial^{2} u}{\partial x^{2}} (x_{i}, y_{j}) &= \frac{u(x_{i+1}, y_{j}) - 2u (x_{i}, y_{j}) + u(x_{i-1}, y_{j})}{h^{2}} - \frac{h^{2}}{12} \frac{\partial^{4} u}{\partial x^{4}} (\xi_{i}, y_{j})\\
+	\frac{\partial^{2} u}{\partial y^{2}} (x_{i}, y_{j}) &= \frac{u(x_{i}, y_{j+1}) - 2u(x_{i}, y_{j}) + u(x_{i}, y_{j-1})}{k^{2}} - \frac{k^{2}}{12} \frac{\partial^{4} u}{\partial y^{4}} (x_{i}, \eta_{i})
+\end{align}
+
+\rl{
+که $\xi_{i} \in (x_{i-1}, x_{i+1})$ و $\eta_{i} \in (y_{j-1}, y_{j+2})$.\\
+با جای‌گذاری مشتقات جزئی در معادله‌ی قبل خواهیم داشت:
+}
+\begin{align*}
+	& \frac{u(x_{i+1}, y_{j}) - 2u(x_{i}, y_{j}) + u(x_{i-1}, y_{j})}{h^{2}} + \frac{u(x_{i}, y_{j+1}) - 2u(x_{i}, y_{j}) + u(x_{i}, y_{j-1})}{k^{2}}\\
+	& = f(x, y) + \frac{h^{2}}{12} \frac{\partial^{3} u}{\partial x^{4}} (\xi_{i}, y_{j}) + \frac{k^{2}}{12} \frac{\partial^{4} u}{\partial y^{4}} (x_{i}, \eta_{i}), \quad \begin{aligned}
+		i=1, \cdots, n-1\\
+		j=1, \cdots, m-1
+	\end{aligned}
+\end{align*}
+
+\begin{align*}
+	\text{\rl{شرایط مرزی}} \; : \;
+	\begin{aligned}
+		u(x_{0}, y_{j}) &= y(x_{0}, y_{j}), \quad u(x_{n}, y_{j}) = y(x_{n}, y_{j}), \quad j =0, \cdots, m\\
+		u(x_{i}, y_{0}) &= y(x_{i}, y_{0}), \quad u(x_{i}, y_{m}) = y(x_{i}, y_{m}), \quad i=1, \cdots, n-1
+	\end{aligned}
+\end{align*}
+
+\paragraph{\rl{خطای برشی موضعی}}
+$u(x_{i}, y_{j}) \simeq w_{i, j}, \qquad O(h^{2} + k^{2}) \rightarrow$
+
+\rl{
+با صرف نظر کردن از جملات خطا و جای‌گذاری $w_{i, j}$ به‌جای $u(x_{i}, y_{j})$، به دست می‌آوریم:
+}
+\begin{align*}
+	& \begin{aligned}
+		2 \left[ (\frac{h}{k} )^{2} + 1\right] w_{i, j} - (w_{i+1, j} + w_{i-1, j}) - &(\frac{h}{k})^{2} (w_{i, j+1} + w_{i, j-1}) = -h^{2} f(x_{i}, y_{j})\\
+		& i=1, \cdots, n-1, \; j=1, \cdots, m-1
+	\end{aligned}\\
+	& w_{0, j} = y(x_{0}, y_{j}), \quad w_{n,j} = y(x_{n}, y_{j}), \quad j=0, \cdots, m\\
+	& w_{i, 0} = y(x_{i}, y_{0}), \quad w_{i, m} = y(x_{i}, y_{m}), \quad i=1, \cdots, n-1
+\end{align*}
+
+%% TODO
+\lr{
+تصویر این بخش رسم نشده است.
+}
+
+\paragraph{\rl{مثال.}}
+\rl{
+فرض کنید توزیع گرما در یک صفحه‌ی فلزی مربع بسیار نازک، از معادله‌ی پواسن همگن تبعیت کند. ابعاد این صفحه را $0.5 \times 0.5$ در نظر بگیرید. اگر دما در دو ضلع مجاور $0$ و در دو ضلع دیگر از $0$ به $100$ به‌طور خطی افزایش بیابد، دما در نقاط داخلی صفحه را تقریب بزنید. برای گسسته‌سازی از $n=m=4$ استفاده کنید.\\
+تصویر این بخش رسم نشده است.
+}
+%% TODO
+\begin{align*}
+	& \frac{\partial^{2} u}{\partial x^{2}} (x, y) + \frac{\partial^{2} u}{\partial y^{2}} (x, y) = 0\\
+	& D = \{(x, y) \; | \; 0 \leq x \leq 0.5, \quad 0 \leq y \leq 0.5\}\\
+	& u(0, y) = 0, \quad u(x, 0) = 0, \quad u(x, 0) = 200x, \quad u(0.5, y) = 200y\\
+	& n=4, \quad \frac{b-a}{n} = \frac{0.5}{4} = 0.125, \qquad m=4, \quad \frac{d-c}{m} = \frac{0.5}{4}= 0.125\\
+	& 4w_{i, j} - w_{i+1, j} - w_{i-1, j} - w_{i, j-1} - w_{i, j+1} = 0 \begin{aligned} &i=1, 2, 3\\ j=1, 2, 3 \end{aligned}\\
+	& p_{\ell} = (x_{i}, y_{j}), \qquad \ell = i + (m-1-j)(n-1), \qquad w_{\ell} = w_{i, j}\\
+	& \begin{array}{l l l}
+		p_{1} \; : & i=1, \; j=3 \; : & 4w_{1} - w_{2} - w_{4} = w_{0, 3} + w_{1, 4}\\
+		p_{2} \; : & i=2, \; j=3 \; : & 4w_{2} - w_{3} - w_{1} - w_{5} = w_{2, 4}\\
+		p_{3} \; : & i=3, \; j=3 \; : & 4w_{3} - w_{2} - w_{6} = w_{4, 3} + w_{3, 4}\\
+		p_{4} \; : & i=1, \; j=2 \; : & 4w_{4} - w_{5} - w_{1} - w_{7} = w_{0, 2}\\
+		p_{5} \; : & i=2, \; j=2 \; : & 4w_{5} - w_{9} - w_{4} - w_{2} - w_{8} = 0\\
+		p_{6} \; : & i=3, \; j=2 \; : & 4w_{6} - w_{5} - w_{3} - w_{9} = w_{4, 2}\\
+		p_{7} \; : & i=1, \; j=1 \; : & 4w_{7} - w_{8} - w_{4} = w_{0 , 1} + w_{1, 0}\\
+		p_{8} \; : & i=2, \; j=1 \; : & 4w_{8} - w_{9} - w_{7} - w_{5} = w_{2, 0}\\
+		p_{9} \; : & i=3, \; j=1 \; : & 4w_{9} - w_{8} - w_{6} = w_{3, 0} + w_{4, 1}
+	\end{array}\\
+	& \text{\rl{شرایط مرزی}} \quad \left\{
+	\begin{array}{l}
+		w_{1, 0} = w_{2, 0} = w_{3, 0} = w_{0, 1} = w_{0, 2} = w_{0, 3} = 3\\
+		w_{1, 4} = w_{4, 1} = 25, \quad w_{2, 4} = w_{4, 2} = 50, \quad w_{3, 4} = w_{4, 3} = 75
+	\end{array}
+	\right.\\
+	& \begin{bmatrix}
+		4 & -1 & 0 & -1 & 0 & 0 & 0 & 0 & 0\\
+		-1 & 4 & -1 & 0 & -1 & 0 & 0 & 0 & 0\\
+		0 & -1 & 4 & 0 & 0 & -1 & 0  & 0  & 0\\
+		-1 & 0 & 0 & 4 & -1 & 0 & -1  & 0 & 0\\
+		0 & -1 & 0 & -1 & 4 & -1 & 0 & -1 & 0\\
+		0 & 0 & -1 & 0 & -1 & 4 & 0 & 0 & -1\\
+		0 & 0 & 0 & -1 & 0 & 0 & 4 & -1 & 0\\
+		0 & 0 & 0 & 0 & -1 & 0 & -1 & 4 & -1\\
+		0 & 0 & 0 & 0 & 0 & -1 & 0 & -1 & 4
+	\end{bmatrix} \begin{bmatrix}
+		w_{1}\\ w_{2}\\ w_{3}\\ w_{4}\\ w_{5}\\ w_{6}\\ w_{7}\\ w_{8}\\ w_{9}
+	\end{bmatrix} = \begin{bmatrix}
+		25\\ 50\\ 150\\ 0\\ 0\\ 50\\ 0\\ 0\\ 25
+	\end{bmatrix}\\
+	& \text{\rl{جواب دقیق معادله}} \; : \; u(x, y) = 400xy
+\end{align*}
+
+\lr{
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+			\hline
+			$i$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ \\
+			\hline
+			$w_{i}$ &$18.75$ & $37.5$ & $56.25$ & $12.50$ & $25.00$ & $37.50$ & $6.25$ & $12.5$ & $18.75$ \\
+			\hline
+		\end{tabular}
+	\end{table}
+}
+
+\rl{
+	از آن‌جایی که $\frac{\partial^{4} u}{\partial x^{4}} (x, y) = \frac{\partial^{4} u}{\partial y^{4}} = 0$، جواب‌های به دست آمده با جواب دقیق برابر است.
+}
+
+\begin{redbox}{\rl{تمرین.}}
+	\rl{
+		ماتریس ضرایب به دست آمده در دستگاه فوق، نواری است. تحقیق کنید که آیا تغییر امکان $p_{i}$ ها، نواری بودن ماتریس را از بین می‌برد؟
+	}
+\end{redbox}
+
+\rl{
+	معادلات دیفرانسیل جزئی سهموی در روش تفاضلات متناهی برای حل عددی آن:
+}
+\begin{align*}
+	& \frac{\partial u}{\partial t}(x, t) = \alpha^{2} \frac{\partial^{2} u}{\partial x^{2}}, \quad x \in [0, \ell], t>0\\
+	& \underbrace{u(0, t) = u(\ell, t) = 0}_{\text{\rl{شرایط مرزی}}}, \; t>0 \qquad \underbrace{u(x, 0) = f(x)}_{\text{\rl{شرایط اولیه}}}, \; x \in [0, \ell]\\
+	& \frac{\partial u}{\partial t} (x_{i}, t_{j}) = \frac{u(x_{i}, t_{j+1}) - u(x_{i}, t_{j})}{k} - \frac{k}{2} \frac{\partial^{2} u}{\partial t^{2}} (x_{i}, \mu_{j})\\
+	& \frac{\partial^{2} u}{\partial x^{2}} (x_{i}, t_{j}) = \frac{u(x_{i+1}, t_{j}) - 2u(x_{i}, t_{j}) + u(x_{i-1}, 4j)}{h^{2}} - \frac{h^{2}}{12} \frac{\partial^{4} u}{\partial x^{4}} (\xi_{i}, t_{j})
+\end{align*}
+
+\rl{
+که $\mu_{j} \in (t_{j}, t_{j+1})$ و $\xi_{1} \in (x_{i-1}, x_{i+1})$ و
+}
+\begin{align*}
+	x_{i} = ih, \qquad h=\frac{\ell}{m}, \qquad i=0, \cdots, m\\
+	t_{j} = jk, \qquad j=0, 1, \cdots
+\end{align*}
+
+\rl{
+حال معادله‌ی سهموی مورد نظر را در نقطه‌ی $(x_{i}, y_{j})$ بازنویسی کرده و به‌جای مشتقات موجود در معادله، تقریب‌های تفاضلی فوق را جای‌گزین می‌کنیم:
+}
+\begin{align*}
+	& \frac{\partial u}{\partial t} (x_{i}, t_{j}) - \alpha^{2} \frac{\partial^{2} u}{\partial x^{2}} (x_{i}, t_{j}) = 0\qquad u(x_{i}, t_{j}) = w_{i, j}\\
+	& \frac{w_{i, j+1} - w_{i, j}}{k} - \alpha^{2} \frac{w_{i+1, j} - 2w_{i, j} + w_{i-1, j}}{h^{2}} = 0\\
+	& w_{i, j+1} = (1 - \frac{2\alpha^{2} k}{h^{2}}) w_{i, j} + \alpha^{2} \frac{k}{h^{2}} (w_{i+1, j} + w_{i-1, j}), \quad  \begin{aligned}
+		& i=1, \cdots, m-1\\
+		& j=1, 2, \cdots
+	\end{aligned}\\
+	& w_{0, 0} = f(x_{0}), \quad w_{1, 0} = f(x_{1}), \cdots, w_{m, 0} = f(x_{m})\\
+	& w_{0, 1} = u(0, t_{1}) = 0, \boxed{\lambda = \frac{\alpha^{2} k}{h^{2}} \Rightarrow w_{i, j+1} = (1-2\lambda) w_{i, j} + \lambda (w_{i+1, j} + w_{i-1, j})}
+\end{align*}
+
+\begin{align*}
+	& \begin{array}{l l l}
+		y=0 & i=1 \; : & w_{1, 1} = (1- 2\lambda) w_{1, 0} + \lambda(w_{2, 0} + w_{0, 0})\\
+		& i=2 \; : & w_{2, 1} = (1- 2\lambda) w_{2, 0} + \lambda(w_{3, 0} + w_{1, 0})\\
+		& \vdots & \qquad \vdots\\
+		& i=m-1 \; : & w_{m-1, 1} = (1-2\lambda) w_{m-1, 0} + \lambda(w_{m, 0} + w_{m-2, 0})
+	\end{array}\\
+	& \underbrace{\begin{bmatrix}
+			w_{1, 1}\\ w_{2, 1}\\ \vdots \\ w_{m-1, 1}
+		\end{bmatrix}}_{W^{(1)}} = \underbrace{\begin{bmatrix}
+		1-2\lambda & \lambda & 0 & \cdots & 0\\
+		\lambda & 1-2\lambda & \lambda & \ddots & \vdots\\
+		0 & \ddots & \ddots & \ddots & \lambda\\
+		\vdots & \ddots& \ddots & \ddots & \vdots\\
+		0 & \cdots & 0 & \lambda & 1 - 2\lambda
+	\end{bmatrix}}_{A}\\
+	& w^{(1)} = Aw^{(0)}
+\end{align*}
+
+\rl{
+و در حالت کلی داریم:
+}
+\begin{align*}
+	w^{(j)} = \begin{bmatrix} w_{1, j}\\ w_{2, j}\\ \vdots w_{m-1, j} \end{bmatrix}, \quad w^{(j)} = Aw^{(j-1)} \qquad
+	\begin{aligned}
+		 \text{\rl{(روش تفاضلی پیشرو)}}\\
+		 O(k + h^{2})
+	\end{aligned}
+\end{align*}
+
+\rl{
+تصویر این بخش را رسم کنید.
+}
+%% TODO
+
+\paragraph{\rl{مثال.}}
+\rl{
+با استفاده از روش تفاضلات متناهی، معادله‌ی گرمای زیر را یک بار با $h=0.1$ و $k=0.0005$ و یک بار با $h=0.1$ و $k=0.01$ حل کنید و جواب تقریبی و جواب دقیق را در $t = 0.5$ مقایسه کنید.
+}
+\begin{align*}
+	& \frac{\partial u}{\partial t} (x, t) - \frac{\partial^{2} u}{\partial x^{2}} (x, t) = 0, \qquad x \in [0, 1], \qquad t \geq 0\\
+	& \begin{array}{l l l}
+			\text{\rl{شرایط مرزی}} \; : & u(0, t) = u(1, t) = 0, &  t>0\\
+			\text{\rl{شرط اولیه}} \; :  & u(x, 0) = \sin(\pi x), & x\in [0, 1]\\
+			\text{\rl{جواب دقیق}} \; : & u(x, t) = e^{-\pi^{2}t} \sin(\pi x) 
+		\end{array}\\\\
+	& \alpha^{2} = 1\\
+	& h=0.1, \quad k =0.005, \quad \lambda = \frac{\alpha^{2} k}{h^{2}} = \frac{0.0005}{0.01} = 0.05\\
+	& h = 0.1 = \frac{1}{m} \quad \Rightarrow m=10, \qquad 1 - 2\lambda = 0.9\\
+	& A = \begin{bmatrix}
+			0.9 & 0.05 & 0 & \cdots & 0\\
+			0.05 & 0.9 & 0.05 & \ddots & \vdots\\
+			0 & \ddots & \ddots & \ddots & \vdots\\
+			\vdots & \ddots & \ddots & \ddots & 0.05 \\
+			0 & \cdots & 0 & 0.05 & 0.9
+		\end{bmatrix}_{9 \times 9}\\
+	& w_{i, 0} = u(x_{i}, 0) = f(x_{i}) = \sin(\pi x_{i})\\
+	& w^{(0)} = \begin{bmatrix}
+			w_{1, 0}\\ w_{2, 0}\\ \vdots\\ w_{9, 0}
+		\end{bmatrix} = \begin{bmatrix}
+			\sin(\pi x_{1})\\ \sin(\pi x_{2})\\ \vdots\\ \sin(\pi x_{9})
+		\end{bmatrix} = \begin{bmatrix}
+			\sin(\pi x_{1})\\ \sin(\pi x_{0.2})\\ \vdots\\ \sin(\pi x_{0.9})
+		\end{bmatrix}\\
+	& w^{(1)} = \begin{bmatrix}
+			w_{1, 1}\\ w_{2, 1}\\ \vdots\\ w_{9, 1}
+		\end{bmatrix}, \qquad w^{(1)} = Aw^{(0)}\\
+	& w_{i, 1} \simeq u(x_{i}, t_{1}) = u(x_{i}, 0.0005)
+\end{align*}
+
+\rl{
+و در حالت کلی داریم:
+}
+\begin{align*}
+	& w^{(j)} = Aw^{(j-1)}\\
+	& w^{(j)} = \begin{bmatrix}
+		w_{1, j}\\ w_{2, j}\\ \vdots\\ w_{9, j}
+	\end{bmatrix}, \qquad w_{i, j} \simeq u(x_{1}, t_{j}) = u(x_{i}, 0.0005j)
+\end{align*}
+
+\rl{
+از آن‌جایی که طول گام زمانی، $k=0.0005$، است برای رسیدن به $t=0.5$، $\frac{0.5}{0.0005} = 1000$ مرحله باید جلو برویم.\\
+قسمت دوم:
+}
+\begin{align*}
+	&h=0.1, \quad k=0.01, \qquad \lambda = \frac{\alpha^{2} k}{k^{2}} = \frac{0.01}{0.01} = 1, \qquad 1 - 2\lambda = -1\\
+	& h =0.2 = \frac{1}{m} \Rightarrow m =10\\
+	& A = \begin{bmatrix}
+		-1 & 1 & 0 & \cdots & 0\\
+		1 & -1 & \ddots & \ddots & \vdots\\
+		0 & \ddots & \ddots & \ddots & 0\\
+		\vdots & \ddots & \ddots & \ddots & 1\\
+		\vdots & \ddots & \ddots & \ddots & 1 \\
+		0 & \cdots & 0 & 1 & -1
+	\end{bmatrix}_{9 \times 9}, \qquad w^{(j)} = Aw^{(j-1)}
+\end{align*}
+
+\rl{
+بردار $w^{(0)}$ مشابه قسمت قبل تعریف می‌شود و با استفاده از $w^{(0)}$ به ترتیب $w^{(1)}, w^{(2)}, \cdots$ به دست می‌آیند.
+}
+\begin{align*}
+	w^{(j)} = \begin{bmatrix}
+		w_{1, j}\\ w_{2, j}\\ \vdots\\ w_{9, j}
+	\end{bmatrix}, \qquad w_{i, j} \simeq u(x_{i}, t_{j}) = u(x_{i}, 0.01j)
+\end{align*}
+
+\rl{
+برای رسیدن به زمان $t=0.5$ با توجه به این‌که طول گام زمانی $k=0.01$ است، $\frac{0.5}{0.01} = 50$ مرحله جلو می‌رویم.
+}
+
+\lr{
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|c|c|c|}
+			\hline
+			$x_{i}$ & $\overbrace{|u(x_{i}, 0.5) - w_{i, 1000}|}^{k=0.0005}$ & $\overbrace{|u(x_{i}, 0.5) - w_{i, 0.5}|}^{k=0.1}$ \\
+			\hline
+			$0$ &$0$ & $0$ \\
+			$0.1$ & $6.411 \times 10^{-5}$ & $8.199 \times 10^{7}$\\
+			$0.2$ & $1.219 \times 10^{-4}$ & $1.557 \times 10^{8}$\\
+			$0.3$ & $1.678 \times 10^{-4}$ & $3.138 \times 10^{8}$\\
+			$\vdots$ & $\vdots$ & $\vdots$\\
+			$0.8$ & $1.219 \times 10^{-4}$ & $1.531 \times 10^{8}$\\
+			$0.9$ & $6.511 \times 10^{-5}$ & $8.036 \times 10^{7}$\\
+			$1$ & $0$ & $0$\\
+			\hline
+		\end{tabular}
+	\end{table}
+}
+
+\section{\rl{پایداری}}
+
+\rl{
+همان‌طور که در قسمت قبل در مثال دیدیم، به‌ازای $h=0.1$ و $k=0.1$ خطای روش تفاضلات متناهی بسیار زیاد شده که نشان از ناپایداری روش در این حالت است. برای بررسی بیش‌تر این موضوع فرض کنیم $e^{(0)} = \left( e_{1}^{(0)}, e_{2}^{(0)}, \cdots, e_{m-1}^{(0)} \right)^{T}$ خطا در نمایش داده‌های اولیه‌ی $w^{(0)} = \left(f(x_{0}), f(x_{1}), \cdots, f(x_{m-1})\right)^{T}$ باشد.
+}
+
+\begin{align*}
+	w^{(0)} & \rightarrow w^{(0)} + e^{(0)}\\
+	w^{(1)} &= A\left( w^{(0)} + e^{(0)} \right) = A w^{(0)} + Ae^{(0)}\\
+	w^{(2)} &= A \left( Aw^{(0)} + A e^{(0)} \right) = A^{2} w^{(0)} + A^{2} e^{(0)}\\
+	\vdots &\\
+	w^{(n)} &= A^{n} w^{(0)} + \underbrace{A^{n} e^{(0)}}_{\text{\rl{خطا}}}
+\end{align*}
+
+\rl{
+بنابراین در مرحله‌ی $n$اُم، خطای ناشی از $e^{(0)}$ برابر با $A^{n} e^{(0)}$ می‌باشد. روش عددی در صورتی پایدار است که با افزایش $n$، این خطاها رشد نکنند، یعنی به‌ازای هر بردار خطای اولیه‌ی $e^{(0)}$، داشته باشیم:
+}
+\begin{align*}
+	\| A^{n} e^{(0)} \| \leq \| e^{(0)}\| \Rightarrow \| A^{n} \| \leq 1
+\end{align*}
+
+\rl{
+و از آن‌جایی که شعاع طیفی یک ماتریس از نرم (القایی) آن ماتریس همواره کوچک‌تر است، پس داریم:
+}
+\begin{align*}
+	\Rightarrow \varphi (A{^n}) \leq 1, \qquad \varphi(A^{n}) = (\varphi(A))^{n} \leq 1, \quad \Rightarrow \varphi (A) \leq 1
+\end{align*}
+
+\rl{
+و در نتیجه مقادیر ویژه‌ی ماتریس $A$، باید کوچک‌تر یا مساوی $1$ باشند. $A$ یک ماتریس سه‌قطری توئپلیتز است که رابطه‌ی مشخصی برای مقادیر ویژه‌ی آن به‌صورت زیر وجود دارد.
+}
+
+\begin{bluebox}{\rl{یادآوری}}
+	\rl{
+	اگر $T$ یک ماتریس توئپلیتز سه‌قطری باشد، آن‌گاه $\lambda_{i}$ ها، مقادیر ویژه‌ی $T$، به‌صورت زیر به‌دست می‌آیند:
+	}
+	\begin{align*}
+		T = \begin{bmatrix}
+			a & b & 0 & \cdots & 0\\
+			c & a & \ddots & \ddots & \vdots\\
+			0 & \ddots & \ddots & \ddots & 0\\
+			\vdots & \ddots & \ddots & a & b\\
+			0 & \cdots & 0 & c & a
+		\end{bmatrix}_{(m-1)(m-1)}
+		, \qquad \lambda_{i} = a + 2 \sqrt{bc} \; \cos \frac{i \pi}{m}, \quad i=1, \cdots, m-1
+	\end{align*}
+\end{bluebox}
+
+\begin{align*}
+	A = \begin{bmatrix}
+		1-2\lambda & \lambda & 0 & \cdots & 0\\
+		\lambda & 1-2\lambda & \ddots & \ddots & \vdots\\
+		0 & \ddots & \ddots & \ddots & 0\\
+		\vdots & \ddots & \ddots & \ddots & \lambda\\
+		0 & \cdots & 0 & \lambda & 1-2\lambda
+	\end{bmatrix}_{(m-1)(m-1)}
+\end{align*}
+
+\rl{
+اگر $\mu_{1}, \mu_{2}, \cdots, \mu_{m-1}$ مقادیر ویژه‌ی ماتریس $A$ باشند، طبق فرمول صفحه‌ی قبل داریم:
+}
+\begin{align*}
+	& a=1 - 2\lambda, \qquad b=c=\lambda\\
+	& \begin{aligned}
+		\mu_{i}=1-2\lambda + 2 \sqrt{\lambda^{2}} \; \cos \frac{i \pi}{m} &= 1 - 2\lambda + 2\lambda \left( 1 - 2\sin^{2} \frac{i \pi}{2m} \right)\\
+		& 1 - 4\lambda \sin^{2} \frac{i \pi}{2m}, \quad i=1, \cdots, m-1
+	\end{aligned}\\
+	& \begin{aligned}
+		\varphi(A) \leq 1 \Rightarrow& |\mu_{i}| \leq 1, \quad i=1, \cdots, m-1\\
+		\Rightarrow & |1 - 4\lambda \sin^{2} \frac{i \pi}{2m} | \leq 1\\
+		\Rightarrow & -1 \leq 1-4\lambda \sin^{2} \frac{i \pi}{2m} \leq 1\\
+		\Rightarrow & -2 \leq -4\lambda \sin^{2} \frac{i \pi}{2m} \leq 0\\
+		& 0 \leq \lambda \sin^{2} \frac{i \pi}{2m} \leq \frac{1}{2}, \quad i=1, \cdots, m-1
+	\end{aligned}
+\end{align*}
+
+\rl{
+برای پایداری نیاز داریم که این نامساوی دقتی $(m \rightarrow \infty) h \rightarrow 0$ برقرار باشد و چون
+}
+\begin{align*}
+	\max_{1 \leq i \leq m-1} \sin^{2}  = \frac{i \pi}{2m}, \quad \lim_{m\rightarrow \infty} \sin^{2} \frac{(m-1) \pi}{2m} = 1
+\end{align*}
+
+\rl{
+بنابراین باید برای پایداری داشته باشیم:\\
+حوزه‌ی پایداری $0 \leq \lambda \leq \frac{1}{2} \quad \rightarrow \quad$
+}
+
+\begin{align*}
+	\lambda = \frac{\alpha^{2} k}{h^{2}}, \qquad 0 \leq \lambda \leq \frac{1}{2}
+\end{align*}
+
+\rl{
+در مثالی که حل کردیم، برای $k=0.01$ و $h=0.1$ ($\alpha^{2} = 1)$:\\
+$$ \lambda = \frac{0.01}{(0.1)^{2} = 1 > \frac{1}{2}}$$
+و لذا در این حالت روش ناپایدار است، ولی برای $k=0.0005$ و $h=0.01$ ($\alpha^{2} = 1)$:\\
+$$ \lambda = \frac{0.0005}{(0.1)^{2} = 0.05 < \frac{1}{2}}$$
+و در این حالت روش پایدار است.
+}
+
+\section{\rl{روش تفاضلی پسرو}}
+
+\rl{
+در این بخش روش تفاضلات متناهی را ارائه می‌کنیم که پایدار نامشروط است، یعنی به‌ازای هر $k$ و $h$ پایدار است.
+}
+\begin{align*}
+	& \frac{\partial u}{\partial t} (x, t) = \alpha^{2} \frac{\partial^{2} u}{\partial x^{2}} (x, t), \qquad x\in [0, \ell], \quad t>0\\
+	& \underbrace{u(0, t) = u(\ell, t) = 0, \qquad t>0}_{\text{\rl{شرایط مرزی}}}, \quad \underbrace{u(x, 0) = f(x), \quad x\in [0, \ell]}_{\text{\rl{شرط اولیه}}}\\
+	& \frac{\partial u}{\partial u} (x_{i}, t_{j}) = \underbrace{\frac{u(x_{i}, t_{j} - u(x_{i}, t_{j-1}))}{k}}_{\text{\rl{تقریب پسرو}}} + \frac{k}{2} \frac{\partial^{2} u}{\partial t^{2}} (x_{i}, \mu_{j})
+\end{align*}
+
+\rl{
+که $\mu_{j} \in (t_{j-1}, t_{j})$.\\
+برای تقریب $\frac{\partial^{2} u}{\partial x^{2}} (x_{i}, t_{j})$ از همان فرمول مرکزی که در قسمت قبل داشتیم، استفاده می‌کنیم. با جای‌گذاری تقریب‌های تفاضلی، به‌دست می‌آوریم:
+}
+\begin{align*}
+	& \frac{u(x_{i}, t_{j}) - u(x_{i}, t_{j-1})}{k} - \alpha^{2} \frac{u(x_{i+1}, t_{j}) - 2u(x_{i}, t_{j}) + u(x_{i+1}, t_{j})}{h^{2}}\\
+	& = - \frac{k}{2} \frac{\partial^{2} u}{\partial t^{2}} (x_{i}, \mu_{j}) - \alpha^{2} \frac{h^{2}}{12} \frac{\partial^{4} u}{\partial x^{4}} (\xi_{i}, t_{j})
+\end{align*}
+
+\rl{
+که $\xi_{i} \in (x_{i-1}, x_{i+1})$.
+}
+\begin{align*}
+	& u(x_{i}, t_{j}) \simeq w_{i, j}\\
+	& \begin{aligned} \frac{w_{i, j} - w_{i, j-1}}{k} - \alpha^{2} \frac{w_{i+1, j} - 2w_{i, j} + w_{i-1, j}}{h^{2}} = 0
+		& \rightarrow \text{\rl{روش تفاضلی پسرو}}\\
+		& i=1, 2, \cdots, m-1\\
+		& j=1, 2, \cdots
+	\end{aligned}
+\end{align*}
+
+\begin{center}
+\begin{minipage}{0.4\textwidth}
+	\text{\rl{روش قسمت قبلی}}
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[scale=0.5, >=Stealth, every node/.style={font=\sffamily}]
+			% Coordinates (chosen so projection is visible)
+			\coordinate (tj)   at (0,4) ;
+			\coordinate (tj-1)  at (0,3) ;
+			\coordinate (xi-1)  at (4,0); 
+			\coordinate (xi) at (5,0);
+			\coordinate (xi+1) at (6, 0);
+			
+			\filldraw  [gray] (0, 0) circle [radius=1pt] node[below left] {$0$};
+			
+			\filldraw  [gray] (0, 1) circle [radius=1pt] ;
+			\filldraw  [gray] (0, 2) circle [radius=1pt] ;
+			\filldraw  [gray] (0, 3) circle [radius=1pt] node[left] {$t_{j-1}$};
+			\filldraw  [gray] (0, 4) circle [radius=1pt] node[left] {$t_{j}$};
+			\filldraw  [gray] (0, 5) circle [radius=1pt] ;
+			\filldraw  [gray] (0, 6) circle [radius=1pt] ;
+			
+			\filldraw  [gray] (9, 1) circle [radius=1pt] ;
+			\filldraw  [gray] (9, 2) circle [radius=1pt] ;
+			\filldraw  [gray] (9, 3) circle [radius=1pt] ;
+			\filldraw  [gray] (9, 4) circle [radius=1pt] ;
+			\filldraw  [gray] (9, 5) circle [radius=1pt] ;
+			\filldraw  [gray] (9, 6) circle [radius=1pt] ;
+			
+			\filldraw  [gray] (1, 0) circle [radius=1pt] ;
+			\filldraw  [gray] (2, 0) circle [radius=1pt] ;
+			\filldraw  [gray] (3, 0) circle [radius=1pt] ;
+			\filldraw  [gray] (4, 0) circle [radius=1pt] node[below] {$x_{j-1}$};
+			\filldraw  [gray] (5, 0) circle [radius=1pt] node[below] {$x_{j}$};
+			\filldraw  [gray] (6, 0) circle [radius=1pt] node[below] {$x_{j+1}$};
+			\filldraw  [gray] (7, 0) circle [radius=1pt] ;
+			\filldraw  [gray] (8, 0) circle [radius=1pt] ;
+			
+			\filldraw [gray] (9, 0) circle [radius=1pt] node[below] {$\ell$};
+			
+			\filldraw [black] (4, 4) circle [radius=1pt] node[above left] {$(x_{i-1}, t_{j})$};
+			\filldraw [black] (5, 4) circle [radius=1pt] node[above] {$(x_{i}, t_{j})$};
+			\filldraw [black] (6, 4) circle [radius=1pt] node[above right] {$(x_{i+1}, t_{j})$};
+			\draw [red] (5, 4) circle [radius=5pt] 
+			
+			\filldraw [black] (5, 3) circle [radius=1pt] node[below] {$(x_{i}, t_{j-1})$};
+			
+			% Axes
+			\draw[->] (0,0) -- (10,0) node[right] {$x$};
+			\draw[->] (0,0) -- (0,7) node[above] {$t$};
+		\end{tikzpicture}
+	\end{figure}
+\end{minipage}
+\hfill
+\begin{minipage}{0.4\textwidth}
+	\text{\rl{روش تفاضلی پیشرو}}
+	\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[scale=0.5, >=Stealth, every node/.style={font=\sffamily}]
+		% Coordinates (chosen so projection is visible)
+		\coordinate (tj)   at (0,4) ;
+		\coordinate (tj-1)  at (0,3) ;
+		\coordinate (xi-1)  at (4,0); 
+		\coordinate (xi) at (5,0);
+		\coordinate (xi+1) at (6, 0);
+		
+		\filldraw  [gray] (0, 0) circle [radius=1pt] node[below left] {$0$};
+		
+		\filldraw  [gray] (0, 1) circle [radius=1pt] ;
+		\filldraw  [gray] (0, 2) circle [radius=1pt] ;
+		\filldraw  [gray] (0, 3) circle [radius=1pt] ;
+		\filldraw  [gray] (0, 4) circle [radius=1pt] node[left] {$t_{j}$};
+		\filldraw  [gray] (0, 5) circle [radius=1pt] node[left] {$t_{j+1}$};
+		\filldraw  [gray] (0, 6) circle [radius=1pt] ;
+		
+		\filldraw  [gray] (10, 1) circle [radius=1pt] ;
+		\filldraw  [gray] (10, 2) circle [radius=1pt] ;
+		\filldraw  [gray] (10, 3) circle [radius=1pt] ;
+		\filldraw  [gray] (10, 4) circle [radius=1pt] ;
+		\filldraw  [gray] (10, 5) circle [radius=1pt] ;
+		\filldraw  [gray] (10, 6) circle [radius=1pt] ;
+		
+		\filldraw  [gray] (1, 0) circle [radius=1pt] ;
+		\filldraw  [gray] (2, 0) circle [radius=1pt] ;
+		\filldraw  [gray] (3, 0) circle [radius=1pt] ;
+		\filldraw  [gray] (4, 0) circle [radius=1pt] ;
+		\filldraw  [gray] (5, 0) circle [radius=1pt] node[below] {$x_{j-1}$};
+		\filldraw  [gray] (6, 0) circle [radius=1pt] node[below] {$x_{j}$};
+		\filldraw  [gray] (7, 0) circle [radius=1pt] node[below] {$x_{j+1}$};
+		\filldraw  [gray] (8, 0) circle [radius=1pt] ;
+		\filldraw  [gray] (9, 0) circle [radius=1pt] ;
+		
+		\filldraw [gray] (10, 0) circle [radius=1pt] node[below] {$\ell$};
+		
+		\filldraw [black] (5, 4) circle [radius=1pt] ;
+		\filldraw [black] (6, 4) circle [radius=1pt] ;
+		\filldraw [black] (7, 4) circle [radius=1pt] ;
+		\draw [red] (6, 5) circle [radius=5pt] 
+		
+		\filldraw [black] (6, 5) circle [radius=1pt] ;
+		
+		% Axes
+		\draw[->] (0,0) -- (10,0) node[right] {$x$};
+		\draw[->] (0,0) -- (0,7) node[above] {$t$};
+	\end{tikzpicture}
+\end{figure}
+\end{minipage}
+\end{center}
+
+\begin{align*}
+	& \lambda = \frac{\alpha^{2} k}{h^{2}}\\
+	& (1 + 2\lambda)  w_{i, j} - \lambda w_{i+1, j} - \lambda w_{i-1, j} = w_{i, j-1}, \qquad i=1, 2, \cdots, m-1, \; j=1, 2, \cdots\\
+	& w_{i, 0} = f(x_{i}), \qquad i=1, 2, \cdots, m-1 \rightarrow \text{\rl{شرط اولیه}} \\
+	& w_{m, j} = w_{0, j} = 0, \qquad j=1, 2, \cdots \rightarrow \text{\rl{شرایط مرزی}}\\
+	& \begin{bmatrix}
+		1-2\lambda & -\lambda & 0 & \cdots & 0\\
+		-\lambda & 1-2\lambda & \ddots & \ddots & \vdots\\
+		0 & \ddots & \ddots & \ddots & 0\\
+		\vdots & \ddots & \ddots & \ddots & -\lambda\\
+		0 & \cdots & 0 & -\lambda & 1-2\lambda
+	\end{bmatrix} = \begin{bmatrix}
+		w_{1, j}\\ w_{2, j}\\ \vdots\\ w_{m-1, j} 
+	\end{bmatrix} = \begin{bmatrix}
+		w_{1, j-1}\\ w_{2, j-1}\\ \vdots\\ w_{m-1, j-1}
+	\end{bmatrix}\\
+	& Aw^{(j)} = w^{(j-1)} \rightarrow\text{\rl{با استفاده از $w^{(j-1)}$ و حل دستگاه روبه‌رو، $w^{(j)}$ را به دست می‌آوریم.}}
+\end{align*}
+
+\rl{
+حال با استفاده از بردار $w^{(0)}$ و حل دستگاه $Aw^{(1)} = w^{(0)}$، بردار $w^{(1)}$ را یافته، سپس با حل دستگاه خطی $Aw^{(2)} = w^{(2)}$، بردار $w^{(2)}$ را محاسبه کرده و به همین ترتیب پیش می‌رویم.\\
+ماتریس ضرایب $A$ در دستگاه فوق، معین مثبت، غالب قطری اکید، و سه‌قطری است.\\
+دقت کنید در روش تفاضلی پیشرو در قسمت قبل، نیازی به حل دستگاه نبود و $w^{(j+1)}$ با استفاده از $w^{(j)}$ به‌طور صریح به‌دست می‌آورد.
+}
+
+\paragraph{\rl{مثال.}}
+
+\rl{
+معادله‌ی گرمای زیر را با روش تفاضلی پسرو با $h=0.1$ و $k=0.01$  حل کنید.
+}
+\begin{align*}
+	& \frac{\partial u}{\partial t} (x, t) 0 \frac{\partial^{2} u}{\partial x^{2}} (x, t) = 0, \qquad x \in[0, 1], \quad t>0\\
+	& u(0, t) = u(1, t) = 0, \; t>0, \qquad u(x, 0) = \sin(\pi x), \; x\in [0, \ell]
+\end{align*}
+
+\paragraph{\rl{حل.}}
+\rl{
+این مثال را با همین مقادیر $k$ و $h$ در قسمت قبل با روش تفاضلی پیشرو حل کردیم که نتایج بسیار ضعیفی به دست آمد. حال می‌خواهیم در این‌جا به پیاده‌سازی روش تفاضلی پسرو بپردازیم.
+}
+
+\begin{align*}
+	& \lambda = \frac{\alpha^{2} k}{h^{2}} = \frac{0.01}{0.12} = 1, \qquad 1 + 2\lambda = 3\\
+	& h = 0.1, \quad h = \frac{b-1}{m} = \frac{1}{m} \Rightarrow m=10\\
+	& w^{(0)} = \begin{bmatrix}
+		w_{1, 0}\\ w_{2, 0}\\ \vdots\\ w_{m-1, 0}
+	\end{bmatrix} = \begin{bmatrix}
+		\sin(\pi x_{1})\\ \sin(\pi x_{2})\\ \vdots\\ \sin(\pi x_{m-1})
+	\end{bmatrix}\\
+	& A = \begin{bmatrix}
+		3 & -1 & 0 & \cdots & 0\\
+		-1 & 3 & \ddots & \ddots & \vdots\\
+		0 & \ddots & \ddots & \ddots & 0\\
+		\vdots & \ddots & \ddots & \ddots & -1\\
+		0 & \cdots & 0 & -1 & 3
+	\end{bmatrix} \qquad k=0.01, \quad \frac{0.5}{0.01} = 50 \rightarrow \text{\rl{تعداد مراحل برای رسیدن به $t = 0.5$}}
+\end{align*}
+
+\rl{
+حل با حل دستگاه خطی $Aw^{(1)} = s^{(0)}$، بردار $w^{(1)}$ با حل دستگاه خطی $Aw^{(2)} = w^{(1)}$ بردار $w^{(2)}$ و $\cdots$ و در نهایت بردار $w^{(50)}$ را به دست می‌آوریم.
+}
+
+\lr{
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|c|c|}
+			\hline
+			$x_{i}$ & $|w_{i, 0.5} - u(x_{j, 0.5})$\\
+			\hline
+			$0$ & $0$\\
+			$0.1$ & $6.756 \times 10^{-4}$ \\
+			$0.2$ & $1.285 \times 10^{-3}$\\
+			$0.3$ & $1.769 \times 10^{-3}$ \\
+			$\vdots$ & $\vdots$\\
+			$0.8$ & $1.285\times 10^{-3}$\\
+			$0.9$ & $6.756 \times 10^{-4}$ \\
+			$1$ & $0$\\
+			\hline
+		\end{tabular}
+	\end{table}
+}
+
+\rl{
+پایداری:\\
+مشابه قسمت قبل فرض می‌کنیم $e^{(0)} = \left(e_{1}^{(0)}, \cdots, e_{m-1}^{(0)}\right)$ خطا در نمایش داده‌های اولیه یعنی بردار $w^{(0)}$ 
+}
+\begin{align*}
+	& w^{(0)} \rightarrow w^{(0)} + e^{(0)}\\
+	& \begin{aligned}
+		Aw^{(1)} = w^{(0)} + e^{(0)}  \Rightarrow & w^{(1)} = A^{-1} (w^{(0)} + e^{(0)}) = A^{-1} w^{(0)} + A^{-1} e^{(0)}\\
+		& w^{(2)} = A^{-1} (A^{-1} w^{(0)} + A^{-1} e^{(0)}) = (A^{-1})^{2} w^{(0)} + (A^{-1})^{2} e^{(0)}\\
+		& \vdots\\
+		& w^{(n)} = (A^{-1})^{n} w^{(0)} + (A^{-1})^{n} e^{(0)}
+	\end{aligned}
+\end{align*}
+
+\rl{
+برای پایداری باید داشته باشیم:
+}
+\begin{align*}
+	\| (A^{-1})^{n} e^{(0)} \| \leq \| e^{(0)} \| &\Rightarrow  \|(A^{-1})^{n} \| \leq 1\\
+	& \Rightarrow \varphi((A^{-1})^{n}) \leq 1\\
+	& \Rightarrow (\varphi(A^{-1}))^{n} \leq 1\\
+	& \Rightarrow \varphi(A^{-1}) \leq 1
+\end{align*}
+
+\rl{
+یادآوری می‌کنیم که اگر $\mu_{1}, \mu_{2}, \cdots, \mu_{m-1}$ مقادیر ویژه‌ی ماتریس $A$ باشند، آن‌گاه $\frac{1}{\mu_{1}}, \frac{1}{\mu_{2}}, \cdots, \frac{1}{\mu_{m-1}}$ مقادیر ویژه‌ی ماتریس $A^{-1}$ هستند. بنابراین داریم:
+}
+
+\begin{align*}
+	\varphi(A^{-1}) \leq 1 & \Rightarrow | \frac{1}{\mu_{i}}| \leq 1, \qquad i=1, 2, \cdots, m-1\\
+	&\Rightarrow |\mu_{i}| \geq 1, \qquad i=1, 2, \cdots, m-1 \rightarrow \text{\rl{شرط پایداری}}
+\end{align*}
+
+\rl{
+ماتریس $A$ یک ماتریس سه‌قطری و توئپلیتز است که فرمول محاسبه‌ی مقادیر ویژه‌ی آن را در قسمت قبل توضیح دادیم:
+}
+\begin{align*}
+	\mu = 1 + 4\lambda \left[\sin(\frac{i \pi}{2m})\right]^{2}, \qquad i=1, 2, \cdots, m-1
+\end{align*}
+
+\rl{
+و بنابراین به ازای هر $i$ که $i=1, 2, \cdots, m-1$، $|\mu\| > 1$ و لذا شرط پایداری همواره برقرار بوده و روش تفاضلی پسرو پایدار نامشروط است.
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
